@@ -58,6 +58,7 @@ All scripts use only the Python 3 standard library (Python ≥ 3.9) and exact in
     python3 -B proofs/nine-spatial-redteam-2026-12-17.py
     python3 -B proofs/ten-spatial-redteam-2026-12-17.py
     python3 -B proofs/ten-local-referee-2026-12-17.py
+    python3 -B proofs/nine-moment-deepcheck-2026-12-17.py   # Appendix E
     python3 -B proofs/ten-moment-deepcheck-2026-12-17.py
     python3 -B proofs/row-sums.py
     python3 -B proofs/polygon-seed.py   # Appendix C (also rewrites proofs/polygon-seed.json)
