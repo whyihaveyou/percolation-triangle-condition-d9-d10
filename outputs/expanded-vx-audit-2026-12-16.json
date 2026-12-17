@@ -1,0 +1,38 @@
+{
+  "audit": "0aadf79acae7a5751be9d2d80eada83d7aa91912616054994f0bc3020d3b7391",
+  "certificate": "88dfd867b2dadc17000bf0fba3e3c7e5ed84eafd6a719afa48f95c40638b14d7",
+  "checks": {
+    "50": {
+      "cells": 1000,
+      "directional": 43,
+      "inverse_terms": 6,
+      "minimum": "19836510336772176201193317/1000000000000000000000000000",
+      "ordinary": 42
+    },
+    "55": {
+      "cells": 1000,
+      "directional": 43,
+      "inverse_terms": 6,
+      "minimum": "10321413640011208822260479/1000000000000000000000000000",
+      "ordinary": 42
+    }
+  },
+  "critical_claim": false,
+  "local_estimates_assumed": true,
+  "rejected": [
+    "50 tail 40",
+    "50 tail 41",
+    "50 inverse",
+    "50 cell 0",
+    "50 cell 249",
+    "50 cell 250",
+    "50 cell 999",
+    "55 tail 40",
+    "55 tail 41",
+    "55 inverse",
+    "55 cell 0",
+    "55 cell 249",
+    "55 cell 250",
+    "55 cell 999"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "critical_claim": false,
+  "scope": "finite graphs only",
+  "parameters": [
+    "0",
+    "1/17",
+    "1/2",
+    "4/5",
+    "1"
+  ],
+  "rows": [
+    {
+      "vertices": 2,
+      "graphs": 2,
+      "graph_configuration_pairs": 3,
+      "comparisons": 20,
+      "equalities": 20,
+      "strict": 0
+    },
+    {
+      "vertices": 3,
+      "graphs": 8,
+      "graph_configuration_pairs": 27,
+      "comparisons": 240,
+      "equalities": 222,
+      "strict": 18
+    },
+    {
+      "vertices": 4,
+      "graphs": 64,
+      "graph_configuration_pairs": 729,
+      "comparisons": 3840,
+      "equalities": 3084,
+      "strict": 756
+    },
+    {
+      "vertices": 5,
+      "graphs": 1024,
+      "graph_configuration_pairs": 59049,
+      "comparisons": 102400,
+      "equalities": 68440,
+      "strict": 33960
+    }
+  ],
+  "totals": {
+    "graphs": 1098,
+    "graph_configuration_pairs": 59808,
+    "comparisons": 106500,
+    "equalities": 71766,
+    "strict": 34734
+  }
+}

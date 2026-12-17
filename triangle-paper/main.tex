@@ -1,0 +1,50 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{xcolor,graphicx,url}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathmorphing}
+\definecolor{ink}{HTML}{184869}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-}\makeatother
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Nearest-neighbour bond percolation}\fancyhead[R]{\small\itshape Triangle estimates in dimensions nine and ten}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{hypothesis}[theorem]{Hypothesis}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\pc}{p_{\mathrm c}}\newcommand{\ps}{p_{\mathrm I}}\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf 1}\newcommand{\tr}{\nabla}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\nn}{\nonumber}
+\title{\color{ink} The triangle condition for nearest-neighbour percolation in dimensions nine and ten\\[3pt]\large A quantitative subcritical criterion and its applications}
+\author{Zhongpu Qiu\\[2pt]
+{\small Beijing Normal University, Beijing, China}\\
+{\small Shanghai Artificial Intelligence Laboratory, Shanghai, China}\\
+{\small\texttt{slszqzp@outlook.com}}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\input{overview}
+\input{criterion}
+\input{seed}
+\input{prefix}
+\input{frequencies}
+\input{application}
+\input{application-nine-ten}
+\input{assembly}
+\input{paired}
+\input{model}
+\input{overlap}
+\input{tilt}
+\input{polygon}
+\input{en-prefix}
+\input{en-moments-nine}
+\input{en-rows-ten}
+\input{en-moments-ten}
+\input{en-space}
+\input{references}
+\end{document}

@@ -1,0 +1,891 @@
+\section{Marked moments in dimension ten}\label{en:m10:section}
+
+We derive the two ordinary and two directional triples in the
+ten-dimensional rows of Table~\ref{tab:paired}. They are the input of the
+signed moment test of Section~\ref{sec:paired} in dimension ten. The
+unweighted row bounds come from Appendix~\ref{en:r10:section}, and we
+restate here the constants they need. The main estimate concerns a single
+squared displacement in a chain with a specified terminal factor. Keeping
+the rest of the chain on the right of this mark gives two useful weighted
+sums. We use both sums before applying Minkowski's inequality to the
+successive displacements.
+
+\subsection{Local inputs and the endpoint measure}\label{en:m10:inputs}
+
+This subsection fixes the spatial and probabilistic inputs, states the
+result, and describes the measure on which the displacements are marked.
+
+Fix nearest-neighbour Bernoulli bond percolation on $\Z^{10}$ with
+\[
+ \ps=1/19\le p\le P=.053978375397,\qquad p<\pc,\qquad n=20,\qquad z=nP.
+\]
+Write $D$ for the uniform law on the $n$ signed unit vectors, $|\cdot|$ for
+Euclidean length, $t(x)=\PP_p(0\leftrightarrow x)$, $a=t-\delta_0$ and
+$\nu=t(e)$ for a unit vector $e$. All lattice convolutions use counting
+measure. At the fixed subcritical parameter we use summability of
+$(1+|x|^2)t(x)$. All nonnegative sums below may be interchanged by Tonelli.
+Put
+\[
+ d_i=D*a^{*i},\quad D_i=\sup_{x\ne0}d_i(x),\quad C=D*t*t,\quad
+ w(x)=|x|^2t(x),\quad W=w*t.
+\]
+Let $\epsilon_p$ be the probability that $0$ connects to $e$ in the graph
+with the bond $0e$ deleted, all other bonds retaining their product law.
+Write $\Delta(x)$ for double connection from $0$ to $x$,
+with $\Delta(0)=1$, and $w_\Delta(x)=|x|^2\Delta(x)$. The probability
+$\Gamma(u,k,s)$ requires the three pair connections among its arguments.
+The probability $\Box(u,k,b,c)$ requires the four pairs
+$(u,k),(u,b),(k,c),(b,c)$. Each requirement in either event has its own
+bond-disjoint witness. Empty paths are allowed. Repeated nonempty pairs
+still require separate witnesses. We use BK \cite{BK} for these increasing path
+events, first in finite boxes and then by exhaustion using finite witnesses.
+
+\paragraph{Spatial input.}
+We take the following bounds as inputs. They hold at the starting parameter
+$p=\ps$ and at every subcritical $p$ in the window satisfying the closed
+constraints of Section~\ref{sec:application}. All entries except the last
+come from Lemma~\ref{en:prefix:local} and Section~\ref{en:r10:paths}; the
+bound on $W$ is the ten-dimensional closed constraint of Table~\ref{tab:space}, verified
+at $\ps$ in Appendix~\ref{en:space:section}. Decimals specifying bounds are
+exact rationals.
+\begin{equation}\label{en:m10:spatial}
+ \begin{aligned}
+ (d_1(0),d_2(0),d_3(0))&\le(.058184,.020922,.046403),\\
+ (D_1,D_2,D_3)&\le(.007048,.016791,.030505),\\
+ (a^{*2}(0),a^{*3}(0),a^{*4}(0))&\le(Q_a,A_0,A_4)=(.081,.0645,.422),\\
+ \epsilon_p&\le\epsilon=.00421,\qquad \sum_{x\ne0}\Delta(x)\le m_\Delta=.0113,\\
+ \|C\|_2^2&\le C_2=1.145,\qquad \sup_{|x|>1}W(x)\le v=.046 .
+ \end{aligned}
+\end{equation}
+The script \path{proofs/audit-short-positive-2026-12-16.py} gives the value
+$.0305040215969633$ for the third off-origin bound. The common upper endpoint
+$.030505$ gives $D_2+D_3\le .047296<.048$. The bypass and double-connection
+entries can be read from the same 16-step estimates as follows (see
+Section~\ref{en:r10:paths} for details). The upper sum for $d_1(0)$
+contains the explicit one-step contribution $P$. The sum with this term
+omitted bounds $\epsilon_p$ by $.058184-P$. Paths of length at least two
+have a prefix majorant of squared $\ell^2$ norm at most $.013345$.
+A double connection using the direct bond costs at most $p\epsilon_p$ per
+neighbour. Otherwise the two disjoint paths have different first bonds,
+so the ordered prefix pairs count each witness in both orders. BK on the
+remaining arms gives the bound $z\epsilon+.013345/2\le m_\Delta$.
+Here the subtraction of $P$ takes place in the prefix sum itself.
+In particular $p(1-\epsilon_p)\ge(1-\epsilon)/19=.05241$.
+
+\paragraph{Endpoint input.}
+We specify the positive majorants of \eqref{eq:positivepaths} in full to fix
+the translation convention. The coordinates are those of
+Section~\ref{en:r10:channels}, except that the head, the four-pair variable
+and the difference $c-b$ are called $\theta,\eta,s$ instead of $e,y,s'$. Here
+$e$ is reserved for the directional anchor. Write $\Xi_r$ and $\Xi^{\rm dir}_{r,h}$ for the nonnegative coefficients
+of order $r$ before applying $(-1)^r$, with ordinary constant removed and
+with direction $e=e_h$ in the second case. Use ordered states $(c,b)$,
+difference $b-c$ and midpoint $m(c,b)=(c+b)/2$. Translate the input state
+to $(0,u)$. Choose a head $\theta$ of length one and $\ell,k\in\Z^{10}$.
+The contact is $\ell+k$. The common weight and bridge displacement are
+\begin{equation}\label{en:m10:bridge}
+ \beta=p\one_{\ell+k\notin\{0,\theta\}}t(u-\ell-k)t(\ell-\theta),
+ \qquad d_b=\ell+(k-u)/2 .
+\end{equation}
+Multiply $\beta$ by the indicated factor and sum over all free lattice
+variables. In the first three rows $c=b+s$, so the outgoing difference is
+$-s$. The last two rows use a local endpoint $X$.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}\toprule
+Branch & Factor & Output & Increment $\xi$\\\midrule
+Identity & $\one_{s=k}t(k)$ & $b=\ell$ & $d_b$\\
+Triangle & $\one_{s\ne k}a(i)\Gamma(i,k,s)$ & $b=\ell$ & $d_b+(s-k)/2$\\
+Four pairs & $\one_{k\ne\eta+s}\Box(0,k,\eta,\eta+s)$ & $b=\ell+\eta$ & $d_b+\eta+(s-k)/2$\\
+Terminal & $\Gamma(0,k,X-\ell)$ & $X$ & $X-u/2$\\
+Direct pass & $\one_{X\ne0}\Gamma(0,k,X-\ell)$ & $(X,0)$ & $(X-u)/2$\\\bottomrule
+\end{tabular}
+\end{center}
+For a general input translate all output vertices back by its first vertex.
+The direct pass is the direct return $C_r$ of Appendix~\ref{en:r10:section}.
+Let $\mathcal K_\theta$ be the terminal kernel and $\mathcal L_\theta$ the
+sum of the other four rows. Omit the subscript to sum over heads. With
+$\iota$ the point mass at $(0,0)$, define
+\begin{align*}
+ S(c,b)&=\Gamma(0,c,b),& S_1^e(c,b)&=\epsilon_p\Gamma(e,c,b),\\
+ S_2^e(c,b)&=\Delta(c-e)r_e(b),&
+ r_e(b)&=\epsilon_p\one_{b=0}+\one_{b\notin\{0,e\}}t(b)t(b-e).
+\end{align*}
+The probabilistic input is the following pointwise domination at every
+physical endpoint, with joint translation and signed-permutation covariance
+of the path weights. It is \eqref{eq:positivepaths} together with the
+order-zero bounds stated there. For $j\ge0$ it reads
+\begin{equation}\label{en:m10:cover}
+ \begin{aligned}
+ 0\le\Xi_0&\le\Delta-\delta_0,&
+ 0\le\Xi^{\rm dir}_{0,h}&\le\epsilon_p\Delta(\cdot-e),\\
+ 0\le\Xi_{j+1}&\le S\mathcal L^j\mathcal K,&
+ 0\le\Xi^{\rm dir}_{j+1,h}&\le(S_1^e+S_2^e)\mathcal L^j\mathcal K+F_j^e,\\
+ F_0^e&=\iota\mathcal K_e,& F_j^e&=\iota\mathcal L_e\mathcal L^{j-1}\mathcal K\quad(j\ge1).
+ \end{aligned}
+\end{equation}
+The first head in $F_j^e$ is prescribed. Its step weight $p$ is already in
+\eqref{en:m10:bridge}, and the first intermediate layer allows a direct pass.
+
+For an anchor $o$ set $\mathfrak m_o(Q)=(\sum_x |x-o|^i Q(x))_{i=0}^2$,
+with zeroth weight one. Subscripts $+$ and $-$ on a coefficient denote the
+sums of its even and odd orders, respectively.
+\begin{proposition}\label{en:m10:result}
+Under \eqref{en:m10:spatial} and \eqref{en:m10:cover} the two parity sums
+converge absolutely through the second moment. For every direction $e=e_h$,
+$\mathfrak m_0(\Xi_\sigma)\le b_\sigma$ and
+$\mathfrak m_e(\Xi^{\rm dir}_{\sigma,h})\le d_\sigma$ componentwise, with
+\begin{equation}\label{en:m10:targets}
+ \begin{array}{c|cc}
+ \sigma& b_\sigma & d_\sigma\\\hline
+ + & (.017988,.053382,.158413)&(.004746,.008091,.013792)\\
+ - & (.037819,.074474,.146652)&(.002759,.007501,.020392).
+ \end{array}
+\end{equation}
+\end{proposition}
+
+\paragraph{The measure for a mark.}
+At the source use the increment $m(c,b)-o$. The increments in the table
+are obtained by subtracting the input midpoint from the output midpoint
+or, in the terminal row, from the endpoint. Thus along any chain with
+successive midpoints $m_0,\ldots,m_j$ and endpoint $x$,
+\[
+ (m_0-o)+\sum_{i=0}^{j-1}(m_{i+1}-m_i)+(x-m_j)=x-o.
+\]
+The outgoing difference and midpoint recover the ordered pair uniquely.
+Consequently multiplication in differences and convolution in the increments
+on $\tfrac12\Z^{10}$ recover each majorant in \eqref{en:m10:cover} at
+$x-o$. We can multiply that inequality by a nonnegative endpoint weight
+and then sum over $x$. A subscript $[2]$ on a kernel means that each
+summand is multiplied by $|\xi|^2$ \emph{before} summing out its translation.
+Translations of both output vertices preserve the difference and can change
+this mark arbitrarily.
+
+\subsection{Local consequences and unmarked rows}\label{en:m10:rows}
+
+This subsection repeats, with the constants of \eqref{en:m10:spatial}, the
+unweighted row estimates of Appendix~\ref{en:r10:section}, and adds the
+weighted constants of Section~\ref{en:r10:weighted}. The outcome is the
+contraction \eqref{en:m10:contraction}.
+
+\paragraph{First bonds.}
+Taking a union over the first bond of a simple path and using independence
+of the remaining path with this bond closed gives
+\begin{equation}\label{en:m10:first}
+ a\le np(D*t-\nu\delta_0).
+\end{equation}
+At zero this holds with equality since $(D*t)(0)=\nu$. At $|x|>1$ it
+gives $t(x)\le zD_1$, and at a neighbour $\nu=d_1(0)\le.058184$. Hence
+$\|a\|_\infty\le A_i=.0582$ and $a^{*2}(e)=d_2(0)\le D_{aa}=.021$.
+Expanding $C=D+2d_1+d_2$ and $C*a=d_1+2d_2+d_3$ gives
+\begin{align*}
+ \|C\|_\infty&\le\max\{2d_1(0)+d_2(0),1/20+2D_1+D_2\}\le C_s=.138,\\
+ \|C*a\|_\infty&\le\max\{d_1(0)+2d_2(0)+d_3(0),D_1+2D_2+D_3\}\le C_a=.148.
+\end{align*}
+
+Let $q_N=(w*a)(e)$. We have $W(0)=(w*a)(0)$ and $W(e)=\nu+q_N$.
+Convolve \eqref{en:m10:first} with $w$ at zero and at $e$. In the second
+case exactly one head gives argument zero in $D*W$ and the others have
+length greater than one. Thus
+\[
+ W(0)\le np(\nu+q_N),\qquad q_N\le pW(0)+19pv-np\nu^2.
+\]
+Eliminating $W(0)$ gives $(1-20p^2)q_N\le19pv+20p\nu(p-\nu)\le19pv$
+since $\nu\ge p$. As $20P^2<1$ and $19pv/(1-20p^2)$ increases with $p$,
+we may define
+\begin{equation}\label{en:m10:weighted}
+ Q_+=\frac{19Pv}{1-20P^2},\quad W_1=A_i+Q_+,\quad
+ V_g=zW_1,\quad Q_\Delta=190P^2v.
+\end{equation}
+As in Section~\ref{en:r10:weighted}, we have $Q_+\ge v$, $(w*a)(x)\le Q_+$
+for $x\ne0$, $W(e)\le W_1$ and $\|W\|_\infty\le V_g$. Since $w\le W$ and
+$w(e)=\nu$, $\|w\|_\infty\le\max(A_i,v)$.
+
+Two disjoint paths to a nonzero endpoint have distinct first directions.
+For fixed $e\ne e'$, pairing $x$ with $e+e'-x$ gives
+\[
+ \sum_x |x|^2t(x-e)t(x-e')=W(e-e')+(e\cdot e')(t*t)(e-e')\le v .
+\]
+Indeed the first moment of the product is $(e+e')/2$ times its mass,
+$e\cdot e'\le0$ and $|e-e'|>1$. BK for the two first bonds and the two
+tails gives $\sum w_\Delta\le\binom{20}{2}P^2v=Q_\Delta$.
+Also $\Delta(x)\le t(x)^2$ for $x\ne0$, by BK. Conditioning on the direct bond
+at a neighbour and applying BK with that bond closed gives
+\[
+ \Delta(e)\le p\epsilon_p+(1-p)\epsilon_p^2=\nu\epsilon_p.
+\]
+
+\paragraph{Triangles.}
+Define
+\[
+ J(k)=\sum_y\Gamma(0,k,y),\qquad J_c(k)=\sum_{y\ne k}\Gamma(0,k,y),
+ \qquad \phi(k)=J(k)/t(k).
+\]
+All denominators are positive since $p>0$. Put
+$M_\Delta=1+m_\Delta$, $B_*=2m_\Delta+A_0$ and $A=M_\Delta+B_*$.
+At zero $J(0)=\sum\Delta\le M_\Delta$ and $J_c(0)\le m_\Delta$.
+For $k\ne0$ the endpoints $y=0,k$ each have weight $\Delta(k)$ and BK
+bounds the rest by $t(k)a^{*2}(k)$. Therefore
+\begin{align*}
+ J(k)&=J_c(k)+\Delta(k)\le2\Delta(k)+t(k)a^{*2}(k)\qquad(k\ne0),\\
+ \sum_k J_c(k)&\le B_*,\qquad \sum_{k\ne0}J(k)\le B_*,\qquad \sum_k J(k)\le A.
+\end{align*}
+Here $\sum_{k\ne0}t(k)a^{*2}(k)=a^{*3}(0)$. At $|k|>1$ we have
+$|k|^2\ge2$, hence $t(k)\le w(k)/2\le v/2$, and $a^{*2}(k)\le(w*a)(k)\le v$,
+since $a\le w$. With $\Delta(k)\le t(k)^2$ this gives $\phi(k)\le2v$ and
+$J(k)\le v^2$ at such $k$. The neighbour bounds above now give
+\begin{equation}\label{en:m10:J}
+ \sup_{k\ne0}\phi(k)\le\max\{2\epsilon+D_{aa},2v\},\quad
+ \sup_{k\ne0}J(k)\le j_*:=\max\{A_i(2\epsilon+D_{aa}),v^2\}.
+\end{equation}
+
+\paragraph{The bridge columns.}
+Set $b_0=D*t$ and $G_b(u,k)=t(k)\sum_{\theta,\ell}\beta$ using
+\eqref{en:m10:bridge}. Subtracting contacts $0$ and $\theta$ from the
+unrestricted convolution gives
+\begin{equation}\label{en:m10:G}
+ G_b(u,k)=np\,t(k)\big[C(u-k)-t(u)b_0(k)-b_0(u)t(k)\big].
+\end{equation}
+In particular $0\le G_b(u,k)\le zC(u-k)t(k)$. To separate the zero
+column, expand $t=\delta_0+a$ and use $\sum t b_0=2\nu+d_2(0)$ and
+$\sum t^2=1+a^{*2}(0)$. This yields
+\begin{align*}
+ c_0(u)&:=G_b(u,0)/(np)=d_1(u)+d_2(u)-\nu t(u),\\
+ r_b(u)&:= (G_b\one)(u)/(np)-2c_0(u)\\
+       &=d_2(u)+d_3(u)-d_2(0)t(u)-a^{*2}(0)b_0(u).
+\end{align*}
+At zero $c_0(0)=d_2(0)$ and $r_b(0)=d_3(0)-\nu a^{*2}(0)$. Elsewhere
+drop the nonpositive terms and use $D_1+D_2\le.023839$ and
+$D_2+D_3\le.047296$. Thus $c_0\le.024$, $r_b\le.048$. The nonzero column
+sum divided by $np$ is $c_0+r_b$. Since $np\le z$, for every input $u$ we
+obtain
+\begin{equation}\label{en:m10:columns}
+ G_b(u,0)\le g_0:=.024z,\quad \sum_{k\ne0}G_b(u,k)\le g_+:=.072z,
+ \quad G_b\one\le\alpha:=g_0+g_+ .
+\end{equation}
+
+\paragraph{The middle factors.}
+For functions of the difference write $(RF)(u)=F(-u)$. Define
+$\mathcal B=I+B_D+B_E$ by
+\begin{align*}
+ t(k)B_D(k,s)&=\one_{k\ne s}\sum_i a(i)\Gamma(i,k,s),\\
+ t(k)B_E(k,s)&=\sum_{\eta:\,k\ne\eta+s}\Box(0,k,\eta,\eta+s).
+\end{align*}
+Inserting these definitions in the branch table, summing out translations
+and using the outgoing differences $-s,-X$ gives the terminal mass $h$
+and transition $T$ on differences,
+\begin{equation}\label{en:m10:T}
+ h=G_b\phi,\qquad T=M+C_r,\quad M=G_b\mathcal B R,\quad
+ C_r(u,r)=\one_{r\ne0}\mathcal K((0,u),-r).
+\end{equation}
+For the triangle row, shifting the three vertices by $-i$ gives
+$t(k)(B_D\one)(k)=(a*J_c)(k)$. For the four-pair row,
+$B_E(0,s)=J_c(s)$ and $t(k)B_E(k,0)=J_c(k)$. Indeed the former identity
+follows by translating by $-\eta$ and omitting $-\eta=s$, and the latter
+by omitting $\eta=k$. When $k\ne0$ the zero column costs at most
+\[
+ \Delta(k)/t(k)+a^{*2}(k)\le\sqrt{m_\Delta/n}+Q_a.
+\]
+Here $\Delta(k)/t(k)\le\sqrt{\Delta(k)}$, and each nonzero orbit has at
+least $n$ points. A vector with $r$ nonzero coordinates has at least
+$2^r\binom{10}{r}\ge20$ images. Cauchy--Schwarz gives
+$a^{*2}(k)\le a^{*2}(0)$. For $k,s\ne0$, BK after division by $t(k)$
+bounds the summand by $a(s)t(\eta)a(k-\eta-s)$, including $\eta=0$.
+Consequently
+\[
+ \sum_{s\ne0}B_E(k,s)\le(a*t*a)(k)\le(a*t*a)(0)\le Q_a+A_0.
+\]
+For the middle inequality, $t(x-y)$ is positive semidefinite as the
+expectation of the matrix of membership in the same open cluster. Apply
+Cauchy--Schwarz in this form to $a$ and its translate by $k$, first for
+finite truncations and then by monotone convergence. We have proved
+\[
+ B_E\one\le b_E:=\max\{B_*,\sqrt{m_\Delta/n}+2Q_a+A_0\}.
+\]
+Using \eqref{en:m10:G}, $\|C*a\|_\infty\le C_a$ and $\sum J_c\le B_*$, we
+get $G_b B_D\one\le zC*a*J_c\le zC_a B_*$.
+Equations \eqref{en:m10:J} and \eqref{en:m10:columns} now give
+\begin{equation}\label{en:m10:contraction}
+ \begin{aligned}
+ M\one&\le q:=\alpha(1+b_E)+zC_a B_*,\\
+ C_r\one&\le h\le H:=g_0 M_\Delta+g_+\max\{2\epsilon+D_{aa},2v\},\\
+ T\one&\le\rho:=q+H<.1768459982.
+ \end{aligned}
+\end{equation}
+The bound $C_r\one\le h$ holds because the direct pass uses a subset of
+the terminal summands. These constants coincide with \eqref{en:r10:archive}.
+Each right-hand constant may be replaced by an upper bound in the order of
+these definitions, since $q$, $H$ and $\rho$ are increasing in the
+constants that define them. Section~\ref{en:m10:parity} specifies the precision used for the
+numerical comparisons.
+
+\subsection{Pairing the remaining suffix}\label{en:m10:pairing}
+
+This subsection restates the suffix bounds of Section~\ref{en:r10:adjoint}
+for the constants of \eqref{en:m10:contraction}. They let a marked layer
+be paired with the whole remaining chain.
+
+For a nonnegative kernel $N$ define its weighted transpose by
+$N^*(u,k)=t(k)N(k,u)/t(u)$. The bracket in \eqref{en:m10:G} is symmetric,
+so $G_b^*=G_b$. The triangle allows the interchange of $k,s$. In the
+four-pair event, translating by $-\eta$ and reordering the vertices gives
+$\Box(0,s,-\eta,k-\eta)$, with exclusion $s\ne k-\eta$. Thus
+$\mathcal B^*=\mathcal B$. Also $R^*=R$ and reflection commutes with
+$G_b$ and $\mathcal B$. It follows that
+\[
+ M G_b=G_b\mathcal B R G_b=G_b M^*.
+\]
+This identity suffices even when $M$ is not self-adjoint.
+
+\begin{lemma}\label{en:m10:suffix-lemma}
+For $j\ge0$ put $f_j=T^jh$ and $\lambda=z(C_s+C_a)$. Both $F=f_j$
+and $F=Rf_j$ satisfy $0\le F\le H\rho^j$ and
+\begin{equation}\label{en:m10:suffix}
+ \sum_k t(k)F(k)\le\alpha A\rho^j,\qquad
+ \sup_b\sum_k t(k-b)F(k)\le\lambda A\rho^j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The pointwise bound follows from \eqref{en:m10:contraction}. Put
+$U_0=\phi$ and $U_{j+1}=M^*U_j+H\rho^j\phi$. Then $f_0=G_b U_0$ and
+\[
+ f_{j+1}\le M G_bU_j+H\rho^j h=G_bU_{j+1}
+\]
+by induction, since $C_r f_j\le H\rho^j h$. The initial weighted sum is
+$\sum tU_0=\sum J\le A$. Moving $M^*$ onto $\one$ and using $M\one\le q$
+and $q+H=\rho$ gives, by induction,
+\[
+ \sum tU_{j+1}\le q\sum tU_j+H\rho^j A\le A\rho^{j+1}.
+\]
+Transfer $G_b$ onto $\one$ in $\sum t G_bU_j$ for the first bound. For
+the second, \eqref{en:m10:G} gives
+\[
+ \sum_k t(k-b) f_j(k)\le z\sum_y (C*t)(b-y)t(y)U_j(y),
+ \qquad C*t=C+C*a .
+\]
+Reflection preserves the first sum and reverses the shift in the second.
+We will also use $Rf_j\le G_b R U_j$. All these transpositions are
+identities between nonnegative sums.
+\end{proof}
+
+\subsection{The one-step squared-displacement estimates}\label{en:m10:onestep}
+
+We bound the integral of the squared increment of a single layer, with the
+rest of the chain kept as the suffix $f_j$. This subsection treats the
+triangle moments, the bridge, the terminal and the direct pass. The
+displacement inside the middle factor $\mathcal B$ is treated in
+Section~\ref{en:m10:inside}.
+
+\paragraph{Two triangle moments.}
+Define
+\[
+ V_t(k)=\sum_y|y-k/2|^2\Gamma(0,k,y),\qquad
+ U_t(k)=\sum_y|y-k|^2\Gamma(0,k,y).
+\]
+At $k=0$ both are bounded by $Q_\Delta$. For $k\ne0$ take out $y=0,k$,
+each with weight $\Delta(k)$. BK bounds the remaining weight by
+$a(k)a(y)a(k-y)$. Define the centred sum
+\begin{equation}\label{en:m10:centred}
+ L(x)=\sum_y |y-x/2|^2a(y)a(x-y)
+     =(w*a)(x)-\tfrac14 |x|^2a^{*2}(x).
+\end{equation}
+The identity follows by averaging the terms at $y$ and $x-y$. With weight
+$|y-x|^2$ the same sum is $(w*a)(x)$. Including the two endpoints yields
+\begin{equation}\label{en:m10:triangle}
+ V_t\le Q_\Delta\delta_0+\tfrac12 w_\Delta+Q_+a,\qquad
+ U_t\le Q_\Delta\delta_0+w_\Delta+Q_+a .
+\end{equation}
+Reflection also preserves the full triangle, so
+$\sum_y(y-k/2)\Gamma(0,k,y)=0$ and the second moment about zero equals
+$U_t(k)$.
+
+\paragraph{The bridge square.}
+Set $d=u-k$, $x=d-\theta$, $m'=\ell-\theta$. Before deleting the
+contacts the two factors are $t(m')t(x-m')$ and
+$d_b=m'-x/2+\theta/2$. Reflection about $x/2$ gives the squared sum for
+this head, with $p$ omitted,
+\[
+ W(x)+\tfrac14(1-|x|^2)(t*t)(x).
+\]
+At zero this is at most $V_g+(1+Q_a)/4$, at a unit step at most $W_1$,
+and elsewhere at most $v$. We subtract the forbidden terms only from the
+original nonnegative squared sum. Define
+\begin{align*}
+ H_n&=\big[V_g+(1+Q_a)/4+19v\big]/20,\\
+ h_b&=\max\{Q_+,\ v+(W_1-v)/10,\ H_n-1/80\},\\
+ b_d&=(W_1-h_b)_+,\qquad b_n=(H_n-h_b)_+,\qquad E_b=b_d+20b_n .
+\end{align*}
+Then
+\begin{equation}\label{en:m10:bridgesquare}
+ S_b(u,k):=\frac1{np}\sum_{\theta,\ell}\beta |d_b|^2
+ \le h_b+b_d\one_{u=k\ne0}+b_n\one_{u,k\ne0,\ |u-k|=1} .
+\end{equation}
+Indeed, if $d=0$ the unrestricted average is $W(e)$. For $u=k=0$ the
+terms $\ell=0,\theta$ contribute $0,\nu$ respectively, leaving $q_N$.
+If $|d|=1$ the unrestricted average is at most $H_n$ since $x=0$ for
+one head and $|x|>1$ for the other nineteen. When one of $u,k$ is zero,
+$\theta=d,\ell=\theta$ gives a forbidden contact $0$ or $\theta$ of
+unit weight and squared increment $1/4$. This saves $1/80$ in the average.
+For $|d|>1$ we have $x\ne0$ and at most two heads with $|x|=1$, by
+writing $d$ as a sum of two unit steps. This gives $v+(W_1-v)/10$.
+
+\paragraph{Terminal square.}
+Here $X-u/2=d_b+(X-\ell-k/2)$. With the bridge fixed, summing over all
+$X$ eliminates the cross term by the full triangle reflection. Thus
+\begin{equation}\label{en:m10:terminal-square}
+ \begin{aligned}
+ h_{[2]}(u)&=np\sum_k S_b(u,k)J(k)+G_b(V_t/t)(u)\\
+ &\le H_2:=z(Ah_b+E_bj_*)+g_0Q_\Delta+z(C_sQ_\Delta/2+C_aQ_+) .
+ \end{aligned}
+\end{equation}
+The exceptional sites in \eqref{en:m10:bridgesquare} are nonzero, at most
+one on the diagonal and twenty next to it. Use \eqref{en:m10:J} there.
+For the second term apply \eqref{en:m10:triangle}, using the zero column
+bound $g_0$ and $G_b(u,k)/t(k)\le zC(u-k)$ on the remaining columns.
+
+\paragraph{Direct pass.}
+Its mark is $|(X-u)/2|^2$ and its suffix is $f_j(-X)$. Even before
+multiplying by the suffix, exclusion of $X=0$ can destroy centring. For
+$\ell=0$ and $k$ a unit step different from $\theta$, deletion changes
+the centred first moment of the triangle from zero to $k\Delta(k)/2$.
+First bound the suffix by $H\rho^j$. In the remaining nonnegative squared
+sum restore $X=0$ and the two excluded bridge contacts. Split
+$X-u=(\ell+k-u)+(X-\ell-k)$. The two squared integrals for this enlarged
+measure are bounded, respectively, by
+\begin{align*}
+ np\,(D*W*J)(u)&\le zV_g A,\\
+ np\,(C*U_t)(u)&\le z(2C_sQ_\Delta+C_aQ_+).
+\end{align*}
+For the first square, $t(u-\ell-k)$ becomes $w(u-\ell-k)$ and the sum over
+$X$ gives $J(k)$. For the second the sum over $X$ gives $U_t(k)$ and we
+use \eqref{en:m10:triangle}. Minkowski with the midpoint factor gives
+\begin{equation}\label{en:m10:pass}
+ (C_{r,[2]}f_j)(u)\le HK_2\rho^j,\qquad
+ K_2=\tfrac14\left(\sqrt{zV_g A}+\sqrt{z(2C_sQ_\Delta+C_aQ_+)}\right)^2.
+\end{equation}
+
+\paragraph{Bridge part of a connected transition.}
+Put $F=Rf_j$. The integral of the bridge square over the three connected
+branches, with this suffix, is $np\sum_k S_b(u,k)t(k)(\mathcal B F)(k)$.
+For the constant term in \eqref{en:m10:bridgesquare}, weighted symmetry and
+\eqref{en:m10:suffix} give
+\begin{align*}
+ \sum_k t(k)(\mathcal B F)(k)
+ &=\sum_k t(k)(\mathcal B\one)(k)F(k)\\
+ &\le (1+b_E)\sum_k t(k)F(k)+\sum_y J_c(y)\sum_k a(k-y)F(k)\\
+ &\le \big[(1+b_E)\alpha+B_*\lambda\big]A\rho^j.
+\end{align*}
+We used $a(k-y)\le t(k-y)$ in the translated sum. Both exceptions in
+\eqref{en:m10:bridgesquare} have $k\ne0$. At such a site, keep the factor
+$t(k)$ from the bridge. Since $t(k)(B_D\one)(k)=(a*J_c)(k)$,
+$\|a\|_\infty\le A_i$ and $\sum J_c\le B_*$, we have
+\begin{equation}\label{en:m10:exception}
+ \begin{aligned}
+ t(k)(\mathcal B\one)(k)&\le(1+b_E)t(k)+(a*J_c)(k)\le(1+b_E+B_*)A_i,\\
+ t(k)(\mathcal B F)(k)&\le(1+b_E+B_*)A_i H\rho^j .
+ \end{aligned}
+\end{equation}
+Summing over at most one diagonal and twenty neighbouring sites bounds
+the bridge square by $B\rho^j$, where
+\begin{equation}\label{en:m10:B}
+ B=z\left[h_b\big((1+b_E)\alpha+B_*\lambda\big)A
+       +E_b(1+b_E+B_*)A_iH\right].
+\end{equation}
+
+\subsection{Internal displacements between two bridges}\label{en:m10:inside}
+
+The increment of a connected layer is $d_b$ plus a displacement created
+inside the middle factor $\mathcal B$. This subsection bounds the square of
+the latter. Let $\mathcal B_{[2]}$ mark only the displacement added to $d_b$ in the
+first three rows of the branch table. In particular $I$ contributes zero.
+For $F=Rf_j$ use $F\le G_bRU_j$ from the proof of
+Lemma~\ref{en:m10:suffix-lemma}. Bounding each of the two bridges by
+\eqref{en:m10:G} gives
+\begin{align*}
+ (G_b\mathcal B_{[2]} F)(u)&\le\sum_y I(u,y)t(y)U_j(-y),\\
+ I(u,y)&=z^2\sum_{k,s} C(u-k)t(k)\mathcal B_{[2]}(k,s)C(s-y).
+\end{align*}
+The factor $t(k)$ cancels the common denominator in each internal branch.
+The sum of the remaining weights $t(y)U_j(-y)$ is at most $A\rho^j$.
+We bound $I(u,y)$ uniformly by $O_D+O_E$.
+
+\paragraph{Triangle branch.}
+Omit $z^2/4$ temporarily. The kernel between the two copies of $C$ is
+\[
+ \one_{k\ne s}|k-s|^2\sum_i a(i)\Gamma(i,k,s).
+\]
+For $i=k$ the contribution is
+\[
+ \sum_k C(u-k)a(k)\sum_s w_\Delta(k-s) C(s-y)\le C_a C_s Q_\Delta.
+\]
+For $i=s$ interchange the two ends. When $i,k,s$ are distinct, BK gives
+$w(k-s)a(i-k)a(i-s)$ for the marked triangle. Bound $w$ by its supremum.
+The remaining sum is bounded by H\"older's inequality with exponents
+$2,4,4$,
+\[
+ \sum_i a(i)(C*a)(u-i)(C*a)(i-y)\le\sqrt{Q_a}\,\|C*a\|_4^2 .
+\]
+We prove the fourth-norm estimate directly. Write $P_1=\widehat C$ and
+$P_2=\widehat a$, with the Fourier convention of Section~\ref{sec:paired}
+and normalized Haar measure on the torus. In the convolution of $P_1P_2$ with itself pair
+$P_1(q)P_2(k-q)$ and $P_1(k-q)P_2(q)$ by Cauchy--Schwarz. Their squared
+norms agree, giving
+\[
+ |(P_1P_2)*_{\mathbb T}(P_1P_2)|\le |P_1|^2*_{\mathbb T}|P_2|^2 .
+\]
+By Parseval the left side has $L^2$ norm $\|C*a\|_4^2$. Young's inequality
+bounds the right side in $L^2$ by $\|P_1\|_2^2\|P_2\|_4^2\le C_2\sqrt{A_4}$,
+since $a$ is real and even and $\|P_2\|_4^4=a^{*4}(0)$. Restoring the
+factor gives
+\begin{equation}\label{en:m10:OD}
+ O_D=\frac{z^2}{4}\left[\max(A_i,v)C_2\sqrt{Q_a A_4}+2C_a C_s Q_\Delta\right].
+\end{equation}
+
+\paragraph{Four-pair branch.}
+Put $r=k-\eta-s\ne0$. The internal square is $|\eta-(k-s)/2|^2$.
+If $k,s,\eta$ are nonzero, the four connection displacements are
+$k,\eta,r,s$ up to signs. Even when two nonempty requirements coincide,
+the witnesses are disjoint. Applying BK and summing over $\eta$ gives
+$a(k)a(s)L(k-s)$ as an upper bound, with $L$ from \eqref{en:m10:centred}.
+At differences of length zero, one and greater than one we have
+$L\le V_g,Q_+,v$, respectively. Use the common value $v$ with the two
+nonnegative corrections. Before multiplication by $z^2$ the contribution
+is at most
+\[
+ v C_a^2+(V_g-v)C_s^2 Q_a+(Q_+-v)C_s^2 nD_{aa}.
+\]
+Indeed the base sum factors into two convolutions $C*a$. In the corrections
+use $C\le C_s$, $\sum_k a(k)^2\le Q_a$, and
+$\sum_{|k-s|=1}a(k)a(s)=n a^{*2}(e)\le nD_{aa}$.
+
+If exactly one variable vanishes, three nonempty paths remain. For $k=0$,
+fix $s\ne0$ and sum the product $a(s)a(\eta)a(-s-\eta)$ with the square
+centred at $-s/2$, obtaining $a(s)L(-s)$. For $s=0$ this gives $a(k)L(k)$.
+For $\eta=0$ fix $k$ and bound $C(s-y)$ by $C_s$. The sum over $s$ of
+$a(k)a(s)a(k-s)|k-s|^2/4$ equals $a(k)(w*a)(k)/4$. These give the first
+three bounds in the table. With two zero variables the two nonempty paths
+form a double connection and the mark is read directly from the branch.
+The last column includes both $C$ factors and omits $z^2$.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}\toprule
+Zero variables & Marked term or sum before the $C$ factors & Bound\\\midrule
+$k$ & $a(s)L(-s)$ & $C_sC_a Q_+$\\
+$s$ & $a(k)L(k)$ & $C_sC_a Q_+$\\
+$\eta$ & $a(k)(w*a)(k)/4$ & $C_sC_a Q_+/4$\\
+$k,s$ & $w_\Delta(\eta)$ & $C_s^2 Q_\Delta$\\
+$s,\eta$ & $w_\Delta(k)/4$ & $C_s^2 Q_\Delta/4$\\
+$k,\eta$ & $w_\Delta(s)/4$ & $C_s^2 Q_\Delta/4$\\\bottomrule
+\end{tabular}
+\end{center}
+In particular $(0,0,\eta,\eta)$ has weight $\Delta(\eta)$. The case of
+three zero variables is excluded by $r\ne0$. We obtain
+\begin{equation}\label{en:m10:OE}
+ \begin{aligned}
+ O_E=z^2\big[&vC_a^2+(V_g-v)C_s^2Q_a+(Q_+-v)C_s^2nD_{aa}\\
+             &+\tfrac94C_sC_aQ_++\tfrac32C_s^2Q_\Delta\big].
+ \end{aligned}
+\end{equation}
+
+\paragraph{One insertion.}
+The bridge square and the internal square are integrated over the same
+three connected branches with suffix $f_j$. Minkowski bounds the square
+of their sum of displacements. The direct pass is a separate choice whose
+integral adds by \eqref{en:m10:pass}. Thus \eqref{en:m10:B},
+\eqref{en:m10:OD} and \eqref{en:m10:OE} prove
+\begin{equation}\label{en:m10:marked}
+ \boxed{\ \|T_{[2]} f_j\|_\infty\le K\rho^j,\qquad
+ K=\left(\sqrt B+\sqrt{A(O_D+O_E)}\right)^2+HK_2,\quad f_j=T^jh.\ }
+\end{equation}
+The right bridge in the internal estimate came from the suffix itself.
+In particular the last available suffix is $f_0=h$.
+
+\paragraph{Check on the scope of the mark.}
+The suffix $f_j$ in \eqref{en:m10:marked} cannot be replaced by the
+constant function $\one$. This is the example of
+Section~\ref{sec:constant-input}, which we reproduce with a different
+enumeration. One can test the constant input using only the identity
+branch at $(0,0)$.
+Fix $e$ along the first axis. Put $r=b-e$ and $k=c-e-r$. The contact is
+$c$ and the squared mark is $|c+e+r|^2/4$. The twenty heads give equal
+sums by rotation, so
+\[
+ (T_{[2]}\one)(0)\ge 5p\sum_{c\notin\{0,e\},\ r\in\Z^{10}}
+ t(c)t(r)t(c-e-r)|c+e+r|^2.
+\]
+Restrict each of $c,r,k$ to $\{-1,0,1\}^{10}$ with support size at most
+three. Lower bounds on $t$ for sizes zero through three are
+\[
+ L_0=1,\quad L_1=1-(1-\ps)(1-\ps^3)^{18},\quad
+ L_2=1-(1-\ps^2)^2,\quad L_3=1-(1-\ps^3)^3 .
+\]
+The direct bond and the eighteen square detours are bond-disjoint. For two
+or three steps use all cyclic orders. At each level their bonds differ, so
+these paths also give independent open-path events. Each $L_i$ increases
+with $p$, so these bounds hold for all $p\ge\ps$.
+
+For a short enumeration use $x,y,w'$ as support variables for $c,r,k$.
+In coordinate $i$ put $d=\one_{i=1}$ and list the solutions in
+$\{-1,0,1\}$ of $c_i-r_i-k_i=d$. Let $P_d$ count choices and $Q_d$ weight
+them by $(c_i+d+r_i)^2$, using the monomial
+$x^{|c_i|}y^{|r_i|}(w')^{|k_i|}$. They are
+\begin{align*}
+ P_1&=x+y+w'+3xyw',& Q_1&=4x+w'+11xyw',\\
+ P_0&=1+2xy+2xw'+2yw',& Q_0&=8xy+2xw'+2yw'.
+\end{align*}
+Take the terms of degrees $1$ to $3$ in $x$ and at most $3$ in each of
+$y,w'$ in
+\[
+ Q_1P_0^9+9P_1Q_0P_0^8-x\sum_{j=0}^3(4+j)2^j\binom{10}{j}(yw')^j .
+\]
+The restriction on $x$ deletes $c=0$. The subtraction deletes $c=e$, for
+which $k=-r$ and the average of $|2e+r|^2$ over signs is $4+j$. Combining
+coefficients by sorted exponents gives
+\[
+ \begin{array}{c|rrrrrrrr}
+ ijk&012&023&111&113&122&133&223&333\\\hline
+ N_{ijk}&342&4176&109&4896&12078&111408&205344&818496 .
+ \end{array}
+\]
+Thus $(T_{[2]}\one)(0)\ge5\ps\sum N_{ijk}L_iL_jL_k>.04302788054405$,
+verified in exact rational arithmetic by
+\path{proofs/ten-local-referee-2026-12-17.py}. This already exceeds
+$.042207$. In particular the constant in \eqref{en:m10:marked} cannot serve
+as an unweighted row bound.
+
+\subsection{One mark in a full chain}\label{en:m10:chain-section}
+
+We combine the one-layer estimates into mass and second-moment bounds for a
+complete chain of order $j+1$, first for a general source and then for the
+ordinary and directional sources of \eqref{en:m10:cover}.
+
+Let a source have mass at most $c$ and squared midpoint integral at most
+$a_2$ about its anchor. Denote its marginal on differences by $\sigma_0$.
+In an order $j+1$ chain the mass is $\sigma_0 f_j\le cH\rho^j$. The
+squared integral of the source increment is at most $a_2H\rho^j$. For
+intermediate increment $i+1$ the squared integral is exactly
+\begin{equation}\label{en:m10:insertion}
+ \sigma_0 T^i T_{[2]} f_{j-1-i}\le c\rho^i K\rho^{j-1-i}
+ \qquad(0\le i<j)
+\end{equation}
+by \eqref{en:m10:marked}. This already includes the terminal mass. The
+terminal squared integral is $\sigma_0T^jh_{[2]}\le c\rho^j H_2$ by
+\eqref{en:m10:terminal-square}. All increments belong to $L^2$ of this
+single chain measure. Minkowski bounds the squared integral of their sum by
+\begin{equation}\label{en:m10:chain}
+ \mathcal D_j(c,a_2)=\rho^j
+ \left(\sqrt{a_2H}+\sqrt{cH_2}+j\sqrt{cK/\rho}\right)^2 .
+\end{equation}
+The $j$ equal bounds on the middle norms are added before squaring, so
+all cross terms are included. The middle sum is empty for $j=0$.
+
+\paragraph{Ordinary source.}
+At fixed difference $u=b-c'$ put $y=-c'$. The source weight becomes
+$\Gamma(0,c',b)=\Gamma(0,u,y)$ and the initial displacement is $u/2-y$.
+After summation over all endpoints, fix the relative variables of the
+suffix. Its weight and displacement depend on $u$ and these variables alone.
+Pairing $y$ with $u-y$ therefore cancels the inner product of the source
+with the entire suffix. The preceding square estimates justify this
+integration by Cauchy--Schwarz; in particular $\sum V_t$ is finite by
+\eqref{en:m10:triangle} and summability of $a$. The reflection requires the
+full measure and is used only after the endpoint and exit restrictions have
+been lifted.
+
+The source mass is at most $A$. Its squared integral on the chain satisfies
+\[
+ \sum_u V_t(u)f_j(u)\le
+ \big(\tfrac32 Q_\Delta H+Q_+\alpha A\big)\rho^j
+\]
+by \eqref{en:m10:triangle} and \eqref{en:m10:suffix}, using $a\le t$ for
+the last term. Applying the preceding norm estimate to the remaining
+increments gives the ordinary mass and second-moment bounds
+\begin{equation}\label{en:m10:ordinary}
+ M_j^+=AH\rho^j,\qquad S_j=\big(\tfrac32 Q_\Delta H+Q_+\alpha A\big)\rho^j
+                   +\mathcal D_j(A,0).
+\end{equation}
+The superscript on $M_j^+$ refers to the positive order $j+1\ge1$, not to
+the parity label; it covers both signs.
+The ordinary zero-order bounds are $m_\Delta,Q_\Delta$.
+
+\paragraph{Directional sources.}
+Translation by $-e$ reduces $S_1^e$ to $\epsilon_p S$. For $S_2^e$,
+removing $b=0,e$ from $(t*t)(e)$ removes two masses $\nu$. With weight
+$|b-e|^2$ only the first removed point contributes. Therefore
+\[
+ \sum_b r_e(b)=\epsilon_p+a^{*2}(e),\qquad
+ \sum_b |b-e|^2r_e(b)=\epsilon_p+W(e)-\nu.
+\]
+The source midpoint relative to $e$ is $((c'-e)+(b-e))/2$.
+The cross term integrates to zero under the product source because
+$\sum_{c'}(c'-e)\Delta(c'-e)=0$. This calculation is made before attaching
+any suffix. Using $\nu\ge\ps$, take
+\begin{equation}\label{en:m10:c}
+ c=M_\Delta(\epsilon+D_{aa}),\qquad
+ 4a_2=(\epsilon+D_{aa})Q_\Delta+M_\Delta(\epsilon+W_1-\ps).
+\end{equation}
+
+For the prescribed first head use $\sum_e F_j^e=\iota\mathcal L^j\mathcal K$.
+With anchor zero the mass and second moment of this sum are bounded by
+$H\rho^j$ and $\mathcal D_j(1,0)$. Joint signed permutations of the head
+and endpoint give each head exactly $1/n$ of each radial sum. Now change
+the anchor on the measure $F_j^e$ by
+$\|x-e\|_{L^2}\le\|x\|_{L^2}+\|1\|_{L^2}$. This order of operations covers
+$F_0^e=\iota\mathcal K_e$ as well. We obtain the following four estimates,
+with the first row counted once and the others at each order $j+1$.
+\[
+ \begin{array}{c|cc}
+ &\text{mass}&\text{second moment about }e\\\hline
+ \text{order zero}&\epsilon M_\Delta&\epsilon Q_\Delta\\
+ S_1^e&\epsilon M_j^+&\epsilon S_j\\
+ S_2^e&cH\rho^j&\mathcal D_j(c,a_2)\\
+ F_j^e&H\rho^j/n&\displaystyle\frac{\rho^j}{n}
+   \left(\sqrt H+\sqrt{H_2}+j\sqrt{K/\rho}\right)^2
+ \end{array}
+\]
+
+\subsection{Parity sums and numerical verification}\label{en:m10:parity}
+
+Actual order $j+1$ has sign $(-1)^{j+1}$. Put
+$\mathcal J_+=\{1,3,5,\ldots\}$, $\mathcal J_-=\{0,2,4,\ldots\}$ and
+$\delta_\sigma=\one_{\sigma=+}$. For $i=0,1,2$ set
+\[
+ Z_{i,\sigma}=\sum_{j\in\mathcal J_\sigma}j^i\rho^j,\qquad
+ P_\sigma(x,y)=x^2Z_{0,\sigma}+2xyZ_{1,\sigma}+y^2Z_{2,\sigma},
+\]
+with $j^0=1$. Thus $P_\sigma$ sums $(x+jy)^2\rho^j$ on one parity.
+In particular $Z_{0,+}=\rho/(1-\rho^2)$ and $Z_{0,-}=1/(1-\rho^2)$.
+For $i=1,2$, shifting $j$ by one gives a pair of linear equations
+\[
+ Z_{i,\sigma}-\rho Z_{i,-\sigma}
+   =\rho\sum_{l<i}\binom{i}{l}Z_{l,-\sigma}
+\]
+with determinant $1-\rho^2>0$. This evaluates the entire tail. An
+independent check uses a quadratic $Q$, starting index $b\ge0$, stride
+$s\ge1$, $u=\rho^s/(1-\rho^s)$ and $\Delta_s Q(b)=Q(b+s)-Q(b)$. Then
+\begin{equation}\label{en:m10:geometric}
+ \sum_{l\ge0}Q(b+sl)\rho^{b+sl}
+ =\frac{\rho^b}{1-\rho^s}
+ \big[Q(b)+u\Delta_s Q(b)+u^2\Delta_s^2 Q(b)\big] .
+\end{equation}
+Expand $Q(b+sl)$ in $1,l,\binom l2$ and sum the three geometric series
+and their derivatives. Both evaluations include the entire tail of each
+series. In particular no index $j\ge16$ is omitted, even where the first
+sixteen indices are also evaluated term by term.
+
+Write $m_\sigma,s_\sigma$ for the ordinary bounds and
+$m'_\sigma,s'_\sigma$ for the directional ones. By \eqref{en:m10:ordinary}
+and the table of directional estimates in
+Section~\ref{en:m10:chain-section},
+\begin{equation}\label{en:m10:parity-values}
+ \begin{aligned}
+ m_\sigma&=\delta_\sigma m_\Delta+AHZ_{0,\sigma},\\
+ s_\sigma&=\delta_\sigma Q_\Delta+\big(\tfrac32 Q_\Delta H+Q_+\alpha A\big)Z_{0,\sigma}
+          +P_\sigma(\sqrt{AH_2},\sqrt{AK/\rho}),\\
+ m'_\sigma&=\epsilon(m_\sigma+\delta_\sigma)+(c+1/n)HZ_{0,\sigma},\\
+ s'_\sigma&=\epsilon s_\sigma+P_\sigma(\sqrt{a_2 H}+\sqrt{cH_2},\sqrt{cK/\rho})\\
+ &\qquad +n^{-1}P_\sigma(\sqrt H+\sqrt{H_2},\sqrt{K/\rho}).
+ \end{aligned}
+\end{equation}
+The extra $\epsilon\delta_\sigma$ comes from the atom of $\Delta$ at the
+directional anchor. Its squared displacement is zero. Cauchy--Schwarz on
+each parity bounds the first absolute moments by $\sqrt{m_\sigma s_\sigma}$
+and $\sqrt{m'_\sigma s'_\sigma}$. These estimates prove summability of
+all three moments for each of the nonnegative parts.
+
+\paragraph{Precision of the calculation.}
+The following instructions reproduce the arithmetic of the signed table.
+Use fractions throughout. On a mesh $1/N$ round $x$ up to $\lceil Nx\rceil/N$.
+For a square root take the least $l/N$ with $l^2\ge N^2x$, using integer
+square root and checking by squaring. In the moment calculation take
+$N=10^{16}$ and apply the root rule at every square root. Round $H$ up
+before computing $\rho$, then round $\rho$ up. Round $Q_+$ up before
+forming $W_1,V_g,H_n,h_b,b_d,b_n$. Compute these last constants together
+from the same upper inputs, so that each of the three cases of
+\eqref{en:m10:bridgesquare} remains covered. Round $H_2$ up. For $K$ take
+its second square root as $z\sqrt{A(O_D+O_E)/z^2}$ and round the resulting
+$K$ up. All subsequent uses of $\rho$, including the denominators inside
+\eqref{en:m10:parity-values}, use this same chosen rate. The resulting
+values are
+\begin{equation}\label{en:m10:rate}
+ \begin{aligned}
+ H&=.0333534540713079,& \rho&=.1768459981227587,\\
+ H_2&=.0731174713467913,& K&=.0422059296466625 .
+ \end{aligned}
+\end{equation}
+The intermediate upper bounds below are rounded up to fourteen places for
+display only.
+\[
+ \begin{array}{c|cc}
+ \text{Part}&\text{Quantity}&\text{Upper bound}\\\hline
+ \text{bridge}&B&.01045479461400\\
+ \text{triangle}&O_D&.00389285458549\\
+ \text{four pairs}&O_E&.00487084572505\\
+ \text{direct pass}&HK_2&.00206135224466
+ \end{array}
+\]
+Keeping $H$ from \eqref{en:m10:rate} and replacing only $\rho$ by $.177$
+gives $m_\Delta+AH\cdot .177/(1-.177^2)>.017994194220$, exceeding the
+required $.017988$.
+
+\paragraph{Completion of the proof of Proposition~\ref{en:m10:result}.}
+The first two numerical columns below are \eqref{en:m10:parity-values}
+rounded up to twelve places for display. For the signed test, round each
+mass and second moment up to six places. The last column bounds the square
+root of the product of these two \emph{six-place} numbers.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Row & Mass & Second moment & Square root\\\midrule
+$b_+$ & .017987993587 & .158412338956 & .053381017638\\
+$b_-$ & .037818178854 & .146651047643 & .074473028595\\
+$d_+$ & .004745406462 & .013791017537 & .008090539661\\
+$d_-$ & .002758521352 & .020391063388 & .007500768494\\\bottomrule
+\end{tabular}
+\end{center}
+
+For these products $u$ the first-moment entry is
+$(\lfloor\sqrt{10^{12}u}\rfloor+1)/10^6$. Equivalently its numerator $l$
+satisfies $(l-1)^2\le10^{12}u<l^2$. This gives exactly the four triples
+in \eqref{en:m10:targets}, with no factorial in the last entry.\hfill$\square$
+
+\paragraph{Reproduction.}
+Run the following commands from the project root, with Python assertions
+enabled.
+\begin{verbatim}
+python3 -B proofs/ten-local-referee-2026-12-17.py
+python3 -B proofs/ten-gluing-2026-12-16.py
+python3 -B proofs/ten-moment-deepcheck-2026-12-17.py
+python3 -B triangle-paper/pair_inputs.py
+python3 -B triangle-paper/paired.py
+\end{verbatim}
+The scripts check the following, in exact rational arithmetic.
+\begin{itemize}
+\item \path{proofs/ten-local-referee-2026-12-17.py} checks the local squares
+and enumerates the constant-input example.
+\item \path{proofs/ten-gluing-2026-12-16.py} compares two sets of rounded
+constants: those of \eqref{en:r10:archive} and the rounded rates $H=.030$,
+$\rho=.177$ of Section~\ref{en:r10:adjoint}.
+\item \path{proofs/ten-moment-deepcheck-2026-12-17.py} reconstructs the
+local estimates on a $10^{-26}$ root mesh and checks
+\eqref{en:m10:geometric} for both sets, including their tails.
+\end{itemize}
+These checks also use the stored 16-step inputs from
+\path{proofs/check-short-positive-2026-12-16.py} and
+\path{proofs/audit-short-positive-2026-12-16.py}.
+
+For the parity table itself, the script \path{triangle-paper/pair_inputs.py}
+calls the function \path{verify_interfaces.replay} on
+\path{proofs/audit-short-positive-2026-12-16.py} for dimension ten, checks
+its temporary output against the archived file and uses its rational
+variables. That script computes \eqref{en:m10:rate} and $Z_{i,\sigma}$, with
+parity indices $1,0$ for $+,-$. It stores the internal costs divided by
+$z^2$ and restores the factor in $K$. The script
+\path{triangle-paper/pair_inputs.py} then applies
+\eqref{en:m10:parity-values}, checks the directional totals against the
+unsplit mass and second moment, and prints the two pairs per label. Its
+entry \texttt{10} in \path{triangle-paper/pair_inputs.json} supplies the
+six-place pairs to the function \texttt{lift} in
+\path{triangle-paper/paired.py}, which computes the first moments and checks
+the triples of Table~\ref{tab:paired}. The numerical checks concern the
+majorants only. The spatial bounds \eqref{en:m10:spatial} and the endpoint
+cover \eqref{en:m10:cover} are the inputs of this proof.

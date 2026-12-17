@@ -1,0 +1,279 @@
+{
+  "critical_claim": false,
+  "exact_probabilities": [
+    {
+      "counts": {
+        "R": 2816,
+        "direction_first_and_remainder": 32,
+        "direction_second": 24,
+        "drop_L_fails": 320,
+        "missing_D_at_zero_fails": 4,
+        "ordinary_coefficient_and_remainder": 16,
+        "wrong_plus_fails": 12
+      },
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "graph": "C4",
+      "max_order": 3,
+      "ordinary_order_two_origin": {
+        "exact": "36/893871739",
+        "free_with_carry": "5912696789728643929398319286412369408/30034640110980377619945846078500632729311721",
+        "free_without_carry": "498013005509151988411479331173281280/30034640110980377619945846078500632729311721"
+      },
+      "p": "1/19",
+      "sign_examples": {
+        "m=0,x=2": {
+          "D_times_inner_remainder_or_P": "18/2476099",
+          "R_a": "0",
+          "lhs": "360/130321",
+          "required": "-18/2476099",
+          "truncated": "6858/2476099"
+        },
+        "m=1,x=0": {
+          "D_times_inner_remainder_or_P": "-18/893871739",
+          "R_a": "0",
+          "lhs": "0",
+          "required": "18/893871739",
+          "truncated": "-18/893871739"
+        }
+      }
+    },
+    {
+      "counts": {
+        "R": 83712,
+        "direction_first_and_remainder": 72,
+        "direction_second": 54,
+        "drop_L_fails": 23040,
+        "missing_D_at_zero_fails": 12,
+        "ordinary_coefficient_and_remainder": 24,
+        "wrong_plus_fails": 51
+      },
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "graph": "ladder",
+      "max_order": 3,
+      "ordinary_order_two_origin": {
+        "exact": "1597785152/9904578032905937",
+        "free_with_carry": "196271083773998636902666877968358533347927706159057888790310830208/232293704498620356223997771606208711490535455321318916906995032002459809",
+        "free_without_carry": "23448267444536614810776201554618600715230119146994104121720882560/232293704498620356223997771606208711490535455321318916906995032002459809"
+      },
+      "p": "1/17",
+      "sign_examples": {}
+    },
+    {
+      "counts": {
+        "R": 3840,
+        "direction_first_and_remainder": 48,
+        "direction_second": 36,
+        "drop_L_fails": 552,
+        "missing_D_at_zero_fails": 6,
+        "ordinary_coefficient_and_remainder": 16,
+        "wrong_plus_fails": 18
+      },
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "graph": "K4",
+      "max_order": 3,
+      "ordinary_order_two_origin": {
+        "exact": "208/19683",
+        "free_with_carry": "351376932398914163750144/79766443076872509863361",
+        "free_without_carry": "254412358913359382819072/79766443076872509863361"
+      },
+      "p": "1/3",
+      "sign_examples": {}
+    },
+    {
+      "counts": {
+        "R": 80640,
+        "direction_first_and_remainder": 48,
+        "direction_second": 36,
+        "drop_L_fails": 20064,
+        "missing_D_at_zero_fails": 8,
+        "ordinary_coefficient_and_remainder": 24,
+        "translated_row_entries": 216,
+        "wrong_plus_fails": 24
+      },
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "graph": "C6",
+      "max_order": 3,
+      "ordinary_order_two_origin": {
+        "exact": "59904/48828125",
+        "free_with_carry": "58045333354198392352115392914816/710542735760100185871124267578125",
+        "free_without_carry": "34430847340515950328240634914816/710542735760100185871124267578125"
+      },
+      "p": "2/5",
+      "sign_examples": {}
+    }
+  ],
+  "path_constructions": [
+    {
+      "counts": {
+        "D": 1176,
+        "E": 82400,
+        "I": 263008,
+        "dir_prefix": 5047,
+        "dir_suffix": 2097,
+        "exits": 56696,
+        "first_cut": 144640,
+        "reselected_z": 3400,
+        "source": 13720,
+        "terminal": 73080
+      },
+      "graph": "K5",
+      "subgraphs": 1024
+    },
+    {
+      "counts": {
+        "D": 1044,
+        "E": 54690,
+        "I": 227504,
+        "dir_prefix": 1266,
+        "dir_suffix": 408,
+        "exits": 38783,
+        "first_cut": 142656,
+        "reselected_z": 4054,
+        "source": 5077,
+        "terminal": 55167
+      },
+      "graph": "K3,3",
+      "subgraphs": 512
+    }
+  ],
+  "path_totals": {
+    "D": 2220,
+    "E": 137090,
+    "I": 490512,
+    "dir_prefix": 6313,
+    "dir_suffix": 2505,
+    "exits": 95479,
+    "first_cut": 287296,
+    "reselected_z": 7454,
+    "source": 18797,
+    "terminal": 128247
+  },
+  "probability_totals": {
+    "R": 171008,
+    "direction_first_and_remainder": 200,
+    "direction_second": 150,
+    "drop_L_fails": 43976,
+    "missing_D_at_zero_fails": 30,
+    "ordinary_coefficient_and_remainder": 80,
+    "translated_row_entries": 216,
+    "wrong_plus_fails": 105
+  },
+  "scope": "Finite graph checks. The infinite-lattice minimum-length argument and path count are proved separately in the review.",
+  "sha256": "1d9f80e9816c27fc5fcfc645805b490452dec20f2f711d696976704973e34380",
+  "square_count_and_tail_arithmetic": [
+    {
+      "d": 9,
+      "divided_by_p6": {
+        "actual_lower_integer": 287,
+        "no_carry_upper_integer": 49
+      },
+      "ordered_squares": 288,
+      "p": "1/10000000000000"
+    },
+    {
+      "d": 10,
+      "divided_by_p6": {
+        "actual_lower_integer": 359,
+        "no_carry_upper_integer": 101
+      },
+      "ordered_squares": 360,
+      "p": "1/10000000000000"
+    }
+  ]
+}

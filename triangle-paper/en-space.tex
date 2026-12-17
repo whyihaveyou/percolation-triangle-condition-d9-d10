@@ -1,0 +1,612 @@
+\section{Closing the spatial estimates in dimensions nine and ten}
+\label{en:space:section}
+
+This appendix proves Proposition~\ref{en:space:prop}. It shows that the
+closed spatial constraints of Table~\ref{tab:space} hold at $\ps$ (the
+entry), and that at every subcritical parameter of the window at which the
+Fourier constraint and the scalar representation hold, the spatial
+constraints improve strictly. This supplies the second hypothesis of
+Proposition~\ref{prop:boot} and the spatial hypotheses of
+Corollary~\ref{cor:mainpaired}; the order in which these facts are used is
+summarized at the end of the appendix.
+
+Write $n=2d$, $\ps=1/(n-1)$, $c=1-\ps$, $t=\tau_p$ and
+$f=f_p=\widehat t$. We use $\widehat K(k)=\sum_x K(x)e^{\mathrm i k\cdot x}$,
+normalized Haar measure on $[-\pi,\pi]^d$ and
+\[
+ s=\widehat D=d^{-1}\sum_i\cos k_i,\qquad g=1-s,\qquad
+ W(A,B)=(|\cdot|^2 A)*B,\qquad W_p=W(t,t).
+\]
+Here $D$ is the uniform law of a nearest-neighbour step, $|x|$ is Euclidean
+and $|x|_1=\sum_i|x_i|$. We identify a kernel with its Fourier polynomial
+when the argument is $s$. For a Fourier transform $K$ write
+$M_2(K)=\sum_x |x|^2|K^\vee(x)|$. In this appendix $\nabla$ and $\Delta$
+denote the gradient and the Laplacian in the frequency variable $k$, and
+$P$ is the right endpoint of the window in Table~\ref{tab:window}.
+
+\begin{proposition}[Spatial entry and improvement]\label{en:space:prop}
+At $p=\ps$ the entry column below holds. At any fixed $\ps\le p\le P$ with
+$p<\pc$, suppose $0\le gf\le L=1.30$ and $(1-F)f=N$, where $N,F$ are
+transforms of real, summable, signed-permutation invariant kernels with
+\begin{equation}\label{en:space:budget}
+ N\ge m_0,\qquad M_2(N)\le u,\qquad M_2(F)\le v.
+\end{equation}
+and with $(m_0,u,v)$ given by the last column of the following display.
+The preceding column records the bounds supplied by the common paired
+calculation of Proposition~\ref{prop:paired}; they imply \eqref{en:space:budget},
+as shown after the proposition.
+\[
+\begin{array}{c|c|c|c}
+ d&P& (\inf N\text{ lower bound},M_2(N)\text{ cap},M_2(F)\text{ cap})
+ &(m_0,u,v)\\ \hline
+ 9&.060000&(.91858,.46834,2.070)&(.90,.70,2.40)\\
+10&.053978375397&(.93507,.35696,1.842)&(.91,.65,2.10)
+\end{array}
+\]
+Then the improvement column below holds. Each bound is strict and applies
+to the supremum over the indicated class, including all its signed permutations.
+\begin{center}\small
+\begin{tabular}{@{}clrrrr@{}}\toprule
+$d$&Class&Entry&Closed constraint&Improvement&Required target\\\midrule
+9&$0$&.113824&.139&.138590&.138591\\
+9&$e_1$&.113824&.138&.137909&.137910\\
+9&$2e_1$&.050890&.06251&.062505&.062506\\
+9&$e_1+e_2$&.050890&.0732&.073101&.073102\\
+9&$|x|_1\ge3$&.050890&.071&.070359&.070605\\
+10&$|x|>1$&.034645&.046&.044970&.044971\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\paragraph{Connection with the paired bounds.}
+With $x=X_++X_-$ from Table~\ref{tab:paired}, the rows are
+$(.08142,.19239,.46834)$ and $(.06493,.14845,.35696)$, respectively.
+Proposition~\ref{prop:paired} gives $N\ge1-x_0$, $M_2(N)\le x_2$ and
+\[
+ M_2(F)\le\frac{nP+(n-1)P[x_0+2x_1+(1+P)x_2]}{1-P^2}
+ <\begin{cases}2.069343& (d=9),\\1.841879&(d=10).\end{cases}
+\]
+Comparing with the last column of the display in
+Proposition~\ref{en:space:prop}, each row implies \eqref{en:space:budget}.
+The proof below uses the looser budgets $(m_0,u,v)$ throughout, except for an
+optional refinement in dimension ten. We establish the entry column first,
+without these scalar hypotheses. The rest of the proof takes the scalar
+representation and the Fourier bound $gf\le L$ as inputs.
+
+\subsection{Entry and reduction to finitely many Green function values}
+\label{en:space:green}
+This subsection proves the entry column, by comparing $W_{\ps}$ with an
+explicit Green function expression, and reduces the far region to finitely
+many orbits. Set $G_j=(g^{-j})^\vee$, $G=G_1$, $J_j=G_j(0)$ and $w=|x|^2$.
+For $1\le j\le3$, both $g^{-j}$ and $(1-|s|)^{-j}$ are integrable,
+by quadratic behaviour at zero and translation by $\pi\mathbf1$.
+The unnormalized non-backtracking walk counts $B_j$ have Fourier polynomials
+\[
+ B_0=1,\quad B_1=ns,\quad B_2=n^2s^2-n,\quad
+ B_j=nsB_{j-1}-(n-1)B_{j-2}\quad(j\ge3).
+\]
+Indeed one subtracts the immediate reversals, with $n$ choices for the
+first pair and $n-1$ thereafter. The generating function at $0<z<\ps$ is
+$(1-z^2)/[(1-z)(1-(n-1)z)+nzg]$. Inversion and $z\uparrow\ps$ give
+$\sum_j\ps^j B_j=cG$ in space by monotone convergence and domination on
+the torus by a multiple of $g^{-1}$ near the limit. A simple path of
+length $j$ is open with probability $\ps^j$ and is a non-backtracking walk,
+so a union bound over simple open paths gives $\tau_{\ps}\le cG$.
+
+For $R=(1-\lambda s)^{-1}$, $0<\lambda<1$, differentiation using
+$\Delta s=-s$ gives $-3R\Delta R=R^3-R^2-\Delta(R^2)$, where $\Delta$
+acts on $k$. Since $\widehat{W(A,B)}=-(\Delta\widehat A)\widehat B$, the
+left side is three times the transform of the damped version of $W(G,G)$.
+Invert, then increase $\lambda$ to one in the nonnegative
+walk sums on each side before subtraction. Since $0\le\tau_{\ps}\le cG$ and
+the weight $|\cdot|^2$ is nonnegative, this proves
+\begin{equation}\label{en:space:greenweight}
+ W_{\ps}(x)\le c^2W(G,G)(x)=U(x),\qquad
+ U(x)=\frac{c^2}{3}\big[G_3(x)+(w-1)G_2(x)\big].
+\end{equation}
+In particular $U(0)=U(e_1)=c^2(J_3-J_2)/3$ by $D*G_3=G_3-G_2$.
+
+We need two comparisons for all lattice sites. Separating coordinates in
+the Laplace integral gives
+\[
+ G_j(x)=\int_0^\infty \frac{e^{-r}r^{j-1}}{(j-1)!}
+ \prod_{i=1}^d I_{|x_i|}(r/d)\,\dd r,\qquad
+ I_a(z)=\sum_{h\ge0}\frac{(z/2)^{2h+a}}{h!(h+a)!}.
+\]
+The series is the $a$th Fourier coefficient of $e^{z\cos t}$, and $J_j$
+bounds the absolute integral before separation. In this subsection only,
+put $T=z\partial_z$.
+The series gives $T^2 I_a=(z^2+a^2)I_a$. For fixed $a$, $I_a/I_0\to1$
+as $z\to\infty$ since the probability density proportional to $e^{z\cos t}$
+concentrates at zero. For $R_a=I_{a+1}/I_a$ we have
+$T(I_a^2 TR_a)=(2a+1)I_a I_{a+1}>0$. The quantity inside $T$ tends to
+zero at the origin. Hence $R_a$ increases to one, proving coordinate
+monotonicity of $G_j$ in the absolute coordinates.
+
+If $x_i=a\ge2$ and $x'=x-2e_i$, the series identity
+$I_{a-2}-I_a=2(a-1)I_{a-1}/z$ yields
+\[
+ G_3(x')-G_3(x)=d(a-1)G_2(x-e_i)\ge4(a-1)G_2(x).
+\]
+Since $|x'|^2=w-4(a-1)$ and $G_2(x')\ge G_2(x)$, we get $U(x')\ge U(x)$
+whenever $|x'|^2\ge1$. For entry on $|x|>1$ make only reductions staying
+in that set. The terminal lists, omitting zeros, are $(2),(3),(2,1)$ and
+$(1^i)$ for $2\le i\le d$. Indeed a coordinate at least four always permits
+a reduction, as do two coordinates at least two. With a single two or
+three the remaining ones determine whether the reduced norm exceeds one.
+The walk arithmetic in Section~\ref{en:space:arithmetic} gives
+\[
+\begin{array}{c|cc}
+ d&U(0)=U(e_1)&\max_{\text{entry list}} U\\\hline
+ 9&\le .1138235886931624&\le .0508893675288477\\
+10&\text{unused}&\le .034644673937361
+\end{array}
+\]
+By \eqref{en:space:greenweight}, monotonicity of $U$ under the reductions
+and the symmetry of $U$, these values bound $W_{\ps}$ on the classes of
+Table~\ref{tab:space}. This proves the entry column; each entry lies below
+the corresponding closed constraint.
+
+For the distant estimates in dimension nine we also need
+\begin{equation}\label{en:space:axis}
+ |x|\ge m\quad\Longrightarrow\quad G_3(x)\le G_3(me_1)\qquad(m\in\Z_{>0}).
+\end{equation}
+For $0<l<m$, set $\theta=l^2/m^2$, $K=I_0^{1-\theta}I_m^\theta$.
+Logarithmic differentiation using the differential equation above gives
+\[
+ T\big(I_l^2 T(K/I_l)\big)
+ =-\theta(1-\theta)I_lK\big(T\log I_m-T\log I_0\big)^2\le0.
+\]
+The expression inside the outer derivative is of order $z^{l^2/m+l}$ at
+zero and tends to zero there. Thus $K/I_l$ decreases to one, giving
+$I_l\le K$. If every $|x_i|\le m$, multiply these inequalities, using
+$\sum_i x_i^2/m^2\ge1$ and $I_m/I_0\le1$, to bound the product by
+$I_0^{d-1}I_m$. If some coordinate exceeds $m$ in modulus, ordinary
+coordinate monotonicity suffices. Integration proves \eqref{en:space:axis}.
+
+\subsection{The weighted prefix and its Fourier estimates}
+\label{en:space:prefix}
+For the improvement fix $p$ with $\ps\le p\le P$ and $p<\pc$, and assume
+\eqref{en:space:budget} and the other scalar hypotheses of
+Proposition~\ref{en:space:prop}. This subsection splits $W_p$ into a finite
+walk part and a remainder $T$, and bounds the transform of $T$ pointwise.
+Set
+\[
+ H=\sum_{j=0}^{37}P^jB_j,\qquad Q=P^{38}B_{38},\qquad V=Q*t.
+\]
+For a simple open path of length at least 38, fix its first 38 bonds.
+The remaining connection uses none of those bonds, so it occurs disjointly
+from the prefix event. Both events are increasing, so by BK and $p\le P$ the
+probability is at most $P^{38}$ times the unrestricted two-point function.
+Include the empty remainder and enlarge the prefix count to all
+non-backtracking walks. Shorter paths give $H$, including the empty path.
+Thus $0\le t\le H+V$ in space. Since the weight $|\cdot|^2$ is nonnegative,
+in particular
+\[
+ W_p(x)\le W(H,H)(x)+T(x),\qquad
+ T=W(H,V)+W(V,H)+W(V,V).
+\]
+All subsequent Fourier estimates apply to these individual terms.
+
+At fixed subcritical $p$, $f$ is twice continuously differentiable by
+the exponential decay of $\tau_p$ \cite{Men86,AB87,DCT}. The moment hypotheses allow two derivatives of $N,F$.
+Since $f\ge0$ and $N>0$, both $f$ and $1-F$ are strictly positive.
+For $K=N,F$, coordinate reflection and $|\sin(jt)|\le|j\sin t|$ give
+$|\partial_i K|\le |\sin k_i|\sum_x x_i^2|K^\vee(x)|
+=M_2(K)|\sin k_i|/d$. Also $|\Delta K|\le M_2(K)$. Put
+\[
+ Y=\frac{1-s^2}{d},\qquad b=\frac{L(ug+Lv)}{m_0},\qquad
+ a=b\left(1+\frac{2vL(1+s)}{d m_0}\right).
+\]
+We have $|\nabla s|^2=d^{-2}\sum_i\sin^2 k_i\le Y$ by convexity,
+so $|\nabla K|\le M_2(K)\sqrt Y$. Differentiating $(1-F)f=N$ gives
+\[
+ (1-F)\nabla f=\nabla N+f\nabla F,\qquad
+ (1-F)\Delta f=\Delta N+2\nabla F\cdot\nabla f+f\Delta F.
+\]
+Use $(1-F)^{-1}=f/N$, the hypotheses $N\ge m_0$ and $f\le L/g$, the
+consequences $|\nabla N|\le u\sqrt Y$, $|\nabla F|\le v\sqrt Y$, $|\Delta N|\le u$,
+$|\Delta F|\le v$, and $Y/g=(1+s)/d$ to obtain, off zero,
+\begin{equation}\label{en:space:der}
+ |\nabla f|\le\sqrt Y\,b/g^2,\qquad |\Delta f|\le a/g^2.
+\end{equation}
+
+\paragraph{Pointwise majorants.}
+For a polynomial $A$ write $\mathcal U[A]$ for the nonnegative polynomial
+majorant of $|A|$ on $[-1,1]$ constructed in
+Section~\ref{en:space:arithmetic}. Primes denote polynomial derivatives.
+Define the following functions, with $i=0,1$ and $J=H,Q$ respectively,
+\begin{align*}
+ B(s)&=\frac{L}{g}\big(\mathcal U[sH'Q]+Y\mathcal U[H''Q]\big),\\
+ C_i(J)&=\frac{L^{1+i}}{g^{1+i}}
+   \big(\mathcal U[sJQ']+Y\mathcal U[JQ'']\big)\\
+ &\hspace{10mm}+\frac{L^i}{g^{2+i}}
+   \big(2Yb\mathcal U[JQ']+a\mathcal U[JQ]\big),\\
+ \mathcal B(s)&=B(s)+C_0(H)+C_1(Q),\qquad P_0(s)=g^3\mathcal B(s).
+\end{align*}
+These expressions follow from $\widehat{W(A_1,A_2)}=-(\Delta\widehat A_1)
+\widehat A_2$ and $\Delta H=H''|\nabla s|^2-sH'$. Indeed the four terms in
+$C_i$ come from $-J f^i\Delta(Qf)$ by the product rule and
+\eqref{en:space:der}. Hence $|\widehat T|\le \mathcal B$ pointwise a.e. All
+singularities here have order at most $g^{-3}$. The ten summands, integrated
+in the displayed order within each group, have the following upper bounds.
+\begin{center}\small
+\begin{tabular}{@{}crr@{}}\toprule
+Term&$d=9$&$d=10$\\\midrule
+$B$, first &.002172931624049&.000675227930672\\
+$B$, second&.000591345273822&.000188535633346\\
+$C_0(H)$, first &.006294237594496&.002023013812569\\
+second&.004072248813012&.001374498683594\\
+third&.009861781561326&.002479047385077\\
+fourth&.029454820181792&.005867776611393\\
+$C_1(Q)$, first &.003151949129346&.000774698533480\\
+second&.000894178629555&.000238998504244\\
+third&.004962411514056&.000954864229013\\
+fourth&.037053973527201&.005134974624229\\\bottomrule
+\end{tabular}
+\end{center}
+Here and below each decimal bounds a separate evaluation, with sums taken
+before rounding the entries for display.
+
+\paragraph{Bounds depending on the displacement.}
+Let $R=Qf$ and introduce
+\[
+ A_H=L\int\frac{\mathcal U[HQ]}g,\qquad B_H=\int B,\qquad
+ M=L^2\int\frac{Q^2}{g^2},\qquad E_V=\int|\nabla R|^2.
+\]
+Then $H*V\le A_H$ and $W(H,V)\le B_H$ at every site, since a Fourier
+coefficient is at most the integral of the absolute value of the transform,
+and $0\le f\le L/g$. Expanding $|x-y|^2$ in
+$W(V,H)$ and applying Cauchy--Schwarz with weights $H(y)V(x-y)$ gives
+\[
+ W(H,V)(x)+W(V,H)(x)\le 2B_H+wA_H+2\sqrt{wA_HB_H}.
+\]
+Since $R$ is real, $-R\Delta R=|\nabla R|^2-\Delta(R^2)/2$.
+Taking coefficients and using $R^2\le L^2Q^2/g^2$ gives
+$W(V,V)(x)\le E_V+wM/2$. Consequently, for every $x$ with $w=|x|^2$,
+\begin{equation}\label{en:space:extra}
+ T(x)\le \mathcal E(w):=2B_H+wA_H+2\sqrt{wA_HB_H}+E_V+wM/2.
+\end{equation}
+For an optional improvement in dimension nine, the cross term equals
+$-2x\cdot m$ before taking absolute values, where
+\[
+ m_i=\sum_y y_i H(y)V(x-y)=\frac1d\int H'Q f\sin k_i\sin(x_i k_i)
+                       \prod_{j\ne i}\cos(x_j k_j).
+\]
+This follows by reflection in each frequency coordinate. Bound the second
+sine by $|x_i\sin k_i|$, then average $\sin^2 k_i$ over coordinates by
+symmetry of $|H'Q|/g$. The average is at most $1-s^2$ by convexity, giving
+the alternative
+$2wD_H/d$ in place of the square-root term, with
+$D_H\le L\int(1+s)\mathcal U[H'Q]\le .000233117498203$ for $d=9$.
+This alternative is used only in the reflection estimate \eqref{eq:refl}.
+
+\subsection{Energy estimates in the two dimensions}\label{en:space:energy}
+This subsection bounds the energy $E_V$ in \eqref{en:space:extra} and
+collects the scalar bounds entering $\mathcal E(w)$.
+Write $A=L^2\int Y(Q')^2/g^2$, which bounds $\int f^2|\nabla Q|^2$ since
+$f\le L/g$ and $|\nabla Q|^2=(Q')^2|\nabla s|^2\le(Q')^2Y$.
+In dimension ten the triangle inequality in $L^2$ and \eqref{en:space:der}
+give
+\[
+ E_V\le (\sqrt A+\sqrt{A_2})^2,\qquad
+ A_2=\int\frac{Q^2 b^2(1+s)}{d g^3}\le .001400664601400.
+\]
+In dimension nine use $r=1/f$, which is smooth since $f>0$. Differentiating
+$Nr=1-F$ twice, using $\nabla r=-\nabla f/f^2$, the bounds on the derivatives
+of $N,F$ and $N\ge m_0$, and then $f\le L/g$ and \eqref{en:space:der}, gives
+\[
+ m_0 f^3|\Delta r|\le vf^3+uf^2+2u\sqrt Y f|\nabla f|
+ \le (L^3v+L^2ug+2LuYb)/g^3.
+\]
+Put $A_0=\int f^2|\nabla Q|^2$, $C=\int Qf\nabla Q\cdot\nabla f$ and
+$E=\int Q^2|\nabla f|^2$. Integrating the divergences of
+$Q^2f^3\nabla r$ and $Qf^2\nabla Q$ on the torus yields
+\[
+ 3E=\int Q^2f^3\Delta r-2C,\qquad 2C=-A_0-\int Qf^2\Delta Q.
+\]
+All functions in these identities are smooth enough on the whole torus
+at the fixed parameter. Eliminating $C$ in $E_V=A_0+2C+E$ gives
+\begin{align*}
+ 3E_V&=A_0+\int Q^2f^3\Delta r-2\int Q f^2\Delta Q\le A+I+2K,\\
+ I&=\int\frac{Q^2(L^3v+L^2ug+2LuYb)}{m_0g^3}\le.0147487522067390,\\
+ K&=L^2\int\frac{\mathcal U[sQQ']+Y\mathcal U[QQ'']}{g^2}
+      \le.0040461277589003.
+\end{align*}
+In particular $K$ is the sum of the first two integrals from $C_1(Q)$.
+The bounds used in \eqref{en:space:extra} are
+\[
+\begin{array}{c|rr}
+ &d=9&d=10\\\hline
+ A_H&.0001450400615125&.000047147319378\\
+ B_H&.0027642768978698&.000863763564018\\
+ M&.0000733733414772&.000018241772134\\
+ A&.0009217059814595&.000246266954003\\
+ E_V&.0079209045686663&.002821558994151
+\end{array}
+\]
+
+\subsection{Finite orbit sums and the ten-dimensional far region}
+\label{en:space:orbits}
+This subsection evaluates $W(H,H)$ exactly on finitely many orbits near the
+origin, combines it with \eqref{en:space:extra}, and completes the proof in
+dimension ten. For a polynomial $A=\sum_j a_j s^j$ use
+$[A]_x=\sum_j a_j p_j(x)$ with $p_j(x)=D^{*j}(x)$. The identity
+$|\nabla s|^2=(1-s(2k))/n$, where $s(2k)$ denotes $s$ evaluated at $2k$,
+gives the exact formula
+\begin{equation}\label{en:space:head}
+ W(H,H)(x)=[sHH'-HH''/n]_x+
+ \frac1{n^2}\sum_{i=1}^d\sum_{\sigma=\pm1}[HH'']_{x+2\sigma e_i}.
+\end{equation}
+All shifts occur with their multiplicities. For instance at $2e_1$ in
+nine dimensions the multiplicities of $0,4e_1,2e_1+2e_2$ are $1,1,16$.
+Use nonincreasing lists of positive integers with sum $|x|_1$ and length
+at most $d$, including the empty list for zero. The near lists are the
+67 orbits at levels $0$ through $8$ in dimension nine and the 28 orbits at
+levels $2$ through $6$ in dimension ten. The following are upper bounds
+from \eqref{en:space:head} and \eqref{en:space:extra}. The last column
+uses the square-root estimate throughout.
+\[
+\begin{array}{c|l|r|r}
+ d&x& W(H,H)(x)&W(H,H)(x)+\mathcal E(w)\\\hline
+9&0&.125140070761624&.138589529126030\\
+9&e_1&.123010918448719&.137908485622483\\
+9&2e_1&.045795519006554&.062504648454177\\
+9&e_1+e_2&.057496511527169&.073100358064668\\
+9&3\le |x|_1\le8&\text{included at each }x&.046411521127412\\
+10&2\le |x|_1\le6&\text{included at each }x&.044969847659235
+\end{array}
+\]
+At $2e_1$ the mixed and long-pair costs in dimension nine are at most
+$.008641478196004$ and $.008067651251621$. For the reflection bound in
+\eqref{eq:refl}, the displayed entries give
+$W(H,H)(2e_1)+2B_H+4A_H+E_V+2M<.059971885$.
+Adding $8D_H/9<.000207216$ gives a total below $.060180$. In dimension ten the largest computed near bound
+occurs at $e_1+e_2$, where the three terms are bounded by
+$.039737442248913$, $.002392604644038$ and $.002839800766284$.
+
+For the remaining sites use $H\le ((n-1)P)^{37}cG$ term by term, since
+$(n-1)P\ge1$. Thus $W(H,H)\le ((n-1)P)^{74}U$. Reduce coordinates by
+two as in Section~\ref{en:space:green}, staying in the far region. In
+nine dimensions every site of level at least 11 has a reducible coordinate,
+so the 71 orbits at levels 9 and 10 suffice. In ten dimensions use levels
+7 and 8 together with $(1^9)$ and $(1^{10})$, giving 39 orbits. These
+last two are needed because they have no reducible coordinate. Maximizing
+the Green bound on these lists gives
+\begin{align*}
+ \sup_{|x|_1\ge9} W(H,H)(x)&\le .0157788673776984\quad(d=9),\\
+ \sup_{|x|_1\ge7} W(H,H)(x)&\le .012268062060910\quad(d=10).
+\end{align*}
+In dimension ten $T(x)\le B_H+\int C_0(H)+\int C_1(Q)$ everywhere, since
+$|\widehat T|\le\mathcal B$ and a Fourier coefficient is at most the integral
+of the absolute value of the transform.
+The two integrals are bounded by $.011744336492632$ and $.007103535890965$,
+respectively. The far total is below $.031980$. Together with the near bound
+$.044969847659235$ on $2\le|x|_1\le6$ this is below the target $.044971$,
+proving the ten-dimensional improvement.
+
+\paragraph{A stronger consequence of the paired row in dimension ten.}
+This optional refinement is not needed for Proposition~\ref{en:space:prop}.
+Keeping the preceding integrals, replace only the gradient estimate for $f$
+entering $A_2$ in the near calculation, using the values of the paired row
+in place of $(m_0,u,v)$. The ratio of the new $b$ to the old $b$ is at most
+\[
+ \frac{.91}{.93507}\max\left\{\frac{.35696}{.65},\frac{1.842}{2.10}\right\}
+ <\frac67.
+\]
+This ratio bound holds pointwise in $s$, and the integrand of $A_2$ contains
+the factor $b^2$. Hence the energy can be bounded by
+$(\sqrt A+\tfrac67\sqrt{A_2})^2<(2/125+\tfrac67\,3/80)^2<.00232$.
+On the 28 near orbits the same finite calculation gives
+\[
+ \max_{2\le |x|_1\le6}\left[W(H,H)(x)+2B_H+wA_H+2\sqrt{wA_HB_H}+wM/2\right]
+ <.042148289.
+\]
+To reproduce this number, sum the three entries of each row of
+\texttt{near\_rows} in the output of the routine \texttt{spatial} of the
+ten-dimensional script (Section~\ref{en:space:arithmetic}) and subtract its
+common rational \texttt{energy} before display rounding. The maximum is bounded by
+$.042148288665083381$. Adding $.00232$ and using the unchanged far bound
+gives $\sup_{|x|>1} W_p(x)<.044469$. This uses $1.842$ for $M_2(F)$.
+
+\subsection{The nine-dimensional far region}\label{en:space:images}
+This subsection completes the proof in dimension nine by treating the class
+$|x|_1\ge9$. For $|x|_1\ge9$ and $w\le143$, the far bound on $W(H,H)$ plus
+$\mathcal E(143)$ is at most $.070358975532432$, since $\mathcal E$ is
+nondecreasing in $w$. For $w\ge144$ we
+exploit the symmetries of the full remainder $T$. Place a smallest absolute
+coordinate last and write $x=(y,x_9)$ with $y\in\Z^8$. Act on each of the two
+blocks of four coordinates of $y$ by the same one of the four maps
+\[
+ (a,b,c,d')\longmapsto
+ (a,b,c,d'),\quad(-b,a,-d',c),\quad(-c,d',a,-b),\quad(-d',-c,b,a)
+\]
+where the four vectors on the right specify the four choices. Include
+their simultaneous negatives on both blocks and leave $x_9$ fixed.
+For distinct maps $U,V$ on the eight coordinates,
+$(U-V)^T(U-V)$ equals $4I$ for opposite maps and $2I$ otherwise, by
+multiplication. Thus the eight images $x_j$ have pairwise squared distance
+at least $2|y|^2\ge16w/9\ge256$, using $x_9^2\le w/9$. Set
+$Z=\tfrac18\sum_j e^{-\mathrm i k\cdot x_j}$. All eight maps are signed
+permutations of the coordinates, and $T$ is invariant under these since
+$H$, $Q$ and $t$ are. Invariance of $T$, the pointwise bound
+$|\widehat T|\le\mathcal B$ and Cauchy--Schwarz give
+\begin{equation}\label{en:space:average}
+ T(x)=\left|\int\widehat T Z\right|\le\int \mathcal B|Z|
+ \le\left(\int \mathcal B\int \mathcal B|Z|^2\right)^{1/2}.
+\end{equation}
+
+We bound the second integral by a polynomial with nonnegative coefficients.
+Define
+\[
+ P_+=10^{-7}+22s^{36}+26s^{38}+25s^{78}+5s^{80},\qquad R_*=P_+-P_0.
+\]
+The polynomial test in Section~\ref{en:space:arithmetic} certifies
+$\operatorname{Even}_s[(1+s)^3 R_*(s)]\ge0$, where the even part averages
+at $s$ and $-s$. The individual difference is negative at $s=-.9$.
+All $x_j$ have the same coordinate sum modulo two, so $|Z|^2$ is invariant
+under $k\mapsto k+\pi\mathbf1$. This translation sends $s$ to $-s$ and
+allows us to integrate the inequality
+\[
+ \frac12\left(\frac{R_*(s)}{(1-s)^3}+\frac{R_*(-s)}{(1+s)^3}\right)
+ =\frac{\operatorname{Even}_s[(1+s)^3R_*(s)]}{(1-s^2)^3}\ge0
+\]
+against $|Z|^2$, ignoring the two null endpoints. Thus
+$\int \mathcal B|Z|^2\le\int (P_+/g^3)|Z|^2$.
+Since $D*G_3=G_3-G_2\le G_3$, every off-diagonal coefficient of
+$P_+/g^3$ in this average is bounded by $P_+(1)G_3(16e_1)$ using
+\eqref{en:space:axis} with $m=16$. More precisely, $P_+$ has nonnegative
+coefficients, the coefficient of $s^m/g^3$ at a site is
+$D^{*m}*G_3=\sum_rc_3(r)p_{r+m}\le G_3$ because the weights $c_3(r)$ of
+Section~\ref{en:space:arithmetic} are nondecreasing in $r$, and
+the differences $x_j-x_l$ with $j\ne l$ have Euclidean norm at least $16$. There are eight diagonal and 56 off-diagonal terms.
+The axis estimate is $G_3(16e_1)\le.0000765272239128$. Combining it with
+\[
+ \int \mathcal B\le.0985098776571087,\qquad
+ \int P_+/g^3\le.1021619858839976,
+\]
+and with $W_p\le W(H,H)+T$ and the far bound on $W(H,H)$, we obtain
+\[
+ W_p(x)\le .0157788673776984+
+ \sqrt{\frac{\int \mathcal B}{8}
+ \left(\int P_+/g^3+7P_+(1)G_3(16e_1)\right)}<.057881.
+\]
+Both far bounds are below the target $.070605$ for the class $|x|_1\ge3$,
+and together with the near orbit table this proves the improvement column
+in dimension nine.
+
+\subsection{Reproducing the integral bounds}\label{en:space:arithmetic}
+The following specifications determine the finite computations behind the
+numerical bounds of this appendix. They are carried out in exact rational
+arithmetic by two independent dimension-specific scripts,
+\path{proofs/nine-spatial-redteam-2026-12-17.py} for $d=9$ and
+\path{proofs/ten-spatial-redteam-2026-12-17.py} for $d=10$, each run from
+the repository root with \texttt{python3 -B}.
+For dimension nine the relevant routines are \texttt{count\_walks},
+\texttt{green}, \texttt{integrate}, \texttt{certify}, \texttt{envelope}
+and the block from the weighted prefix to the five spatial comparisons.
+In dimension ten they are \texttt{ways}, \texttt{returns}, \texttt{green},
+\texttt{positive}, \texttt{integral}, \texttt{absolute} and \texttt{spatial}.
+Only walk probabilities and the displayed scalar budgets enter these
+spatial computations. The other checks and comparisons with stored outputs
+in the scripts are independent of the spatial bounds.
+
+\paragraph{Walk coefficients and their tails.}
+By integrability of $(1-|s|)^{-j}$,
+$G_j(x)=\sum_{r\ge0}c_j(r)p_r(x)$ with $c_j(r)=\binom{r+j-1}{j-1}$.
+For $x_i\ge0$, conditional exchangeability of the steps gives
+$p_{r-1}(x-e_i)-p_{r-1}(x+e_i)=nx_i p_r(x)/r$ by counting the signed
+last step. Add the ordinary last-step formula to obtain
+\begin{equation}\label{en:space:rec}
+ p_r(x)=\frac{r}{d(r+|x|_1)}\sum_{i=1}^d p_{r-1}(x-e_i),\qquad
+ p_0(x)=\one_{\{x=0\}}.
+\end{equation}
+Reflect and sort coordinates after each step. In dimension nine the script
+computes integer counts $n^r p_r(x)$ by this recursion through $m=288$
+and through $m=1152$ for $16e_1$. In dimension ten it uses $m=192$ and
+separates the last coordinate $a$ of $x=(x',a)$. For $h=|x|_1$ and
+$r=h+2l$ the count is
+\[
+ C_l(x)=\sum_{i=0}^l\binom{r}{a+2i}\binom{a+2i}{i}C_{l-i}(x'),
+ \qquad C_l(\varnothing)=\one_{\{l=0\}}.
+\]
+This chooses the positions and signs of the last-coordinate steps. Other
+lengths give zero unless $r-h$ is even and nonnegative.
+
+For the longer return series keep only states $(1^i)$, $0\le i\le d$.
+In \eqref{en:space:rec} their predecessor multiplicities are $i$ at $i-1$
+and $d-i$ at $i+1$. Alternate the two parities. For $d=9$ take
+$K=160000$ and round down in units $2^{-175}$ through step $2K$.
+The row sums are at most one, so the error at step $r$ is at most
+$r2^{-175}$. Add $2K^2c_j(2K)2^{-175}$ to the upper sum. For $d=10$
+take $K=65536$ and propagate both endpoints by directed rounding in units
+$2^{-192}$.
+
+For $k\ge256$, translate by $\pi\mathbf1$ to restrict to $s\ge0$ and
+bound $s^{2k}$ by $e^{-2k(1-s)}$. The inequality
+$1-\cos t\ge(11/24)\min(t^2,1)$ on $[-\pi,\pi]$ follows from Taylor's
+bound for $|t|\le1$ and monotonicity in $|t|$. Extending the central
+Gaussian integral to the line and using $\pi\ge3$ gives
+\[
+ p_{2k}(0)\le 2\left(\sqrt{d/(11k)}+e^{-11k/(12d)}\right)^d
+ \le C_d k^{-d/2},\qquad (C_9,C_{10})=(1,2).
+\]
+Indeed $\sqrt{k}e^{-11k/(12d)}$ is decreasing there. At 256 use
+$e^z\ge z^j/j!$ with $j=6,8$, respectively, giving bracket constants
+below $.91,1$ after multiplication by $\sqrt k$, and $2(.91)^9<1$.
+The tail beyond $2K$ is thus bounded by
+\[
+ \frac{C_d K^{j-d/2}}{d/2-j}\prod_{i=1}^{j-1}\frac{2+i/K}{i}.
+\]
+Here are outward enclosures, with the full rational endpoints retained in
+all signed calculations.
+\[
+\begin{array}{cc|rr}
+ d&j&J_j\text{ lower}&J_j\text{ upper}\\\hline
+ 9&1&1.06774608638140391290&1.06774608638140391309\\
+ 9&2&1.23987303101437768915&1.23987303101445581441\\
+ 9&3&1.62536149220027003370&1.62536151303379867995\\
+10&1&1.0595437478882610712&1.0595437478882610714\\
+10&2&1.2056074822403674088&1.2056074822403721459\\
+10&3&1.5081744307039319&1.5081744311696039672
+\end{array}
+\]
+For an even cutoff $m$ let $S$ be the upper endpoint for $J_j$ minus
+the exact origin sum through $m$ and $D_m=c_j(m)p_m(0)$. At even sites
+add $S$ to the partial sum since $p_{2k}(x)\le p_{2k}(0)$. At odd sites
+use $S'=(m+j)(S+D_m)/(m+1)$ in dimension nine, by the preceding even
+return bound and the maximal ratio of consecutive weights. In dimension
+ten use $(S'+S)/2$, since Cauchy--Schwarz on the two halves of an odd
+walk bounds its probability by the mean of the adjacent even returns.
+The next even return has at least the odd weight. This explains the
+boundary term $D_m$. At the origin of \eqref{en:space:greenweight} use
+the lower endpoint for the subtracted $J_2$.
+
+\paragraph{Polynomial signs and integrals.}
+For every absolute value above, write $A(s)=E(s^2)+sO(s^2)$ and certify
+$E,O\ge-\eta$ on $[0,1]$, with $\eta=10^{-14}$ for $d=9$ and $10^{-15}$
+for $d=10$. Then
+\[
+ \mathcal U[A]=E(s^2)+\tfrac12(1+s^2)O(s^2)+4\eta\ge |A(s)|.
+\]
+Indeed $|E|\le E+2\eta$ and $|O|\le O+2\eta$, and one can replace $|s|$
+by $(1+s^2)/2$ multiplying the nonnegative bound for $|O|$.
+For dimension nine test each polynomial $P$ after adding the allowance.
+On $[i/q,(i+1)/q]$ require nonnegative coefficients in
+\[
+ [q(1+t)]^{\deg P}P\left(\frac{i+(i+1)t}{q(1+t)}\right).
+\]
+This covers $0\le t<\infty$ and the endpoint by continuity. Start at
+$[0,1]$ and trisect unverified cells. For the even part in
+Section~\ref{en:space:images} use the polynomial in $s^2$ with allowance
+zero. For dimension ten use Bernstein coefficients of $P=\sum_j a_j z^j$
+of degree $h$, given by $\sum_{j\le i}a_j\binom ij/\binom hj$ at index $i$.
+Bisect unverified cells by repeated adjacent averaging of coefficients.
+Nonnegative coefficients suffice by nonnegativity of the Bernstein basis.
+Both scripts stop with an error if an unverified cell reaches depth 12.
+
+For $\int P(s)/g^j$ repeatedly split $P=P(1)+(1-s)P_1$ until only the
+polynomial remainder remains. Equivalently use
+$s^i/g^j=s^{i-1}/g^j-s^{i-1}/g^{j-1}$ for $i,j>0$. Integrate the
+remainder with the exact returns and combine the coefficient of each
+$J_j$ before taking its upper endpoint for a positive coefficient and
+its lower endpoint for a negative one. For any square root of $x\ge0$
+use $(1+\lfloor\sqrt{\lfloor t^2x\rfloor}\rfloor)/t$ with $t=10^{20}$
+or $10^{24}$ in dimensions nine and ten, respectively. Zero may be
+kept exact. This completes the verification of Proposition~\ref{en:space:prop}.
+
+\paragraph{Order of use.}
+At $\ps$ the Green comparison supplies the closed spatial constraints
+without an infrared assumption. At $\ps$ and at every subcritical point
+of the window satisfying the closed constraints, the paired argument,
+given its kernel hypotheses, supplies the scalar inputs and a strict
+Fourier improvement. Proposition~\ref{en:space:prop} then improves every
+spatial constraint. On any compact initial segment with right endpoint
+$p'<\pc$, $(1+|x|^2)\tau_{p'}(x)$ is summable by subcritical exponential
+decay. Pointwise continuity follows by finite-box approximation, with
+escape probabilities bounded at $p'$. Dominated convergence gives
+continuity in weighted $\ell^1$, hence uniform continuity of the Fourier
+transforms and weighted convolutions in the parameter on that segment.
+The maximum excess over the closed constraints cannot have a first zero.
+This supplies both spatial hypotheses of Corollary~\ref{cor:mainpaired},
+including the endpoint $P$ when subcritical.

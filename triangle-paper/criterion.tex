@@ -1,0 +1,85 @@
+\section{The critical endpoint and the mean-field exponents}\label{sec:criterion}
+This section proves Theorem~\ref{thm:window}. The only percolation input is a differential inequality for $\chi$, which is valid in every dimension; the dimension enters only through the hypothesis on $U_p$.
+
+\subsection{Loss under cluster deletion}
+For $p<\pc$ the sharpness of the phase transition \cite{Men86,AB87,DCT} gives $\chi(p)<\infty$, and the susceptibility is differentiable on $[0,\pc)$ \cite[Section~1.1]{Hutchcroft}, \cite{Grimmett}. First we prove the differential inequality
+\begin{equation}\label{eq:russo}
+ n\chi(p)^2(1-U_p)\le (1-p)\chi'(p)\le n\chi(p)^2.
+\end{equation}
+Write $\tau_{A^c}(v,x)$ for the connectivity probability in the induced graph off $A$, with value zero if either endpoint has been removed. Russo's formula \cite{Russo}, with a pivotal edge in its closed state, gives
+\begin{equation}\label{eq:delete}
+ (1-p)\chi'(p)=\sum_{b,e,x}\E_p\left[\one_{\{b\in K\}}\tau_{K^c}(b+e,x)\right].
+\end{equation}
+Here $e$ runs over all $n$ signed unit vectors and $K$ is the cluster of the origin in the given configuration. Each closed pivotal edge has just one orientation from the origin cluster to the component of $x$. Conditional on $K$ the unexamined edges off $K$ retain their product law.
+
+First integrate the finite-box identity over $[a,b']\subset(0,\pc)$ after division by $1-p$. Couple all boxes by uniform thresholds. Realize the connection off the root cluster using a second, independent family of thresholds. At fixed $p$ the finite-box root cluster eventually equals the full finite cluster almost surely. Once this happens the connection events in the complement increase to the full event there. Each expected summand, including the divisor, is bounded by
+\[
+ (1-b')^{-1}\tau_{b'}(b)\tau_{b'}(b+e-x),
+\]
+whose sum is $n\chi(b')^2/(1-b')$. Dominated convergence gives the integrated identity. For continuity at any fixed interior parameter, consider the clusters of $0$ in the first copy and of $b+e$ in the second, both at $b'$. These are almost surely finite. None of their finitely many incident thresholds equals the fixed parameter almost surely. The two indicators are thus locally constant there for almost every pair of configurations. The same domination gives continuity after taking expectations and summing, proving \eqref{eq:delete} pointwise.
+
+Restoring all vertices gives $n\chi(p)^2$. To bound the excess write $t=\tau_p$. If a connection from $b+e$ to $x$ is lost upon deletion, a simple path visits some $y\in K$. For a fixed removed set, the van den Berg--Kesten inequality \cite{BK} bounds its probability by the sum of $t(b+e-y)t(y-x)$ over these $y$. This includes endpoint intersections. The tree-graph inequality \cite{AN} gives
+\[
+ \PP_p(b,y\in K)\le\sum_z t(z)t(b-z)t(y-z)
+\]
+by splitting an open tree joining $0,b,y$ at its branch vertex. Consequently the excess is at most
+\[
+ \sum_{e,b,y,x,z}t(z)t(b-z)t(y-z)t(b+e-y)t(y-x)
+ =\chi(p)^2\sum_e t^{*3}(e)=n\chi(p)^2 U_p.
+\]
+This proves \eqref{eq:russo}. All rearrangements concern nonnegative sums.
+
+\subsection{Why the window reaches criticality}
+The mechanism is elementary: by \eqref{eq:russo} and the hypothesis $U_p\le u$, the reciprocal susceptibility decreases at least linearly on the window, starting from at most $1/b$. It must therefore vanish no later than at $Q$, and it vanishes exactly at $\pc$. Figure~\ref{fig:window}(a) shows the resulting envelope in both dimensions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/window.pdf}
+\caption{(a) Upper envelope $b/\chi(p)\le1-bA(p-\ps)$ from \eqref{eq:rate}, in the normalized window coordinate, for the two rows of Table~\ref{tab:window}. The envelope reaches zero at $Q$, strictly before the end $P$ of the window, so $\pc\le Q$. In dimension nine $Q$ lies very close to $P$. (b) Successive upper bounds on $\tr_{\pc}$: (i) $u/\ps$ from Theorem~\ref{thm:window}; (ii) first-edge conditioning using only the window hypothesis on $U_p$; (iii) first-edge conditioning with $q=np$ and the bounds of Table~\ref{tab:nine-ten-handoff}; (iv) the final bound of Theorem~\ref{thm:nine-ten-application}. The vertical axis is logarithmic and starts at the trivial lower bound $\tr_{\pc}\ge1$.}\label{fig:window}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+The estimate $\ps<\pc$ is proved at the start of Section~\ref{sec:seed}. Put $R=1/\chi$, which is finite and positive on $[\ps,\pc)$. On the window, \eqref{eq:russo} implies
+\begin{equation}\label{eq:rate}
+ A:=\frac{n(1-u)}{1-\ps}\le -R'(p)\le\frac{n}{1-P}=:B.
+\end{equation}
+The lower bound uses $U_p\le u$ and $1-p\le1-\ps$; the upper bound uses $1-p\ge1-P$. If $\pc>P$, then $0<R(P)\le b^{-1}-A(P-\ps)<0$, since $P>Q$. Hence $\pc\le P$. By \cite[Proposition~1.2]{DCT} (see also \cite{AN}), $\chi(\pc)=\infty$. The left continuity of $p\mapsto\tau_p(x)$ proved below and monotone convergence give $\chi(q)\uparrow\chi(\pc)$ as $q\uparrow\pc$, so $R(q)\to0$. Integrating \eqref{eq:rate} on $[p,q]$ and taking the limit yields $A(\pc-p)\le R(p)\le B(\pc-p)$. At $p=\ps$ this proves $\pc\le Q$. Inversion gives \eqref{eq:sandwich}, which implies \eqref{eq:gamma}.
+
+For every $z$ and every unit vector $e$, positive association (Harris's inequality \cite{Harris}) of the connection event and the event that $\{z,z+e\}$ is open gives $t(z+e)\ge p\,t(z)$. Multiplying by the two other nonnegative factors and summing gives
+\begin{equation}\label{eq:fkg}
+ p\tr_p\le U_p.
+\end{equation}
+For each $x$, the connection $0\leftrightarrow x$ is a countable union of finite-path events. Under the uniform coupling, almost surely no edge has threshold exactly $\pc$. It follows that $\tau_p(x)\uparrow \tau_{\pc}(x)$. Apply monotone convergence in the spatial sum \eqref{eq:triangle} to get $\tr_{\pc}\le u/\pc\le u/\ps$.
+
+\paragraph{Application of the triangle-condition theorems.}
+The lattice with its nearest-neighbour edges is a connected, locally finite Cayley graph. Its two-point matrix is $T_p(x,y)=\tau_p(y-x)$, so by translation invariance and symmetry
+\[
+ \sum_{x,y}T_{\pc}(0,x)T_{\pc}(x,y)T_{\pc}(y,0)=\tau_{\pc}^{*3}(0)<\infty.
+\]
+This is the triangle condition in the Bernoulli-$p$ formulation of \cite[Section~1.1]{Hutchcroft}. The susceptibility comparison of Aizenman and Newman \cite{AN} and the volume and percolation comparisons of Barsky and Aizenman \cite{BA}, stated together in \cite[eqs.~(1.1)--(1.3)]{Hutchcroft}, give
+\begin{equation}\label{eq:classic}
+ \chi(\pc-t)\asymp t^{-1},\qquad
+ \PP_{\pc}(|K|\ge k)\asymp k^{-1/2},\qquad
+ \theta(\pc+t)\asymp t
+\end{equation}
+as $t\downarrow0$ and $k\to\infty$. Here $\asymp$ means two-sided comparison by positive constants. The first estimate also follows directly from \eqref{eq:sandwich}. Taking logarithms gives \eqref{eq:gamma} and $\lim_{t\downarrow0}\log\theta(\pc+t)/\log t=1$. The upper tail bound gives $\theta(\pc)=0$. Translation invariance and a countable union over vertices give simultaneous finiteness of all clusters almost surely.
+
+\paragraph{The magnetic-field convention.}
+Write $F(k)=\PP_{\pc}(|K|\ge k)$ and $M(h)=\E_{\pc}[1-e^{-h|K|}]$ for $h>0$, as in \cite[Section~1.2]{Hutchcroft}. Summing a geometric series for each cluster size and using Tonelli gives
+\begin{equation}\label{eq:tail-magnetic}
+ M(h)=(1-e^{-h})\sum_{j\ge0}e^{-hj} F(j+1).
+\end{equation}
+The formula also holds on an infinite cluster, where the pointwise geometric sum with its prefactor equals one. Since $F$ is nonincreasing, a cut at any integer $N\ge1$ yields
+\[
+ (1-e^{-hN})F(N)\le M(h)\le h\sum_{j=1}^{N}F(j)+F(N).
+\]
+Indeed, the first $N$ weights sum to $1-e^{-hN}$ and each is at most $h$. The remaining weights sum to $e^{-hN}\le1$. By \eqref{eq:classic} and $j^{-1/2}\le2(\sqrt j-\sqrt{j-1})$, the finite sum is at most $C\sqrt N$. Taking $N=\lceil1/h\rceil$ gives $1\le hN\le2$ for $0<h\le1$. Hence
+\[
+ M(h)\asymp \sqrt h,\qquad
+ \lim_{h\downarrow0}\frac{\log M(h)}{\log h}=\frac12=\frac1\delta.
+\]
+The corresponding logarithmic slope of $F(k)$ is $-1/2$. These comparisons require no limit for the normalized amplitudes.
+\end{proof}
+
+\paragraph{A separate Fourier implication.}
+Let $s(k)=d^{-1}\sum_i\cos k_i$, $g=1-s$, $f_p=\widehat\tau_p$ and use normalized Haar measure on the torus. A uniform subcritical bound $0\le g f_p\le L$ up to $\pc$ gives $\tr_p=\int f_p^3\le L^3\int g^{-3}$. Near zero $g(k)\asymp |k|^2$, so the integral is finite for $d>6$. Taking the limit in the spatial sum suffices. This argument requires no pointwise convergence of critical Fourier series. Equation~\eqref{eq:fkg} gives an alternative when the shifted bound has already been obtained.

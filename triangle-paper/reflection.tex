@@ -1,0 +1,25 @@
+\subsection{A reflection estimate for the weighted convolution}
+This subsection gives an alternative bound for the mixed term in $W_p$. It is not needed for Proposition~\ref{prop:boot}, since the square-root estimate of Appendix~\ref{en:space:section} already meets every target in Table~\ref{tab:space}. It is, however, particularly helpful at $x=2e_1$ in dimension nine, where it enlarges the margin below the target. Write $t=\tau_p$, $f=f_p=\widehat t$ and $W(A,B)=(|\cdot|^2 A)*B$, and let $B_j$ be the non-backtracking walk counts of Section~\ref{sec:prefix}, with $P$ as in Table~\ref{tab:window}. Repeat the path decomposition behind \eqref{eq:prefix}, now cutting after 38 steps instead of 16 (see Section~\ref{en:space:prefix}), with
+\[
+ H=\sum_{j=0}^{37}P^j B_j,\qquad Q=P^{38} B_{38},\qquad V=Q*t.
+\]
+Since $p\le P$, this gives $t\le H+V$ in space. We use $H(s),Q(s)$ for the corresponding Fourier polynomials in $s=\widehat D$, primes for derivatives in $s$, and $\nabla_k$ for the gradient in the frequency variable $k$. Suppose $0\le gf\le L$, and let $A_H$ and $B_H$ be upper bounds for $H*V$ and $W(H,V)$, respectively, valid at every site. Define
+\[
+ D_H=L\int(1+s)|H'(s)Q(s)|,\quad E_V=\int|\nabla_k(Q f)|^2,\quad M=L^2\int Q^2/g^2.
+\]
+For every $x\in\Z^d$, with $w=|x|^2$, we claim
+\begin{align}
+ W(t,t)(x)\le{}&W(H,H)(x)+2B_H+w A_H+E_V+wM/2\nn\\
+ &+\min\{2\sqrt{w A_H B_H},\,2wD_H/d\}.\label{eq:refl}
+\end{align}
+Indeed, since $0\le t\le H+V$ and the weight $|\cdot|^2$ is nonnegative, $W(t,t)\le W(H,H)+W(H,V)+W(V,H)+W(V,V)$. Set $m_i(x)=\sum_y y_i H(y)V(x-y)$. Expanding $|x-y|^2=w-2x\cdot y+|y|^2$ in $W(V,H)$ shows that the two mixed terms sum to
+\[
+ 2W(H,V)(x)+w(H*V)(x)-2x\cdot m(x).
+\]
+Cauchy--Schwarz with the nonnegative weights $H(y)V(x-y)$ bounds the absolute value of the last term by $2\sqrt{w A_H B_H}$. Alternatively, Fourier inversion and reflection in each coordinate give
+\[
+ m_i(x)=\frac1d\int H' Q f\,\sin k_i\sin(x_i k_i)\prod_{j\ne i}\cos(x_j k_j).
+\]
+Use $|\sin(x_i k_i)|\le |x_i||\sin k_i|$ and $|\cos|\le1$. After taking absolute values the remaining integrand $|H'Q|f\sin^2k_i$ is symmetric in the coordinates except for the factor $\sin^2 k_i$, so this factor may be replaced by the mean of the $d$ squared sines. That mean is at most $1-s^2$, by convexity of the square. Since $f\le L/g$ and $(1-s^2)/g=1+s$, the factor $1-s$ cancels the infrared denominator, giving $|m_i(x)|\le |x_i|D_H/d$ and hence $|2x\cdot m(x)|\le 2wD_H/d$. Finally $R=Qf$ is real and $-R\Delta R=|\nabla_k R|^2-\Delta(R^2)/2$, where $\Delta$ is the Laplacian in $k$. The transform of $W(V,V)$ is $-R\Delta R$, and taking the Fourier coefficient at $x$ bounds $W(V,V)(x)$ by $E_V+wM/2$, using $R^2\le L^2Q^2/g^2$. This proves \eqref{eq:refl}.
+
+Under the hypotheses of Proposition~\ref{en:space:prop} in dimension nine, Section~\ref{en:space:prefix} gives $D_H<0.000233118$. At $2e_1$ (so $w=4$) the reflection term $8D_H/9$ is then less than $0.000207216$, and it is the smaller of the two terms in the minimum. In the same calculation the other terms on the right of \eqref{eq:refl} sum to less than $0.0599727$, giving $W(t,t)(2e_1)<0.060180$. For the energy $E_V$ and the finite orbit sums $W(H,H)$ see Sections~\ref{en:space:energy} and~\ref{en:space:orbits}. The square-root estimate alone already suffices for the target in Table~\ref{tab:space}.

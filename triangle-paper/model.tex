@@ -1,0 +1,262 @@
+\section{From pivotal events to the moment test}\label{sec:model}
+We now identify the kernels used in Section~\ref{sec:paired} and verify the kernel hypotheses stated there. The section has three parts: an exact expansion of the connection probability in first eligible pivotal bonds (Section~\ref{sec:model-exploration}), pointwise positive majorants for its coefficients in terms of triangle and four-pair diagrams (Section~\ref{sec:model-kernels}), and a single displacement measure from which all moment bounds are computed. We give the probability argument in full because a change in the set passed to the next layer affects the estimates even at order two. The identities are kept separate from the subsequent bounds on nonnegative sums.
+
+\subsection{Exploration and the two initial states}\label{sec:model-exploration}
+Write $B(a)$ for all bonds incident to $a$ and $t^a(j,x)$ for the connection probability with $B(a)$ closed. A state $s=(B,h,L,A)$ has forbidden bonds $B$, entrance $h$, and a set $A$ to be visited. Either $L=\varnothing$ and $B\subseteq B(h)$, or $L=\{a\}$, $a\ne h$, and $B=B(a)$. Use the product law with $B$ closed. Let $H(h,x;A)$ mean that a connection exists and every simple open path from $h$ to $x$ visits $A$, counting endpoints. Orient a pivotal bond from the entrance side to the target side \emph{after} deleting it. Call a pivotal $(c,j)$ eligible if $H(h,c;A)$ holds. Write $E'(h,x;A)$ for $H(h,x;A)$ with no eligible pivotal. Denote the two probabilities by $P_s(x)$ and $Z_s(x)$, respectively.
+
+For $b=(c,j)\notin B$ additionally close $b$ and explore the entrance cluster $K$. For a configuration $\omega$, write $\omega^{F\leftarrow0}$ for the configuration obtained by forcing every bond in $F$ closed. Put $S=K\cup L$ and define
+\[
+ I_b=\one_{E'(h,c;A)\text{ evaluated in }\omega^{(B\cup\{b\})\leftarrow0}}\one_{j\notin S},\qquad
+ s_b=(B(c),j,\{c\},S),\qquad
+ (\mathcal T V)_s=p\sum_b\E_B[I_b V_{s_b}].
+\]
+Here $\E_B$ integrates the product law with bonds in $B$ forced closed, not conditioned to be closed; all other bonds are independent Bernoulli($p$). The event and $K$ in $I_b$ are evaluated after also forcing $b$ closed, so $I_b$ ignores its unforced coordinate and the factor $p$ is precisely the probability of reopening $b$. For forbidden bonds set $I_b=0$. Put $U_s(c,i)=\E_B I_{(c,c-e_i)}$, so that exit $i$ has step $-e_i$. The identity underlying the finite expansion is
+\begin{equation}\label{eq:actualrenew}
+ P_s(x)=Z_s(x)+p\sum_{c,i} U_s(c,i)t^c(c-e_i,x)-(\mathcal T P)_s(x).
+\end{equation}
+Indeed, in a connected configuration the bridges separating the two endpoints occur in the same order on every simple path. The first eligible bridge has $E'$ at its tail: the earlier bridges and all paths to their tails are in the entrance component after deletion. Conversely such a pivotal with $E'$ at the tail is the first eligible one. Conditional on $K$ and its internal bonds the other uninspected bonds outside $S$ retain their product law. The required continuation from $j$ avoids $S$. Its probability is $t^c(j,x)-P_{s_b}(x)$ since $c\in K$. Opening $b$ supplies the factor $p$. This proves \eqref{eq:actualrenew}. At a fixed subcritical $p$ the clusters are finite almost surely, and the expected number of candidate oriented exits is at most $n\chi(p)$ at each step, so all finite iterations are justified.
+
+Let $Z_r=\mathcal T^r Z$, $U_r=\mathcal T^r U$ and $o=(\varnothing,0,\varnothing,\{0\})$. Let $\epsilon_p$ be the single-bond bypass probability and $\mu=p(1-\epsilon_p)$. At state $o$ remove $\one_{r=0}\delta_0$ from $Z_r$ and $\one_{r=0}(1-\epsilon_p)\delta_0$ from each column of $U_r$. The two remainders, multiplied by $1$ and $p/\mu$ respectively, define $\Xi_r,\Psi_r$. For a direction $e=e_h$, let $a_e=(\{0e\},0,\varnothing,\{e\})$. Under the law with bond $0e$ closed let $K_*$ be the origin cluster and put
+\[
+ D_e V=p\E_{\{0e\}}[\one_{e\notin K_*}V_{(B(0),e,\{0\},K_*)}].
+\]
+Classifying a connection lost by deleting $e$ according to whether it survives deletion of $0e$ gives
+\begin{align*}
+ t(x)-t^e(0,x)&=P_{a_e}(x)+\mu t^0(e,x)-D_eP(x),\\
+ \Xi^{\rm dir}_{r,h}&=Z_r^{a_e}+\one_{r\ge1}D_e Z_{r-1},\qquad
+ \Pi_{r,hi}=p\big[U_r^{a_e}(\cdot,i)+\one_{r\ge1}D_e U_{r-1}(\cdot,i)\big].
+\end{align*}
+Here $t=\tau_p$. In the first case restoring $0e$ creates no path avoiding $e$; in the second case $0e$ must be open and the continuation from $e$ must avoid $K_*$. This gives the displayed difference by the same conditioning as above. In both coefficient formulas the total sign is $(-1)^r$, as the second branch already pays for one cut.
+
+The exit count is needed only for states reached from the specified starts. Remove the ordinary order-zero atom and its free exits. Every remaining terminal path has positive length. Indeed the directional start has entrance outside its required set, and the prescribed first cut and all subsequent admissible cuts preserve this property. Test all exits on one sample. Whenever an exit test succeeds, restoring the tested bond can attach an exterior component only at the tail. This preserves every simple path to the tail and hence $E'$ there. Fix one such path in the common sample. Its last bond in reverse fails the exit test, since the predecessor remains reachable with that bond closed. For a fixed target, the events specifying the first eligible pivotal, the open bond and the continuation avoiding $S$ are disjoint. Several forced-closure tests $I_b$ at the same tail can nevertheless succeed on one sample. The last-edge argument gives the pointwise bound
+\[
+  \sum_i I_{(c,c-e_i)}\le(n-1)\one_{E'(h,c;A)}
+\]
+after removal of the ordinary atom and its exits. Applying the same positive prefix to both sides proves \eqref{eq:exit-columns} at each endpoint and each order.
+
+\subsection{Positive kernels in physical coordinates}\label{sec:model-kernels}
+Let $\Delta(x)$ denote double connection, with $\Delta(0)=1$. Let $\Gamma(u,z,c)$ be the probability of disjoint occurrence of all three pair connections and $\Box(u,z,b,c)$ that for the four pairs $(u,z),(u,b),(z,c),(b,c)$. Disjointness here concerns bonds; empty paths are allowed. Each listed pair is a separate requirement, so repeated nonempty pair requirements at coincident endpoints are retained with multiplicity. With $a_+=t-\delta_0$, define kernels from an input pair $(a,w)$ for each fixed head $h\sim a$. In each sum over $z$ omit $a,h$:
+\begin{align*}
+ K_h((a,w),x)&=p\sum_{z,u}t(w-z)t(u-h)\Gamma(u,z,x),\\
+ M_h((a,w),(c,b))&=p\sum_z t(w-z)\bigg[\one_{z=c}t(b-h)t(c-b)\\
+ &\quad+\one_{z\ne c}t(b-h)\sum_u a_+(u-b)\Gamma(u,z,c)\\
+ &\quad+\one_{z\ne c}\sum_u t(u-h)\Box(u,z,b,c)\bigg],\\
+ C_h((a,w),(c,b))&=\one_{c\ne a}\one_{b=a}K_h((a,w),c).
+\end{align*}
+Set $\mathcal L_h=M_h+C_h$; omit $h$ to sum over heads. Define the three sources
+\begin{align*}
+ S(c,b)&=\Gamma(0,c,b),\qquad S_1^e(c,b)=\epsilon_p\Gamma(e,c,b),\\
+ S_2^e(c,b)&=\Delta(c-e)\big[\epsilon_p\one_{b=0}+\one_{b\notin\{0,e\}}t(b)t(b-e)\big].
+\end{align*}
+Let $\iota$ denote the unit mass at $(0,0)$. For $j\ge0$, both sides of each inequality below are evaluated at the same physical endpoint $x$. To compute directional moments, apply the translation $x\mapsto x-e_h$ to both sides, including the term with fixed first head. This translation occurs exactly once, through $D_k^{-1}$ in the Fourier representation of Section~\ref{sec:paired}.
+\begin{equation}\label{eq:positivepaths}
+ \begin{aligned}
+ \Xi_{j+1}&\le S\mathcal L^jK,\\
+ \Xi^{\rm dir}_{j+1,h}&\le (S_1^e+S_2^e)\mathcal L^jK+
+ \begin{cases}\iota K_e,&j=0,\\ \iota\mathcal L_e\mathcal L^{j-1}K,&j\ge1 .\end{cases}
+ \end{aligned}
+\end{equation}
+At order zero the corresponding bounds are $\Delta-\delta_0$ and $\epsilon_p\Delta(\cdot-e)$.
+
+\paragraph{One-layer inequalities with a prescribed successor contact.}
+For $z\notin\{a,h\}$ write $k_{h,z}(x)$ and $m_{h,z}(c,b)$
+for the summands defining $K_h$ and $M_h$ with the common factor
+$p\,t(w-z)$ omitted and $z$ held fixed. Put
+\[
+ l_{a,h,z}(c,b)=m_{h,z}(c,b)+
+     \one_{c\ne a}\one_{b=a}k_{h,z}(c).
+\]
+For a candidate cut $\eta=(c,j)$ let $K_\eta$ be the entrance cluster with $\eta$ closed.
+In a state $s=(B(a),h,\{a\},A)$ with $h\notin A$ and $h\sim a$,
+write $A'=A\setminus\{a,h\}$. For every deterministic $y$ we have
+\begin{align*}
+ Z_s(x)&\le\sum_{z\in A'} k_{h,z}(x),\\
+ \E_{B(a)}[I_\eta\one_{y\in K_\eta\cup\{a\}}]
+ &\le\sum_{z\in A'}\sum_b l_{a,h,z}(c,b)t(b-y).
+\end{align*}
+\paragraph{Choice of contacts and disjoint witnesses.}
+Fix $y$ in the second inequality. We may choose the present contact $z$ separately for each $y$. We prove the inclusion in the
+union over labels before estimating probabilities. Work in the open graph
+of this layer with its prescribed deletions, including the closure of
+$\eta$ when a cut is being tested. Write $c$ for the target, also in the
+terminal case. We may work on the almost surely finite entrance cluster.
+
+Suppose first that $E'(h,c;A)$ holds and $c\notin A$. If there is a last
+bond separating $h$ from $c$, denote it by $(v,u)$ in that order. In the
+component of $h$ after its deletion there is a simple $h$--$v$ path avoiding
+$A$, since this bond is ineligible. Append $(v,u)$ and call the result $P$.
+If there is no such bond, put $u=h$ and let $P$ be empty. In both cases
+$P$ avoids $A$ except possibly at its last vertex. In the first
+case the component on the $c$ side meets $P$ only at $u$. In the second
+case use the whole entrance cluster for this component. We have $u\ne c$,
+since otherwise $P$ would avoid $A$ altogether. No single bond in this
+component separates $u$ from $c$, since it would be a later separating
+bond for $h,c$. By the edge form of Menger's theorem choose two simple
+bond-disjoint paths $Q_1,Q_2$ from $u$ to $c$ there. Each $P Q_i$ is
+simple, so each $Q_i$ visits $A$, possibly at $u$. The two paths may
+have common vertices. Splitting either path at such a visit $z$ and
+keeping the other whole gives $\Gamma(u,z,c)$ disjointly from $P$.
+This proves the terminal cover in this case. For $c\in A$ use a single
+simple path from $h$ to $c$ and put $u=z=c$. Every contact used here
+lies outside $\{a,h\}$ since $a$ is isolated and $h\notin A$.
+
+For the successor estimate first suppose $y\in K_\eta$. Join $y$ to the
+union of the chosen paths by an open path stopped on first hitting the
+union at $b$. Use the empty path if $y$ is already there. This arm uses
+no bond of the union. For $c\in A$, split the single path at $b$, giving
+the first branch with $z=c$. For $c\notin A$, if $b\in P\setminus\{u\}$,
+split $P$ at $b$ and use the terminal triangle just constructed. The
+piece from $b$ to $u$ is nonempty, giving $a_+(u-b)$. In all remaining
+cases choose a $Q_i$ containing $b$, including when $b=u$ or $b=c$.
+Split it at $b$ and split the other path at a visit $z$ to $A$. The four
+pieces witness $(u,b),(b,c),(u,z),(z,c)$, with $z\ne c$. Even if $b=z$,
+the pieces of the two paths use disjoint bonds. Empty pieces cost one
+and repeated nonempty requests retain their multiplicities. Thus no
+extra factor for choosing which path to split is required.
+
+If the successor contact is the isolated point $y=a$, use the terminal
+cover at $c$ and pass $(c,a)$ with the empty arm. Indeed $c\ne a$ on
+$I_\eta=1$. Extending the indicator of $y=a$ to $t(a-y)$ gives the
+stated direct pass. The proof imposes no restriction on the next branch.
+
+For each fixed tuple of vertex labels and each branch, take the event of
+existence of the indicated disjoint witnesses. The triangle or four-pair
+request is a single increasing event, witnessed by the union of its
+pieces. Together with the other pieces it occurs disjointly. Discard the
+unused constraints, apply BK under the product law with the prescribed
+closures, and then enlarge the factors to the full lattice. Equivalently
+one may exhaust the lattice by boxes for the increasing witness events.
+This argument neither conditions on the explored cluster nor applies BK
+to $E'$. The union bound is over labels and branches. Multiple realizations
+of a fixed tuple require only one occurrence of its witness event.
+
+To see why the order of choices matters, take an open square $h,z,c,q,h$ with no other open bonds in its component and $A=\{z,q\}$ (Figure~\ref{fig:square}). For $y=z$ the arm has length zero and attaches at $b=z$. The opposite path supplies the contact $q$. Requiring $z$ also as the present contact would demand four disjoint nonempty pieces incident to a vertex of degree two. The two roles interchange for $y=q$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25, v/.style={circle, fill=black, inner sep=1.4pt}, a/.style={circle, draw=ink, very thick, inner sep=2.6pt}]
+\coordinate (h) at (0,0); \coordinate (z) at (1.6,0); \coordinate (c) at (1.6,1.6); \coordinate (q) at (0,1.6);
+\draw[very thick] (h)--(z)--(c)--(q)--cycle;
+\foreach \p in {h,z,c,q} \node[v] at (\p) {};
+\node[a] at (z) {}; \node[a] at (q) {};
+\node[below left] at (h) {$h$}; \node[below right] at (z) {$z=b=y$};
+\node[above right] at (c) {$c$}; \node[above left] at (q) {$q$};
+\begin{scope}[xshift=3.6cm]
+\coordinate (h) at (0,0); \coordinate (z) at (1.6,0); \coordinate (c) at (1.6,1.6); \coordinate (q) at (0,1.6);
+\draw[very thick, ink] (h)--(z); \draw[very thick, ink, dashed] (z)--(c);
+\draw[very thick, red!65!black] (h)--(q); \draw[very thick, red!65!black, dashed] (q)--(c);
+\foreach \p in {h,z,c,q} \node[v] at (\p) {};
+\node[below left] at (h) {$u=h$}; \node[below right] at (z) {$b$};
+\node[above right] at (c) {$c$}; \node[above left] at (q) {$z'=q$};
+\end{scope}
+\end{tikzpicture}
+\caption{The open square used to explain the order of choices; the required set $A=\{z,q\}$ is circled. Left: the successor contact is $y=z$, reached by an arm of length zero. Right: the four witnesses $(u,b),(b,c)$ along one path and $(u,z'),(z',c)$ along the other, with the present contact $z'=q$ chosen after $y$; solid and dashed segments of one colour are the two pieces of one path. They use disjoint bonds. Choosing the present contact equal to $z$ instead would require four bond-disjoint nonempty pieces at a vertex of degree two.}\label{fig:square}
+\end{figure}
+
+\paragraph{Initial states.}
+At the ordinary start every separating bond is eligible. For $c\ne0$
+use two bond-disjoint paths from $0$ to $c$ and split one of them at the
+first attachment $b$ of the arm from $y$. For $c=0$ take $b=0$. This
+gives $S(c,b)t(b-y)$ after BK and summation over attachments. The ordinary
+constant is removed only at order zero.
+
+At the directional start work with $0e$ closed. Necessarily $c\ne0$.
+For $c\ne e$, deleting $e$ separates $0$ from $c$. Choose a simple path
+from $0$ to $e$ in the component of $0$ with $e$ added back. On the
+$c$ side with $e$ added back there is no bond separating $e$ from $c$.
+Such a bond would be pivotal for $0,c$ with every path to its tail
+visiting $e$, including when the tail equals $e$. Choose two bond-disjoint
+$e$--$c$ paths on that side. Their union meets the first path only at $e$.
+For $c=e$ take both last paths empty. This gives the order-zero bound
+$\epsilon_p\Delta(c-e)$. For an attachment on the last two paths,
+including $b=e$, split one there and retain the bypass intact. For an
+attachment on the first path away from $e$, retain the double connection.
+If $b=0$ keep the bypass, and otherwise split it and bound the two factors
+by $t(b)t(b-e)$. With the extra arm these are precisely the two stated
+source bounds. In each use of $\epsilon_p$ the corresponding request
+retains the deletion of $0e$.
+
+\paragraph{Induction over layers.}
+Define $V_0(a,h,z,x)=k_{h,z}(x)$ and recursively put
+\[
+ V_{r+1}(a,h,z,x)=p\sum_{c,b}\sum_{j\sim c}
+ l_{a,h,z}(c,b)\sum_{y\notin\{c,j\}}t(b-y)V_r(c,j,y,x).
+\]
+We claim $Z_r^s(x)\le\sum_{z\in A'} V_r(a,h,z,x)$. In the definition
+of $\mathcal T Z_r$, apply the induction hypothesis to the next state
+on $I_\eta=1$. Its required set is $K_\eta\cup\{a\}$ and its entrance $j$
+is outside this set. On interchanging the nonnegative sums, the only
+remaining expectation multiplying $V_r(c,j,y,x)$ is exactly the second
+expectation displayed above. This proves the claim. The recursion permits
+the singleton term at every step, including immediately after itself.
+By the kernel definitions,
+\[
+ p\sum_{h\sim a}\sum_{z\notin\{a,h\}}t(w-z)V_r(a,h,z,x)
+       =(\mathcal L^rK)((a,w),x).
+\]
+For the ordinary and first directional starts, the corresponding upper bounds
+for $\E_B[I_\eta\one_{y\in K_\eta}]$ are $\sum_b S(c,b)t(b-y)$ and
+$\sum_b(S_1^e+S_2^e)(c,b)t(b-y)$, respectively. For the prescribed
+first cut, $p\PP_{\{0e\}}(e\notin K_*,z\in K_*)\le p\,t(z)$.
+Thus the displayed identity with the first head fixed at $e$ gives
+$\iota K_e$ for $r=0$ and $\iota\mathcal L_e\mathcal L^{r-1}K$
+for $r\ge1$. This proves \eqref{eq:positivepaths} at every endpoint.
+
+\input{contraction}
+
+\paragraph{Passing to the full expansion.}
+Use the signed remainder $R_m=(-1)^{m+1}\mathcal T^{m+1}P$ of Section~\ref{sec:assembly}, at a fixed subcritical $p$ in the window, either at $\ps$ or under the closed bootstrap constraints. Proposition~\ref{prop:cutchain} applies in both cases. Set
+$q_i(y)=t^{e_i}(0,y+e_i)$, so $\|q_i\|_1\le\chi(p)$.
+The free continuation from $(c,c-e_i)$ equals $q_i(x-c)$ by translation. The constrained continuation is at most this large.
+For $m\ge1$, positivity of the unexpanded operators gives pointwise
+\[
+ |R_m^o|\le\mu\sum_i\Psi_{m,i}*q_i,\qquad
+ |R_m^{a_e}-D_e R_{m-1}|\le\sum_i\Pi_{m,hi}*q_i.
+\]
+In the second inequality the two terms have the same remainder sign
+$(-1)^{m+1}$ and their last exits are precisely the two summands of
+$\Pi_{m,hi}$. At $m=0$ retain $-D_eP$ separately, as well as the free
+ordinary exits in the first estimate. For $m\ge1$ the right sides are
+also the unsigned free-continuation terms of order $m$. By \eqref{eq:powerbound} the terminal and free-continuation terms are absolutely summable in $\ell^1$, and both remainders tend to zero there. The additional factor $\chi(p)$ from the final continuation is finite at the chosen parameter. No bound uniform up to $\pc$ is needed. We may now Fourier transform, with $\widehat q_i=v_i$. The shifted transform of $t^c(c-e_i,\cdot)$ is $e^{\mathrm i k\cdot c}v_i$ and the transform of $t^0(e_i,\cdot)$ is $v_{-i}$. This gives \eqref{eq:direction}. Simultaneous signed permutations of vertices and directions give covariance.
+
+\subsection{One measure for all displacement marks}
+Let $m(a,w)=(a+w)/2$ and $u=w-a$. Push each transition to the difference variable and a displacement in $\tfrac12\Z^d$ by
+\begin{align*}
+ \mathsf L(u,r;\xi)&=\sum_{c,b}\mathcal L((0,u),(c,b))
+    \one_{r=b-c}\one_{\xi=(c+b-u)/2},\\
+ \mathsf K(u;\xi)&=\sum_x K((0,u),x)\one_{\xi=x-u/2}.
+\end{align*}
+At the source use $\xi=m(c,b)-o'$ where $o'=0$ or $e$ is the anchor. Each transition adds the difference of consecutive midpoints. In particular the direct pass to $(c,0)$ contributes $(c-u)/2$, not $c-u/2$. The sum of all increments, including the terminal increment, is exactly $x-o'$. Conversely each difference and midpoint determine the two vertices, so matrix multiplication in the differences and convolution in the displacements recover the original pointwise majorant. Only after summing over the terminal position may one factor the sums in the individual increments at fixed successive differences. The first and second moments must be computed in this same measure.
+
+Write $F_j^e$ for the last term of \eqref{eq:positivepaths}, with the first head fixed at $e$, and $F_j=\sum_e F_j^e=\iota\mathcal L^jK$. For each radial weight the sum divides equally among the $n$ directions by symmetry. In particular, Minkowski's inequality gives
+\[
+ \sum_x |x-e|^2F_j^e(x)\le\frac1n\left(\sqrt{\sum_x |x|^2 F_j(x)}+\sqrt{\sum_x F_j(x)}\right)^2.
+\]
+The second square root accounts for the change of origin. The division by $n$ applies to radial sums only.
+
+\paragraph{Inputs to the signed moment test.}
+For each parity we need the mass and second moment of the right sides of \eqref{eq:positivepaths}, including order zero. Lemma~\ref{en:prefix:local} bounds the bypass and the spatial convolutions. Propositions~\ref{en:m9:prop} and~\ref{en:m10:result} give the required moment bounds at the anchors of Table~\ref{tab:paired}. The spatial input is verified in Appendix~\ref{en:space:section}. In dimension ten the value $.030505$ is used for the third off-origin shifted convolution. The transition bounds are used before display rounding in the parity sums. The computer checks verify the rational arithmetic and finite certificates used in these arguments.
+
+\subsection{Why the terminal factor matters in dimension ten}\label{sec:constant-input}
+The bound $K=.042207$ on the marked transition in Section~\ref{sec:assembly} applies to the family $f_j=T^jh$. The constant input $\mathbf1$ violates the corresponding bound. Here is a finite lower estimate valid throughout $p\ge p_0=1/19$.
+
+Take input $(0,0)$ and retain just the term $z=c$ in $M_e$. Set $r=b-e$ and $k=c-e-r$. Symmetry of the twenty heads and the squared increment $|c+b|^2/4$ give, for $e=e_1$,
+\[
+ (T_{[2]}\mathbf1)(0)\ge 5p_0
+ \sum_{c\notin\{0,e\},\,r\in\Z^{10}} t(c)t(r)t(c-e-r)|c+e+r|^2 .
+\]
+Restrict $c,r,k$ to $\{-1,0,1\}^{10}$ with at most three nonzero coordinates each. For supports of sizes zero through three use the respective lower bounds
+\[
+ L_0=1,\quad L_1=1-(1-p_0)(1-p_0^3)^{18},\quad
+ L_2=1-(1-p_0^2)^2,\quad L_3=1-(1-p_0^3)^3 .
+\]
+For a neighbour use the direct bond and the eighteen square detours. For two or three coordinates take cyclic orderings of the nonzero steps. The paths within each family are bond-disjoint.
+
+For reproducibility, in coordinate $i$ enumerate $a,b\in\{-1,0,1\}$ and set $u=a-e_i'-b$ with $e_i'=\one_{i=1}$. Discard $|u|>1$. Track the three support sizes and the two tests $c=0,c=e$. A partial count $N$ and sum of squared increments $R$ contribute $N$ and $R+N(a+e_i'+b)^2$ to the updated state, starting from $(1,0)$. After removing the two excluded contacts and sorting the support sizes, the coefficients are
+\[
+ \begin{array}{c|rrrrrrrr}
+ ijk &012&023&111&113&122&133&223&333\\\hline
+ C_{ijk}&342&4176&109&4896&12078&111408&205344&818496
+ \end{array}
+\]
+Hence $5p_0\sum C_{ijk}L_iL_jL_k>.04302788054405>.042207$. The script \path{proofs/ten-local-referee-2026-12-17.py} reproduces this calculation in exact arithmetic. In particular the estimate used in Section~\ref{sec:assembly} depends on the terminal kernel even at the last marked step.

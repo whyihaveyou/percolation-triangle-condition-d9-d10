@@ -1,0 +1,85 @@
+\appendix
+\section{A criterion using three independent clusters in free boxes}\label{sec:overlap}
+This appendix characterizes the triangle condition and the susceptibility exponent \eqref{eq:gamma} in terms of three independent critical clusters in finite free boxes. It is not used in the proofs of Theorem~\ref{thm:window}, Theorem~\ref{thm:nine-ten-application} or Corollary~\ref{cor:at-least-nine}. The result holds in every dimension $d\ge2$, and its proof does not use the dimension-specific estimates above. Its interest is that the right-hand conditions in \eqref{eq:overlap} refer only to finite volumes. Besides elementary arguments, the proof uses two external inputs: the differential inequality, the tail bound and the universal lower bound of \cite{Hutchcroft} (Theorems~1.1 and~1.3 and equation~(1.5) there), and \cite[Theorem~2.5]{HutchcroftPower}, which converts a uniform tail bound on cluster volumes into a bound on sums of the two-point function. The latter is used only in the converse half of the second equivalence. In dimensions seven and eight the growth estimate in the second line of \eqref{eq:overlap} remains to be proved; by Theorem~\ref{thm:overlap} it is equivalent to \eqref{eq:gamma} there.
+
+Let $B_L=[-L,L]^d\cap\Z^d$ with only its internal bonds. In three independent configurations at $\pc$ write $K_i$ for the origin clusters and $V_i=|K_i|$. Put
+\[
+ \mathcal W_L=\E\big[|K_1\cap K_2|\min(V_1,V_2,V_3)\big].
+\]
+The expectation is nondecreasing in $L$, by coupling each configuration with its restrictions to smaller boxes. We write $\gamma(d)=1$ for the statement that \eqref{eq:gamma} holds in dimension $d$.
+
+\begin{theorem}\label{thm:overlap}
+For ordinary nearest-neighbour Bernoulli bond percolation on $\Z^d$, $d\ge2$,
+\begin{equation}\label{eq:overlap}
+ \begin{aligned}
+ \tr_{\pc}<\infty&\quad\Longleftrightarrow\quad \sup_L\mathcal W_L<\infty,\\
+ \gamma(d)=1&\quad\Longleftrightarrow\quad \log\mathcal W_L=o(\log L).
+ \end{aligned}
+\end{equation}
+Either right-hand condition can be restricted to $L=2^{2^j}$. For $0<p<\pc$ and $L\ge8\chi(p)$ we have $\tr_p\le(24/5)\mathcal W_L$.
+\end{theorem}
+
+\begin{proof}
+\emph{Ordering by volume.}
+Let $K$ be a random subset of a fixed finite subset of $\Z^d$ containing the origin almost surely. Set $V=|K|$, $u(x)=\PP(x\in K)$, $F_j=\PP(V\ge j)$ and
+\[
+ r_j(x)=\PP(x\in K,V\ge j),\qquad s_m(x)=\PP(x\in K,V=m).
+\]
+Use three independent copies to define $\mathcal W$ as above. Expanding the minimum as a sum of indicators, $\min(V_1,V_2,V_3)=\sum_{j\ge1}\one_{\{V_1,V_2,V_3\ge j\}}$, gives $\mathcal W=\sum_{j\ge1} F_j\|r_j\|_2^2$. Also $u^{*3}(0)$ is the expected number of triples of points, one in each set, whose sum is zero. Cover these triples by the three choices of a set of smallest volume, allowing ties. If the first set is smallest with volume $m$, the other two have volume at least $m$. Since $(r_m*r_m)(-x)\le\|r_m\|_2^2$ by the Cauchy--Schwarz inequality, we get
+\begin{align}
+ u^{*3}(0)&\le3\sum_{m,x}s_m(x)(r_m*r_m)(-x)\nn\\
+ &\le3\sum_m m\,\PP(V=m)\|r_m\|_2^2\le3\mathcal W.\label{eq:order}
+\end{align}
+In the second step we used $\sum_x s_m(x)=m\,\PP(V=m)$. For the last inequality write $m=\sum_{j=1}^m1$ and use $r_m\le r_j$ for $j\le m$. Now let $u=u_L$ be the origin connectivity in $B_L$ at $\pc$, extended by zero. As $L\to\infty$, $u_L\uparrow\tau_{\pc}$ pointwise, so monotone convergence gives $\tr_{\pc}\le3\lim_L\mathcal W_L$.
+
+\emph{Subcritical localization.}
+Fix $0<p<\pc$, write $t=\tau_p$, $X=\chi(p)$ and take $L\ge8X$. The kernel $(x,y)\mapsto t(y-x)=\E_p\sum_{C}\one_C(x)\one_C(y)$, with the sum over clusters $C$, is positive definite, so $t\in\ell^1$ has a nonnegative Fourier transform. Hence $t^{*3}(z)\le t^{*3}(0)=\tr_p$ for every $z$. The $L$ shells $\{\|x\|_\infty=r\}$, $1\le r\le L$, are disjoint, so on at least one of them $b(x)=t(x)\one_{\{\|x\|_\infty=r\}}$ has mass at most $X/L\le1/8$. Let $v$ be the origin connectivity at $p$ with paths restricted to $B_r$. If $0\leftrightarrow x$ but not within $B_r$, an open simple path from $0$ to $x$ must visit the shell; split it at its first visit $y$. The two pieces are bond-disjoint, so BK gives $0\le t-v\le b*t$. Replacing the three factors one at a time yields
+\[
+ \tr_p-v^{*3}(0)\le3(b*t^{*3})(0)\le\tfrac38\tr_p.
+\]
+Since $r\le L$ and $p<\pc$, monotonicity in the box and in the parameter gives $v\le u_L$. Hence $\tfrac58\tr_p\le u_L^{*3}(0)\le3\mathcal W_L$ by \eqref{eq:order}, which is the asserted bound with factor $24/5$.
+
+\emph{The reverse bound in a finite graph.}
+On a finite graph with independent bonds and root $o$, write $T$ for the two-point matrix, $u(x)=T(o,x)$, $b(x)=T^2(o,x)$ and $A=\max_{y,j}\sqrt j\,\PP(|K(y)|\ge j)$. Fix $j\ge1$ and mark each vertex independently with probability $1/j$. A cluster with at least $j$ vertices hits a mark with probability at least $1-(1-1/j)^j\ge1-e^{-1}\ge1/2$. From any $y$ the unconditional probability of hitting a mark is at most $j^{-1}\sum_{i=1}^j\PP(|K(y)|\ge i)\le j^{-1}\sum_{i=1}^j A/\sqrt i\le2A/\sqrt j$. An open tree joining $o$, $x$ and a marked vertex splits at some vertex $y$ into three bond-disjoint paths, possibly empty. Represent marks by independent leaf bonds and apply BK at each fixed $y$. It follows that
+\[
+ r_j(x)\le\min\{u(x),4A b(x)/\sqrt j\}.
+\]
+For $a,c\ge0$, the decreasing function $z^{-1/2}\min(a^2,c^2/z)$ has integral $4ac$ on the positive half-line, so its sum over positive integers is at most $4ac$. Apply this with $a=u(x)$ and $c=4Ab(x)$, and use $F_j\le A/\sqrt j$ and the symmetry of $T$, to get
+\begin{equation}\label{eq:marked}
+ \mathcal W\le16A^2\sum_x u(x)b(x)=16A^2 T^3(o,o).
+\end{equation}
+In a free box the matrix cube $T_L^3(0,0)$ can differ from $u_L^{*3}(0)$, since the box is not translation invariant. By full-space domination, $T_L^3(0,0)\le\tr_{\pc}$. If $\tr_{\pc}<\infty$, the critical tail bound in \eqref{eq:classic} bounds $A$ uniformly over boxes, since box clusters are contained in full-space clusters. Together with the first step this completes the proof of the first equivalence.
+
+\emph{The logarithmic exponent.}
+Give each bond weight $1/(2d)$ and put $\lambda=-2d\log(1-p)$, so that $p=1-e^{-\lambda/(2d)}$. The sum of incident weights is one and $\lambda_c-\lambda\asymp\pc-p$ near criticality. Suppose first that $\mathcal W_L=L^{o(1)}$. For $p<\pc$ take $L=\lceil8X\rceil$. The bound just proved gives $\tr_p\le C_\epsilon X^\epsilon$ for every fixed $0<\epsilon<1/2$. Since $X\to\infty$ as $p\uparrow\pc$, for $p$ sufficiently close to $\pc$ we have $X-\tr_p\ge X/2$. The lattice is unimodular and transitive, so \cite[Theorem~1.1]{Hutchcroft} gives
+\[
+ \frac{\dd X}{\dd\lambda}\ge\frac{X(X-\tr_p)}{3\lambda^2\tr_p^2}\ge c_\epsilon X^{2-2\epsilon}.
+\]
+Integrating up to criticality gives $X\le C'_\epsilon(\pc-p)^{-1/(1-2\epsilon)}$. The universal lower bound in \cite[eq.~(1.5)]{Hutchcroft} gives $X\ge c(\pc-p)^{-1}$. Let $\epsilon\downarrow0$ to obtain \eqref{eq:gamma}.
+
+Conversely suppose \eqref{eq:gamma} holds. For sufficiently large $j$ choose $\lambda_1=\lambda_c-j^{-1/2}>0$ and $\lambda_2=\lambda_c$. By \cite[Theorem~1.3]{Hutchcroft} and \eqref{eq:gamma}, for every $0<\alpha<1/2$,
+\[
+ \PP_{\pc}(|K|\ge j)\le(2+4/\lambda_1)\chi(p(\lambda_1))/j\le C_\alpha j^{-\alpha}.
+\]
+Enlarge the constant for small $j$. Since box clusters have at most $|B_L|$ vertices, this gives $A_L\le C_\alpha |B_L|^{1/2-\alpha}$ for the constant $A$ of the box $B_L$. For any finite set $S$ the same tail bound holds for $|K(y)\cap S|$ at every vertex $y$, since $|K(y)\cap S|\le|K(y)|$. We now use \cite[Theorem~2.5]{HutchcroftPower}, a general estimate for Bernoulli percolation on weighted graphs, in the following form: a tail bound $\PP(|K(y)\cap S|\ge j)\le C j^{-\alpha}$, uniform over vertices $y$, integers $j\ge1$ and finite sets $S$, implies $\sum_{x\in S}\PP(y\leftrightarrow x)\le C'|S|^{(1-\alpha)/(1+\alpha)}$ with $C'$ depending only on $C$ and $\alpha$. This is the only use of \cite{HutchcroftPower}. It yields
+\[
+ \sum_{x\in S}\tau_{\pc}(x)\le C'_\alpha |S|^{(1-\alpha)/(1+\alpha)}.
+\]
+Let $h=\tau_{\pc}\one_{B_{2L}}$. Applying the last bound to the set of the $k$ largest values of $h$ shows that the $k$th largest value is at most $C'_\alpha k^{-2\alpha/(1+\alpha)}$. All displacements in the matrix cube lie in $B_{2L}$. Full-space domination, Young's inequality and H\"older's inequality give
+\[
+ T_L^3(0,0)\le h^{*3}(0)\le\|h\|_{3/2}^3
+ \le C''_\alpha |B_{2L}|^{2(1-2\alpha)/(1+\alpha)}.
+\]
+Apply \eqref{eq:marked}, take the upper logarithmic growth rate in $L$ and let $\alpha\uparrow1/2$. Since $\mathcal W_L\ge1$, this gives $\log\mathcal W_L=o(\log L)$. The sparse sequence $L=2^{2^j}$ suffices in both equivalences, by monotonicity of $\mathcal W_L$ in $L$ and because successive values of $\log L$ differ by a factor two.
+\end{proof}
+
+\paragraph{A finite counterexample.}
+The factor $3$ in \eqref{eq:order} cannot be replaced by $1$ for arbitrary finite random sets. On the path $-1,0,1$ rooted at $0$, let $p=1/20$. Then $u(\pm1)=p$ and $T(-1,1)=p^2$. The three tail probabilities are $1,2p-p^2,p^2$, and $r_2(\pm1)=p$, $r_3(\pm1)=p^2$. Thus
+\[
+ T^3(0,0)=1+6p^2+2p^4=\frac{81201}{80000}
+ >u^{*3}(0)=\frac{203}{200}>\mathcal W=\frac{32205261}{32000000}.
+\]
+This example separates the matrix and convolution expressions and rules out replacing $3$ by $1$ in the final bound of \eqref{eq:order}.
+
+\paragraph{Finite checks.}
+The Lean module \texttt{VolumeOrder} checks \eqref{eq:order} at the level of nonnegative kernels on finite abelian groups. One can embed the support in a torus with side length greater than $3L$ to preserve the zero-sum test for triples from $B_L$. The Lean module \texttt{MarkedTriangle} checks the summation in \eqref{eq:marked} from the tail and marked-path bounds. The BK argument and the infinite-volume applications above are not formalized; they are analytic proofs.

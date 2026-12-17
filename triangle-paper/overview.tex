@@ -1,0 +1,92 @@
+\begin{abstract}
+We give a computer-assisted proof that ordinary nearest-neighbour Bernoulli bond percolation on $\Z^d$ satisfies the triangle condition in dimensions $d=9$ and $d=10$. The critical triangle diagrams are bounded above by $1.39525$ and $1.30364$, respectively. By the classical theorems of Aizenman--Newman and Barsky--Aizenman, the critical exponents take their mean-field values $\gamma=1$, $\beta=1$ and $\delta=2$, and there is no infinite cluster at criticality. Together with the theorem of Fitzner and van der Hofstad for $d\ge11$, this establishes mean-field behaviour for every $d\ge9$.
+
+The proof has three steps. First, a quantitative criterion reduces the problem to a bound on a shifted triangle diagram on an explicit subcritical window: a differential inequality for the susceptibility then forces the critical point into the window. Second, the shifted diagram is controlled on the window by a bootstrap argument. It combines an expansion in first eligible pivotal bonds, positive majorants for the expansion coefficients, a signed moment test in Fourier space that is uniform in the number of matrix insertions, and a strict improvement of finitely many spatial bounds. Third, conditioning on the bonds away from the origin sharpens the bound on the ordinary triangle. Every numerical inequality is verified in exact rational arithmetic by scripts that accompany the paper. Parts of the argument are formalized in Lean~4; the formalization states the analytic window estimates as explicit hypotheses. Dimensions seven and eight remain open.
+\end{abstract}
+
+\section{The question and a quantitative criterion}
+Consider ordinary independent bond percolation with retention probability $p$ on the undirected nearest-neighbour graph of $\Z^d$. Write $K$ for the cluster of the origin, $\theta(p)=\PP_p(|K|=\infty)$, $\pc=\inf\{p:\theta(p)>0\}$ and $\chi(p)=\E_p|K|$. The susceptibility question of interest is whether
+\begin{equation}\label{eq:gamma}
+ \lim_{p\uparrow\pc}\frac{\log\chi(p)}{\log(1/(\pc-p))}=1
+\end{equation}
+for every $d>6$. The question goes back to Aizenman \cite[pp.~1300 and 1305]{ICM}. Hara and Slade \cite{HS90} proved mean-field behaviour for nearest-neighbour percolation in sufficiently high dimension by the lace expansion; see \cite{HvdH} for a textbook account, and \cite{DCP} for spread-out models. Fitzner and van der Hofstad \cite{FvdH} reduced the dimension to $d\ge11$, using a lace expansion around non-backtracking random walk \cite{FvdHNoBLE} together with computer-assisted numerical bounds. The present paper treats $d=9$ and $d=10$. Dimensions seven and eight remain unresolved here. Appendix~\ref{sec:overlap} characterizes \eqref{eq:gamma} in terms of three independent clusters in a free box.
+
+Feng \cite[Theorem~1]{Feng} gives a polynomial upper bound for the critical one-arm probability for $d\ge3$. This already implies $\theta(\pc)=0$ in the dimensions considered here; for the earlier qualitative work on $\theta(\pc)=0$, which goes through the reduction of Kozma and Nitzan \cite{KN24}, see \cite[Section~1]{Feng}. The one-arm exponent in that estimate is positive and may depend on the dimension. An upper bound on the probability of reaching radius $R$ does not by itself control the expected number of vertices reached there at the rate needed for \eqref{eq:gamma}. The role of the triangle condition below is to obtain the sharp powers for three observables simultaneously.
+
+\paragraph{Main result.}
+Theorem~\ref{thm:nine-ten-application} in Section~\ref{sec:application-nine-ten} states that $\pc\le0.0599852$ and $\tr_{\pc}\le1.39525$ for $d=9$, and $\pc\le0.053325$ and $\tr_{\pc}\le1.30364$ for $d=10$, where $\tr$ is the triangle diagram defined in \eqref{eq:triangle}. It follows that $\chi(\pc-t)\asymp t^{-1}$, $\theta(\pc+t)\asymp t$ and $M_{\pc}(h)\asymp h^{1/2}$, and that all clusters are finite almost surely at $\pc$. Corollary~\ref{cor:at-least-nine} combines this with \cite{FvdH}.
+
+\paragraph{Notation.}
+Set $n=2d$, $D(x)=\one_{\{|x|_1=1\}}/n$, $\tau_p(x)=\PP_p(0\leftrightarrow x)$ and $\ps=1/(n-1)$. We often abbreviate $t=\tau_p$. Convolutions are over $\Z^d$, with counting measure. Fourier transforms are $\widehat q(k)=\sum_x q(x)e^{\mathrm i k\cdot x}$ on the torus $(-\pi,\pi]^d$ with normalized Haar measure. We write $f_p=\widehat\tau_p$, $s(k)=d^{-1}\sum_i\cos k_i$ and $g=1-s$, so that $g$ is the symbol of $\delta_0-D$. Define
+\begin{equation}\label{eq:triangle}
+ \tr_p=\tau_p^{*3}(0),\qquad U_p=(D*\tau_p^{*3})(0)=\tau_p^{*3}(e_1).
+\end{equation}
+The last equality is a consequence of the lattice symmetries. The triangle condition is $\tr_{\pc}<\infty$. In particular it imposes no smallness requirement on $\tr_{\pc}$. All terminating decimals in the paper denote exact rationals.
+
+\begin{theorem}\label{thm:window}
+Let $d\ge2$ and $\ps<P<1$. Suppose $\chi(\ps)\ge b>0$ and, for some $0\le u<1$,
+\begin{equation}\label{eq:input}
+ U_p\le u\quad\text{for every }\ps\le p\le P\text{ with }p<\pc,
+ \qquad Q:=\ps+\frac{1-\ps}{nb(1-u)}<P.
+\end{equation}
+Then $\pc\le Q$, $\tr_{\pc}\le u/\ps$ and, for $\ps\le p<\pc$,
+\begin{equation}\label{eq:sandwich}
+ \frac{1-P}{n(\pc-p)}\le\chi(p)\le\frac{1-\ps}{n(1-u)(\pc-p)} .
+\end{equation}
+There is almost surely no infinite cluster at criticality. The exponents satisfy $\beta=1$ and $\gamma=1$. We use the magnetic-field convention $M_{\pc}(h):=\E_{\pc}[1-e^{-h|K|}]\asymp h^{1/\delta}$, for which $\delta=2$; the corresponding critical cluster-size tail has logarithmic exponent $-1/2=-1/\delta$.
+\end{theorem}
+
+\begin{corollary}\label{cor:two}
+For either row of Table~\ref{tab:window}, the single hypothesis $U_p\le u$ throughout the indicated subcritical window implies all conclusions of Theorem~\ref{thm:window}.
+\end{corollary}
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccccccc@{}}\toprule
+$d$&$\ps$&$P$&$b$&$u$&upper bound on $Q$&$u/\ps$\\\midrule
+9&$1/17$&0.060000&70.90959&0.36520&0.0599852&6.2084\\
+10&$1/19$&0.053978375397&95.63&0.285&0.053325&5.415\\\bottomrule
+\end{tabular}
+\caption{The two windows. The seed $b$ is proved in Section~\ref{sec:seed}. The threshold $u$ is the value of the window hypothesis \eqref{eq:input}; Theorem~\ref{thm:nine-ten-application} verifies it with room to spare (Table~\ref{tab:nine-ten-handoff}).}\label{tab:window}
+\end{table}
+
+\paragraph{Strategy.}
+Figure~\ref{fig:roadmap} shows how the parts of the proof fit together. Theorem~\ref{thm:window} is proved in Section~\ref{sec:criterion}. Its point is that an estimate on a window ending at $P$ gives no information about $p\uparrow\pc$ until one has ruled out $\pc>P$; the differential inequality \eqref{eq:russo} performs this step. The hypothesis $U_p\le u$ is verified in Section~\ref{sec:application-nine-ten} by a bootstrap on the window. Section~\ref{sec:model} constructs the expansion used in Section~\ref{sec:paired}. Appendix~\ref{en:prefix:section} supplies the local walk estimates, Appendices~\ref{en:m9:section}--\ref{en:m10:section} bound the displacement moments, and Appendix~\ref{en:space:section} gives both the initial spatial estimates and their strict improvement. Finally the distinction between $\tr_p$ and $U_p$ permits a short conditioning argument that improves the triangle bound from $u/\ps$ to the values in the main theorem.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ink, rounded corners=2pt, align=center, font=\small, inner sep=3pt,
+              minimum height=1.05cm, text width=3.9cm, execute at begin node={\hyphenpenalty10000\relax}},
+  wide/.style={draw=ink, rounded corners=2pt, align=center, font=\small, inner sep=3pt, minimum height=1.05cm, minimum width=13.3cm},
+  arr/.style={-{Stealth[length=2.2mm]}, ink, thick}]
+% three columns at x = 0, 4.7, 9.4 and four rows
+\node[box] (seed)  at (0,0)     {Seed: $\ps<\pc$, $\chi(\ps)\ge b$\\ (Sec.~\ref{sec:seed})};
+\node[box] (walk)  at (4.7,0)   {Local walk bounds\\ (Sec.~\ref{sec:prefix}, App.~\ref{en:prefix:section})};
+\node[box] (event) at (9.4,0)   {Pivotal expansion and\\ majorants (Sec.~\ref{sec:model})};
+\node[box] (space) at (0,-1.75) {Spatial improvement\\ (App.~\ref{en:space:section})};
+\node[box] (test)  at (4.7,-1.75) {Signed moment test\\ $gf_p\le y$ (Secs.~\ref{sec:phase},~\ref{sec:paired})};
+\node[box] (mom)   at (9.4,-1.75) {Moment bounds\\ (Apps.~\ref{en:m9:section}--\ref{en:m10:section})};
+\node[wide] (boot) at (4.7,-3.5) {Bootstrap (Sec.~\ref{sec:application}): the closed constraints hold for all $p\in[\ps,P]$ with $p<\pc$;\\ hence $U_p\le u$ on the window by Proposition~\ref{prop:prefix}};
+\node[box] (win)   at (0,-5.25) {Window theorem (Sec.~\ref{sec:criterion})\\ $\pc\le Q<P$, $\tr_{\pc}\le u/\ps$};
+\node[box] (edge)  at (4.7,-5.25) {First-edge conditioning\\ $\tr_{\pc}\le1.39525$, $1.30364$};
+\node[box] (exp)   at (9.4,-5.25) {Classical theorems \cite{AN,BA}\\ $\gamma=\beta=1$, $\delta=2$};
+\draw[arr] (seed) -- (walk);
+\draw[arr] (walk) -- (event);
+\draw[arr] (event) -- (mom);
+\draw[arr] (mom) -- (test);
+\draw[arr] (test) -- (space);
+\draw[arr] (space) -- (space |- boot.north);
+\draw[arr] (test) -- (test |- boot.north);
+\draw[arr] (win |- boot.south) -- (win);
+\draw[arr] (seed.west) -- ++(-0.45,0) |- (win.west);
+\draw[arr] (win) -- (edge);
+\draw[arr] (edge) -- (exp);
+\end{tikzpicture}
+\caption{Structure of the proof of Theorem~\ref{thm:nine-ten-application}. The bootstrap uses the arrows in the upper part at a single parameter $p$, either at $\ps$ or at a subcritical $p$ satisfying the closed constraints, and then propagates the constraints along the window by continuity.}\label{fig:roadmap}
+\end{figure}
+
+\paragraph{What is proved and how it is checked.}
+The proof consists of the probabilistic arguments written out in Sections~\ref{sec:criterion}--\ref{sec:model} and Appendices~\ref{en:prefix:section}--\ref{en:space:section}, together with finitely many inequalities between explicit rational numbers. The latter are verified by Python scripts using only exact integer and rational arithmetic; displayed decimals are rounded in the safe direction. The scripts check arithmetic and finite certificates. They do not by themselves prove any inequality between infinite-lattice events; those inequalities are proved in the text. Several margins are small, and Table~\ref{tab:margins} lists them so that a reader can see where the argument is tight. A Lean~4 formalization, described in Section~\ref{sec:lean}, verifies the deduction of all conclusions from the window estimates and a number of the probabilistic ingredients. It keeps the window estimates of Step~1 of the proof of Theorem~\ref{thm:nine-ten-application} as explicit hypotheses and is not needed for the proof. The scripts, the Lean sources and a technical companion with additional computations are available in the repository accompanying this paper.
+
+\paragraph{Organization.}
+Section~\ref{sec:criterion} proves Theorem~\ref{thm:window} and the passage to the critical exponents. Section~\ref{sec:seed} proves the seed bound and Section~\ref{sec:prefix} the local test for $U_p$. Sections~\ref{sec:phase} and~\ref{sec:application} give the frequency comparison and the bootstrap criterion. Section~\ref{sec:application-nine-ten} proves the main theorem. Sections~\ref{sec:assembly}--\ref{sec:model} construct the expansion and the signed moment test. Appendices~\ref{sec:overlap}--\ref{sec:polygon} contain complementary results that the main proof does not use: a finite-volume characterization of \eqref{eq:gamma}, a self-contained derivation of the volume and density exponents from \eqref{eq:sandwich}, and an independent check of the initial Fourier bound. Appendices~\ref{en:prefix:section}--\ref{en:space:section} contain the dimension-specific estimates.

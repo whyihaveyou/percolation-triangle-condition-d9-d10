@@ -1,0 +1,167 @@
+\section{The nine- and ten-dimensional applications}\label{sec:application-nine-ten}
+This section states and proves the main theorem. Step~1 of the proof verifies the window hypothesis of Theorem~\ref{thm:window} by the bootstrap of Section~\ref{sec:application}; it collects the dimension-specific estimates proved in Sections~\ref{sec:assembly}--\ref{sec:model} and Appendices~\ref{en:prefix:section}--\ref{en:space:section}. Appendix~\ref{sec:polygon} gives an independent check of the initial Fourier bound and is not needed. Steps~2 and~3 are short and self-contained. Table~\ref{tab:margins} at the end of the proof lists the smallest margins, and Section~\ref{sec:lean} describes the scope of the formal verification.
+
+\begin{theorem}[Nearest-neighbour Bernoulli bond percolation]\label{thm:nine-ten-application}
+For independent bond percolation on the nearest-neighbour lattice $\Z^d$ we have
+\[
+ \begin{array}{c|cc}
+ d & \text{upper bound on }\pc & \text{upper bound on }\tr_{\pc} \\ \hline
+ 9 & 0.0599852 & 1.39525\\
+ 10 & 0.053325 & 1.30364
+ \end{array}
+\]
+In both dimensions all clusters are finite almost surely at $\pc$. Moreover, as $t,h\downarrow0$,
+\[
+ \chi(\pc-t)\asymp t^{-1},\qquad \theta(\pc+t)\asymp t,\qquad
+ M_{\pc}(h)\asymp h^{1/2}.
+\]
+Thus $\gamma=1$ in \eqref{eq:gamma}, $\beta=1$ and $\delta=2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. The subcritical window.}
+Fix the row of Table~\ref{tab:window} for the dimension in question. We verify the hypotheses of Corollary~\ref{cor:mainpaired}. The construction below uses the same estimates at each parameter satisfying the closed constraints. In particular, it does not assume an infrared bound throughout the window.
+
+\emph{Entry.} At $p=\ps$, the non-backtracking walk bound of Section~\ref{sec:seed} gives $\tau_{\ps}\le(1-\ps)G$ in space. Proposition~\ref{en:space:prop} gives the spatial entry bounds from this comparison. Lemma~\ref{en:prefix:local} also applies at this point by replacing the long tails in space. The separate star argument in Proposition~\ref{prop:initial-ir} provides an independent check of the initial Fourier bound.
+
+\emph{The estimate at one parameter.} Take $p=\ps$ or a subcritical $p\in[\ps,P]$ satisfying the closed constraints of Section~\ref{sec:application}. In the latter case use $gf_p\le1.30$ in Lemma~\ref{en:prefix:local}. Section~\ref{sec:model} gives the event decomposition and the positive majorants in \eqref{eq:positivepaths}. These include the transition that passes a previously deleted point to the next layer. Proposition~\ref{prop:cutchain} proves absolute convergence before the directional inverse is taken. The last-edge exclusion in Section~\ref{sec:model} gives \eqref{eq:exit-columns} for each order and hence each parity. With $\mu=p(1-\epsilon_p)$, the bypass bounds give
+\[
+ \mu\ge \ps(1-\epsilon)\ge
+ \begin{cases}.05850511& (d=9),\\.05241&(d=10),\end{cases}
+ \qquad \mu\le p.
+\]
+Here $\epsilon=.0654131006382624-P$ in dimension nine and $\epsilon=.00421$ in dimension ten. The local bounds of Lemma~\ref{en:prefix:local} and the spatial constraints supply the inputs of Propositions~\ref{en:m9:prop} and~\ref{en:m10:result}, with the ten-dimensional row estimate detailed in Appendix~\ref{en:r10:section}. Thus the ordinary and directional moments satisfy Table~\ref{tab:paired}. These bounds use $2.3157089710262999$ for the fourth convolution in dimension nine and $.030505$ for the third shifted convolution off zero in dimension ten.
+
+\emph{Simultaneous improvement.} Proposition~\ref{prop:paired} gives the following bounds for $(1-F)f_p=N$. The frequency margins use \eqref{eq:newinputs} throughout.
+\[
+\begin{array}{c|ccc|cc}
+ d&\inf N\ge & M_2(N)\le & M_2(F)\le & L_*> & H_*>\\ \hline
+ 9 & .91858 & .46834 & 2.070 & .02770 & .03496\\
+ 10 & .93507 & .35696 & 1.842 & .11771 & .04157
+\end{array}
+\]
+Consequently $M_p\le1.299$ and $1.29$, respectively. To apply Appendix~\ref{en:space:section} we need more than this frequency estimate. At the fixed parameter $p$, the nonnegative iterations in Section~\ref{sec:paired} converge in space, separately for each sign, before we choose $k$. Their limits $A_*,B_*$ yield a single pair
+\[
+ N=1+\widehat B_*,\qquad F=\mu(\mathbf 1^T+\widehat A_*)G_0\mathbf1
+\]
+with $(1-F)f_p=N$ at all frequencies. Covariance of the iterations gives signed-permutation invariance of the two scalar kernels. The bounds for \emph{both} signs in Table~\ref{tab:paired}, together with \eqref{eq:star-pair}, give the absolute second moments above. Thus the same kernels satisfy \eqref{en:space:budget} and permit two termwise derivatives in $k$. We do not differentiate a choice of rows made separately at each frequency.
+
+Proposition~\ref{en:space:prop} now gives the targets in Table~\ref{tab:space}. Their gaps from the closed constraints are at least $.000004$ in dimension nine and $.001029$ in dimension ten, uniformly over the indicated sites. In dimension ten the sites satisfy $|x|^2>1$, excluding the origin and all nearest neighbours. Continuity on compact subcritical segments, as in Proposition~\ref{prop:boot}, propagates the constraints to every $p\in[\ps,P]$ with $p<\pc$. Proposition~\ref{prop:prefix} then gives the bounds for $U_p$ and $B=(D*a^{*2})(0)$ in Table~\ref{tab:nine-ten-handoff}, where $a=\tau_p-\delta_0$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$d$ & $\ps$ & $P$ & $b$ & $U_p\le u_*$ & $B\le m_*$ & $Q<\bar p$\\
+\midrule
+9 & $1/17$ & .060000 & 70.90959 & .365189 & .02838761 & .0599852\\
+10 & $1/19$ & .053978375397 & 95.63 & .283037 & .02092135 & .053325\\
+\bottomrule
+\end{tabular}
+\caption{Bounds from the common 16-step prefix. For $Q$ we retain the looser $u$ of Table~\ref{tab:window}. The columns for $U_p$ and $B$ use \texttt{shifted\_upper} and \texttt{raw[1]} in \texttt{prefix.json}.}
+\label{tab:nine-ten-handoff}
+\end{table}
+
+\emph{Step 2. Reaching the critical point.}
+By Proposition~\ref{prop:seed}, $\chi(\ps)\ge b$. Taking $u=.36520$ and $.285$ in \eqref{eq:input} gives, respectively,
+\begin{align*}
+ Q_9&=\frac1{17}+\frac{16/17}{18\,(70.90959)(1-.36520)}
+     =\frac{103280167397}{1721762845749}<.0599852<P_9,\\
+ Q_{10}&=\frac1{19}+\frac{18/19}{20\,(95.63)(1-.285)}
+      =\frac{1385509}{25982671}<.053325<P_{10}.
+\end{align*}
+Theorem~\ref{thm:window} gives $\pc\le Q_d$, the comparison \eqref{eq:sandwich} and the preliminary ordinary triangle bounds $6.2084$ and $5.415$. This already proves all qualitative conclusions, by \eqref{eq:classic} and the magnetic-field calculation in Section~2.
+
+\emph{Step 3. Conditioning outside the incident bonds.}
+Fix $\ps\le p<\pc$; by Step~2, $p<\bar p<P$.
+Let $t=\tau_p$, $v=t(e_1)$ and $A=a^{*2}(0)$. Fix $x\ne0$ and reveal every bond except the $n$ bonds incident to $0$. Let $k$ be the number of neighbours of $0$ connected to $x$ in the revealed graph. The conditional probability that $0$ connects to $x$ is $F_k=1-(1-p)^k$, since the first step of a simple path must go to one of those $k$ neighbours. Each of the other $n-k$ neighbours connects to $x$ at least when its bond to $0$ is open and $0$ connects to $x$. These two events are conditionally independent. Hence the conditional expected number of neighbours connected to $x$ is at least $k+p(n-k)F_k$.
+
+For $k\ge1$, $F_k=p\sum_{j=0}^{k-1}(1-p)^j\le kp-(k-1)p^2$. Since $F_k\le1$,
+\[
+ p[k+p(n-k)F_k]-[1+(n-1)p^2]F_k=kp-F_k-(k-1)p^2F_k\ge0.
+\]
+The same inequality holds for $k=0$. Averaging and using translation invariance gives $t(x)\le q(D*t)(x)$ for $x\ne0$, with
+\[
+ q=q(p)=\frac{np}{1+(n-1)p^2}.
+\]
+The conditional argument works on any simple graph of finite root degree $n$ with independent bonds of common parameter $p$. On the lattice, $a(0)=0$ and $(D*t)(0)=v$, so
+\begin{equation}\label{eq:first-edge}
+ 0\le a\le q(D*t-v\delta_0).
+\end{equation}
+Convolve \eqref{eq:first-edge} first with $a$ and then, separately, with $t^{*2}$. Evaluating at zero and using $t^{*2}(0)=1+A$ yields
+\[
+ A\le q(v+B),\qquad \tr_p\le 1+A+q\big[U_p-v(1+A)\big].
+\]
+In fact $(D*t*a)(0)=v+B$ and $(a*t^{*2})(0)=\tr_p-1-A$. The expansion of $U_p$ in nonnegative powers of $a$ gives $3v\le U_p$. As $(n-1)\bar p^2<1$, $q$ increases on $[\ps,\bar p]$. With $q_-=q(\ps)=1$ and $q_+=q(\bar p)$ we have $qv\le q_+u_*/3<1$. The coefficient of $A$ is nonnegative, and $v\ge p\ge\ps$. It follows that
+\begin{align}
+ \tr_p &\le 1+q\big[U_p+(1-qv)B-qv^2\big]\nn\\
+ &\le 1+q_+\big[u_*+(1-q_-\ps)m_*-q_-\ps^2\big].\label{eq:first-edge-cap}
+\end{align}
+The last bracket is positive in both rows. With the rational data of Table~\ref{tab:nine-ten-handoff}, the last expression equals
+\[
+ \frac{4457188585810192}{3194563287376495}<1.39525
+ \quad\text{or}\quad
+ \frac{19841577949417}{15220157921275}<1.30364,
+\]
+respectively. Monotone convergence as $p\uparrow\pc$ gives the stated bounds. For comparison, the simple first-edge union bound uses $q(p)=np$ in the same calculation and gives $1.4191$ and $1.31983$ (Figure~\ref{fig:window}(b)).
+\end{proof}
+
+\paragraph{Where the argument is tight.}
+Table~\ref{tab:margins} lists the smallest certified margins in the proof. All comparisons are between exact rationals, so a small margin is not an error; but it indicates which estimates a reader checking the argument should examine most carefully. In dimension nine the window, the seed, the shifted triangle and the spatial constraint at $2e_1$ are all tight at the level of $10^{-5}$ or below. The Fourier margins are comfortable in both dimensions.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllll@{}}\toprule
+Quantity & Bound used & $d=9$ & $d=10$ & Where\\\midrule
+seed $\chi(\ps)$ & $\ge b$ & $6\times10^{-7}$ & $3.2\times10^{-3}$ & Proposition~\ref{prop:seed}\\
+end of window & $Q<P$ & $1.48\times10^{-5}$ & $6.5\times10^{-4}$ & Step 2\\
+shifted triangle & $U_p\le u$ & $1.1\times10^{-5}$ & $1.9\times10^{-3}$ & Table~\ref{tab:nine-ten-handoff}\\
+spatial constraints & Table~\ref{tab:space} & $4\times10^{-6}$ & $1.029\times10^{-3}$ & Appendix~\ref{en:space:section}\\
+low frequencies & $L_*>0$ & $0.0277$ & $0.1177$ & Proposition~\ref{prop:paired}\\
+high frequencies & $H_*>0$ & $0.0349$ & $0.0415$ & Proposition~\ref{prop:paired}\\
+infrared bound & $gf_p\le1.30$ & $0.0216$ & $0.0346$ & Proposition~\ref{prop:paired}\\\bottomrule
+\end{tabular}
+\caption{Smallest certified margins (bound minus certified value, or certified value minus bound). The infrared margin is $1.30$ minus the strict bounds $1.278338$ and $1.265305$ of Proposition~\ref{prop:paired}. All entries are rounded down.}\label{tab:margins}
+\end{table}
+
+\begin{corollary}\label{cor:at-least-nine}
+For ordinary nearest-neighbour Bernoulli bond percolation on $\Z^d$, the critical triangle condition and the three comparisons in \eqref{eq:classic} hold for every integer $d\ge9$.
+\end{corollary}
+\begin{proof}
+Combine Theorem~\ref{thm:nine-ten-application} with the result of Fitzner and van der Hofstad \cite[Theorem~1.1 and Corollary~1.3]{FvdH} for $d\ge11$. The two remaining dimensions in the question \eqref{eq:gamma} are seven and eight.
+\end{proof}
+
+\paragraph{A finite-sum version of Step 3.}
+The following argument specifies the form checked in Lean. Let $S\subset\Z^d$ be finite with $0\in S$ and put
+\[
+ w_S(y)=\sum_{x\in S} t(x)t(y-x),\qquad A_S=w_S(0)-1,\qquad
+ T_S=\sum_{y\in S} w_S(y)t(-y).
+\]
+For $x\ne0$, Step 3 and symmetry give $t(-x)\le(q/n)\sum_e t(e-x)$. Multiply by $t(x)$ and sum over $x\in S\setminus\{0\}$. For each $e$ the term $x=e$, if present, costs $v$. All other terms cost at most $B$ in total. Thus $A_S\le q(v+B)$. With weight $w_S$ instead, the complete shifted sum over $S$ is at most $U_p$ in each direction. Removing $y=0$ subtracts exactly $v(1+A_S)$. Therefore
+\[
+ T_S\le1+A_S+q[U_p-v(1+A_S)].
+\]
+The three pairs $(0,0),(0,e),(e,e)$ contribute $3v$ to the full shifted sum. Eliminate $A_S$ as in \eqref{eq:first-edge-cap}. Every finite set of pairs lies in some $S\times S$, so the same constant applies to all finite subsums. This argument does not require a separate critical bubble estimate.
+
+\subsection{Formal verification}\label{sec:lean}
+This subsection is not part of the proof. It records which parts of the argument have additionally been checked by computer, and which inputs the formal statements keep as hypotheses. The Lean~4 sources (with Mathlib) are in the directory \path{lean/} of the accompanying repository. Running \path{python3 -B audit.py} there rebuilds the library and lists the axioms used by each of the 1335 public theorems; only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} occur, and the library contains no \texttt{sorry}. Model hypotheses that are not formalized appear explicitly in the theorem statements.
+
+\paragraph{Scope of the verification.}
+The script \path{triangle-paper/first_edge.py} checks the rational substitutions in Step~3. The separate script \path{triangle-paper/star_check.py} tests the incident-bond inequality on every labelled simple graph with two to five vertices. In Lean, \texttt{StarGraph} proves the finite-graph comparison directly from product weights. The modules \texttt{BoxExhaustion}, \texttt{KernelLimit} and \texttt{StarLimit} construct the infinite Bernoulli law, prove free-box convergence and left continuity in $p$, and transfer the comparison to $\Z^d$. The module \texttt{InfiniteRusso} proves the derivative identity from summability at a strictly higher parameter. For $p\le1/2$, which covers both windows, it also proves the loss estimate by disjoint occurrence. The conditional applications in \texttt{LatticeApplication} use these results. The formalization checks both infinite return sums by Section~\ref{sec:adjoint} and proves the two deletion estimates by the maximum principle. The modules \texttt{ExitSharp} and \texttt{LatticeSharp} prove $\chi(p)<\infty$ if and only if $p<\pc$ by the finite-set method of Duminil-Copin and Tassion \cite{DCT}. The module \texttt{StartStrict} proves summability at $\ps$ by excluding the return to an isolated predecessor around a square. Hence the two non-strict lower bounds in Table~\ref{tab:window} for $\chi(\ps)$ hold in Lean without an analytic assumption.
+
+The formal application in \texttt{SpatialWindow} derives continuity of both suprema from subcritical summability. In particular, \texttt{WeightedExit} first truncates the weight $B+|x|^2$ at a finite level. Choose a box of total exit weight below $1/4$ and $B$ large enough that shifting by any one of its exit displacements increases the weight by a factor at most three. The resulting geometric bound is uniform in the truncation. Passing to the limit gives the finite spatial second moment needed for continuity.
+
+\paragraph{The analytic inputs to Lean.}
+The applications in \texttt{PairedWindow} require initial spatial bounds, a paired representation, uniform spatial improvement and two integral bounds. The alternative entry point \texttt{PhysicalWindow} retains the two spatial hypotheses and replaces the other two as follows.
+
+At a subcritical $p$ in the window satisfying the closed spatial constraints, suppose $p=\ps$ or $gf_p\le1.30$. Supply the physical columns $B_*^\pm$ and $\mu A_*^\pm$ of \eqref{eq:star-pair}, their mass bounds, the negative second-moment bound, and the unaveraged scalar equation for one $\mu$ in the prescribed range. The columns are fixed before $k$. The module \texttt{OrbitPhase7} averages the joint endpoint and exit phases over signed coordinate permutations, allowing fractional exit weights. From this representation \texttt{PairedGain} proves the strict uniform Fourier improvement. At $p=\ps$ no prior infrared bound is assumed. The spatial improvement is a separate input for the reason given in Step~1.
+
+For the integral bounds, assume only $gf_p\le1.30$ at a subcritical parameter in the window. Supply the three bounds of Section~\ref{sec:prefix} on the spatial convolution powers of $W+T*\tau_p$ at $e_1$. Write $I_j(e)$ for the Fourier coefficient of $f_p^j$ at $e$, with normalized Haar measure and angular frequency $2\pi u$. Absolute summability and inversion give
+\[
+ I_2(e)-2\tau_p(e)=(\tau_p-\delta_0)^{*2}(e),\qquad I_3(e)=\tau_p^{*3}(e)
+\]
+for every signed unit vector $e$. The modules \texttt{PrefixWindow} and \texttt{PhysicalWindow} prove both bounds in Table~\ref{tab:nine-ten-handoff} from the three supplied bounds, using symmetry of the Bernoulli kernel to pass from $e_1$ to every $e$. This step does not use the spatial constraints or the continuation argument. 
+
+The module \texttt{PrefixEnvelope8} reduces the three prefix bounds to tests independent of $p$. It keeps the signed short term, bounds the mixed terms by the infrared estimate and identifies the three Green integrals with binomially weighted return sums. The theorems \texttt{RowWindow.nine} and \texttt{RowWindow.ten} combine this reduction with the application. Their hypotheses separate the initial spatial estimate, the physical columns with their budgets and equation, and the uniform spatial improvement from the deterministic walk tests. The latter require polynomial majorants on $[-1,1]$, enclosures of the return sums and the resulting numerical inequalities. The rational computations in Section~\ref{sec:prefix} are external to this deduction. Appendix~\ref{sec:tilt} gives the argument formalized in \texttt{TiltConsequences}.
+
+For the qualitative conclusions, \texttt{ShiftWindow} uses only the bound on $U_p$ in \eqref{eq:input} with the two rows of Table~\ref{tab:window}. Indeed $U_p\ge3v+3B$, so one may use $B\le u/3-\ps$ in Step~3. This gives the weaker triangle bounds $1.428313$ and $1.326184$. The theorem \texttt{FourierWindow.cubic\_iff} proves that this window assumption is equivalent to the corresponding uniform bound on the cubic Fourier coefficient. Its verification throughout the window remains an analytic input to Lean.

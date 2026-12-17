@@ -1,0 +1,55 @@
+\section{A local infrared test for the shifted triangle}\label{sec:prefix}
+The next implication concerns a single value of $p$. It converts the infrared bound $gf_p\le1.30$, which the bootstrap controls, into the hypothesis $U_p\le u$ of Theorem~\ref{thm:window}, so that no separate estimate of $U_p$ is needed.
+\begin{proposition}\label{prop:prefix}
+Let $d=9$ or $10$, with $P$ as in Table~\ref{tab:window}. Suppose $p\in[\ps,P]$, $p<\pc$ and $g f_p\le 13/10$. Write $a=\tau_p-\delta_0$ and $B=(D*a^{*2})(0)$. Then
+\[
+ \begin{array}{c|cc}
+ d& U_p< & B< \\ \hline
+ 9 & .365189 & .02838761\\
+ 10 & .283037 & .02092135
+ \end{array}
+\]
+By symmetry each bound holds at every signed unit displacement, before averaging with $D$.
+\end{proposition}
+\begin{proof}
+Let $B_j$ count non-backtracking walks of length $j$ from zero. Their Fourier polynomials in $s$ satisfy
+\[
+ b_0=1,\quad b_1=ns,\quad b_2=n^2s^2-n,\quad
+ b_j=ns b_{j-1}-(n-1)b_{j-2}\quad (j\ge3).
+\]
+Define $W=\sum_{j=1}^{15}P^j B_j$ and $T=P^{16} B_{16}$. For a connection with distinct endpoints take a simple open path. If its length is at least 16, cut off the first 16 edges. Its remaining connection is edge-disjoint from the prefix. Disjoint occurrence followed by the union bound gives
+\begin{equation}\label{eq:prefix}
+ 0\le a\le W+T*\tau_p\qquad\text{in space}.
+\end{equation}
+At zero the inequality holds since $a(0)=0$. The Fourier transform $f_p$ is nonnegative because the connection matrix is an expectation of positive semidefinite matrices: $\tau_p(y-x)=\E_p\sum_C\one_C(x)\one_C(y)$, the sum running over the clusters $C$, and a quadratic form of a cluster partition is the sum over clusters of the squared absolute sums of the coefficients. One can pass to the Fourier symbol by taking normalized characters on boxes and using absolute summability.
+
+Let $w=\widehat W$, $q=\widehat T$, $L=13/10$ and $r\in\{1,2,3\}$. Expanding the spatial convolution power of the right side of \eqref{eq:prefix} first, then using the Fourier formula for each term separately, gives
+\begin{equation}\label{eq:Mr}
+ (D*a^{*r})(0)\le M_r:=\int s w^r+\sum_{j=1}^r\binom rj L^j\int\frac{|s w^{r-j}q^j|}{(1-s)^j} .
+\end{equation}
+Thus no Fourier comparison between $a$ and the transform of its spatial majorant is required. At a neighbour with the direct edge closed, the one-step path is absent. The same argument at $r=1$ bounds the bypass probability by $M_1-P$. Independence of the direct edge gives $\nu\le P+(1-P)(M_1-P)$ since $0\le M_1-P\le1$. Expanding $\tau_p^{*3}$ now gives
+\begin{equation}\label{eq:ushift}
+ U_p\le 3[P+(1-P)(M_1-P)]+3M_2+M_3.
+\end{equation}
+
+We compute rational upper bounds $\overline M_r$ for $M_r$ by replacing the absolute values in \eqref{eq:Mr} with polynomial majorants. For a polynomial $F(s)=E(s^2)+s O(s^2)$ find $e,o\ge0$ such that $E\ge-e$ and $O\ge-o$ on $[0,1]$. Then
+\[
+ |F(s)|\le E(s^2)+\tfrac12(1+s^2)O(s^2)+2(e+o).
+\]
+Indeed $|E|\le E+2e$, $|O|\le O+2o$ and $|s|\le(1+s^2)/2$. To bound each deficit for $\sum_{i=0}^m c_i x^i$, form the degree-$m$ Bernstein coefficients $\sum_{i\le j}c_i\binom ji/\binom mi$. Take the negative part of the smallest coefficient, maximizing over the subintervals obtained by five midpoint subdivisions. Subdivision can stop as soon as all coefficients are nonnegative. The Bernstein basis is nonnegative and sums to one, which proves the enclosure.
+
+For the resulting polynomial divided by $g^j$, expand the numerator in powers of $g=1-s$. The negative powers require $J_i=\int g^{-i}$ for $1\le i\le3$. The recurrence of Section~\ref{sec:seed} applies with weights $\binom{2k+i-1}{i-1}$ and tail at most
+\[
+ \frac{64 K^{i-d/2}}{d/2-i}\prod_{a'=1}^{i-1}\frac{2+a'/K}{a'}.
+\]
+This follows by first using $(1-\lambda s)^{-i}$ for $\lambda<1$ and then taking $\lambda\uparrow1$ by domination by $1+g^{-i}$. For $i=3$ the same rounding-error bound holds because $\binom{r+2}{2}\le(r+1)^2$. Select the interval endpoint according to the sign of the coefficient. All remaining integrals are polynomial moments of $s$. Odd moments vanish and $\int s^{2k}=\binom{2k}k c_{d,k}/n^{2k}$, where $c_{0,k}=\one_{\{k=0\}}$ and $c_{j,k}=\sum_{i=0}^k\binom ki^2 c_{j-1,i}$ by interleaving coordinate steps.
+
+The integer and rational operations in \path{triangle-paper/prefix.py} give the following strict upper bounds. Each column is rounded upward independently from the exact rational calculation. In particular, the last column uses the unrounded value of $M_1$. Use $B\le M_2$ from \eqref{eq:Mr} and substitute into \eqref{eq:ushift}. Here $M_2$ is an integral bound, distinct from the absolute spatial moment used later.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}\toprule
+$d$&$M_1$&$M_2$&$M_3$&$P+(1-P)(M_1-P)$\\\midrule
+9&0.06541305&0.02838761&0.08476043&0.06508827\\
+10&0.05818372&0.02092135&0.04640206&0.05795672\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}

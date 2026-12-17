@@ -1,0 +1,42 @@
+\section{From susceptibility to the other two comparisons}\label{sec:tilt}
+
+This appendix derives the critical tail and percolation density comparisons in \eqref{eq:classic} directly from a two-sided susceptibility bound of the form \eqref{eq:sandwich}, without passing through the triangle-condition theorems of \cite{AN,BA}. It is not needed for the main results, where these comparisons follow from the triangle condition as explained after \eqref{eq:fkg}. It gives a second way to complete the proof once the window yields \eqref{eq:sandwich}, and it is the argument formalized in the Lean module \texttt{TiltConsequences}. We follow the relative entropy method of \cite[Sections~1.2 and~3]{Hutchcroft}, with the Bernoulli parameter $p$ throughout.
+
+\begin{proposition}\label{prop:tilt}
+Suppose $0<\pc\le1/2$ and $a/t\le\chi(\pc-t)\le b/t$ for some $a,b>0$ and all sufficiently small $t>0$. Then $F_{\pc}(k)\asymp k^{-1/2}$ as $k\to\infty$ and $\theta(\pc+t)\asymp t$ as $t\downarrow0$, where $F_q(k)=\PP_q(|K|\ge k)$.
+\end{proposition}
+
+The assumption $\pc\le1/2$ is not used in the proof below and is retained only for convenience. In dimensions nine and ten it holds by Theorem~\ref{thm:window}, which gives $\pc\le Q<1/2$, and \eqref{eq:sandwich} supplies the hypothesis with $(1-P)/n$ and $(1-\ps)/(n(1-u))$ in place of $a$ and $b$.
+
+\begin{proof}
+\emph{Changing the parameter.}
+Fix $0<p<\pc$ and $0<q<1$. In a finite free box let $R$ consist of all edges incident to at least one vertex of the root cluster. Put $\pi_p(i)=p^i(1-p)^{1-i}$ for $i\in\{0,1\}$ and
+\[
+ w=\prod_{e\in R}\frac{\pi_q(\omega_e)}{\pi_p(\omega_e)}.
+\]
+For each possible root cluster $S$, the event $\{K=S\}$ is determined by the edges incident to $S$. Summing out all other edges gives $\PP_q(A)=\E_p[w\one_A]$ for any event $A$ determined by $K$, and $\E_p w=1$. Membership of an edge $e$ in $R$ is unchanged by flipping that edge. Indeed, the first of its endpoints reached along an open path from the root is reachable without $e$. Thus $\{e\in R\}$ is independent of $\omega_e$, and summing over edges gives
+\[
+ \E_p[-\log w]=\E_p|R|\left(p\log\frac p q+(1-p)\log\frac{1-p}{1-q}\right)
+ \le n\chi(p)\frac{(q-p)^2}{q(1-q)}.
+\]
+Here we used $|R|\le n|K|$, since each vertex has $n$ incident edges, then full-space domination of the box cluster, and $\log x\le x-1$ applied to both logarithms. For $x>0$ we have $x\le 2+2(x-1-\log x)$; this follows by applying the logarithm bound at $x/2$ and using $\log 2\le1$. As $x-1-\log x\ge0$, integrating $w\le2+2(w-1-\log w)$ over $A$ and using $\E_p w=1$ gives $\PP_q(A)\le2\PP_p(A)+2\E_p[-\log w]$. Take $A=\{|K|\ge k\}$. For each finite $k$ the box events increase to the full-space event, giving
+\begin{equation}\label{eq:tilt}
+ F_q(k)\le2F_p(k)+2n\chi(p)\frac{(q-p)^2}{q(1-q)}.
+\end{equation}
+Only the expectation at $p$ enters this bound, so it applies even when $q$ is supercritical.
+
+\emph{The two upper bounds.}
+Set $q=\pc$ and $p=\pc-k^{-1/2}$ for large $k$. In \eqref{eq:tilt} use $k F_p(k)\le\chi(p)$ (Markov's inequality) and $\chi(p)\le b\sqrt k$ to get $F_{\pc}(k)\le C k^{-1/2}$. Now set $p=\pc-t$ and $q=\pc+t$ for small $t>0$, so that $\chi(p)(q-p)^2\le 4bt$. Let $k\to\infty$ in \eqref{eq:tilt}. Since $F_p(k)\to0$ and $F_q(k)\to\theta(q)$, we obtain $\theta(q)\le C't$. The lower bound $\theta(q)\ge(q-\pc)/[q(1-\pc)]$ follows from the mean-field lower bound \cite[Section~1.2]{DCT}.
+
+\emph{The lower bound for the critical tail.}
+For $p<\pc$ write $X=\chi(p)$ and let $N_S=|K\cap S|$ for a finite set $S$. Summing the tree-graph inequality \cite{AN} $\PP_p(x,y\in K)\le\sum_z\tau_p(z)\tau_p(x-z)\tau_p(y-z)$, used in the proof of \eqref{eq:russo}, over $x,y\in S$ gives $\E_p N_S^2\le X^3$. On $\{|K|< k\}$ bound $N_S\le|K|$ by $\sum_{j=1}^k\one_{\{|K|\ge j\}}$. On the complementary event apply the Cauchy--Schwarz inequality. Then use $F_p\le F_{\pc}$, by monotonicity in $p$, and let $S$ exhaust $\Z^d$. This gives
+\[
+ X\le\sum_{j=1}^k F_{\pc}(j)+\sqrt{X^3F_{\pc}(k)}
+ \le B\sqrt k+\sqrt{X^3F_{\pc}(k)}
+\]
+for some $B>0$ independent of $p$ and $k$, by the upper tail bound and $\sum_{j\le k}j^{-1/2}\le2\sqrt k$. Choose $p=\pc-a/(2B\sqrt k)$ for large $k$. The hypothesis then gives $2B\sqrt k\le X\le(2bB/a)\sqrt k$. In particular $B\sqrt k\le X/2$, so moving the first term to the left and squaring yields
+\[
+ F_{\pc}(k)\ge\frac1{4X}\ge\frac{a}{8bB\sqrt k}.
+\]
+This proves both comparisons. Finally, \eqref{eq:tail-magnetic} and the argument following it in the proof of Theorem~\ref{thm:window} give the magnetic response $M(h)\asymp\sqrt h$.
+\end{proof}

@@ -1,0 +1,171 @@
+\section{Local convolution bounds used in the moment estimates}
+\label{en:prefix:section}
+
+This appendix gives the spatial input for the diagram estimates. Its single
+result, Lemma~\ref{en:prefix:local}, bounds the shifted convolutions
+$D*a^{*j}$ near the origin and a few global quantities. It is used for the
+bypass bound in the proof of Theorem~\ref{thm:nine-ten-application}, in
+Section~\ref{sec:model} and in
+Appendices~\ref{en:m9:section}--\ref{en:m10:section}. The calculation is
+independent of the weighted improvements of Appendix~\ref{en:space:section}
+and of the sign of any expansion coefficient. Throughout these appendices a
+bound at a unit vector holds at all signed unit vectors, by symmetry.
+Integrals over the torus $[-\pi,\pi]^d$ use normalized Haar measure, and as
+before $s=\widehat D$ and $g=1-s$.
+
+\begin{lemma}[Local profile]\label{en:prefix:local}
+Let $d=9,10$, let $P$ be as in Table~\ref{tab:window}, and let
+$\ps\le p\le P$, $p<\pc$ and $L=13/10$. Assume either
+$p=\ps$ or $gf_p\le L$. With $t=\tau_p$, $a=t-\delta_0$, $z=nP$ and
+$W,T$ as in \eqref{eq:prefix}, put
+\[
+ A=W+T*t,\qquad A'=A-zD,\qquad d_j(x)=(D*a^{*j})(x).
+\]
+The following entries bound $(D*A^{*j})(x)$ and hence $d_j(x)$ from above.
+An entry in a row labelled $|x|_1\ge m$ bounds the supremum over all such $x$.
+\begin{center}\small
+\begin{tabular}{@{}clrrr@{}}\toprule
+$d$&$|x|_1$&$j=1$&$j=2$&$j=3$\\\midrule
+9&0&.0654131006382624&.0283877988205534&.0847571469963623\\
+9&1&.0087190325394207&.0232592287350479&.0637241733689815\\
+9&$\ge2$&.0090267647316160&.0108566849859150&.0531630470763808\\
+9&$\ge3$&.0020622397464281& & \\
+10&0&.058184&.020922&.046403\\
+10&$\ge1$&.007048&.016791&.030505\\\bottomrule
+\end{tabular}
+\end{center}
+In addition we have the following bounds.
+\begin{center}\small
+\begin{tabular}{@{}crr@{}}\toprule
+Quantity&$d=9$&$d=10$\\\midrule
+$A^{*2}(0)$&.0951579785717983&.081\\
+$A^{*3}(0)$&.1093819429950174&.0645\\
+$A^{*4}(0)$&2.3157089710262999&.422\\
+$\|A'\|_2^2$&.0186658011223921&.013345\\
+$L^4\int s^2g^{-4}$& &1.145\\\bottomrule
+\end{tabular}
+\end{center}
+A blank entry is not used. In particular the first column of the first table
+bounds the full prefix majorant at a neighbour after averaging over $D$ at
+zero. This permits the subtraction of $P$ in the bypass estimate.
+\end{lemma}
+
+\begin{proof}
+\emph{Separate the long prefixes.}
+Equation~\eqref{eq:prefix} gives $a\le A$ in space. The same argument gives
+$A'$ for paths of length at least two, including a bypass in the graph with
+the direct bond removed. Since $W$ contains the term $PB_1=zD$, both $A$ and
+$A'$ are nonnegative. Write $U=W$ or $W-zD$. For $b=0,1$ and
+$1\le r\le4$ the pure short term of $D^{*b}*(U+T*t)^{*r}$ is
+$D^{*b}*U^{*r}$. At every site the sum of the other terms is at most
+\begin{equation}\label{en:prefix:long}
+ \sum_{i=1}^r\binom ri L^i
+ \int\frac{|s^b\widehat U^{\,r-i}\widehat T^{\,i}|}{g^i}.
+\end{equation}
+If $gf_p\le L$, bound each term by its Fourier integral and use
+$0\le f_p\le L/g$; nonnegativity of $f_p$ was shown in the proof of
+Proposition~\ref{prop:prefix}. At $p=\ps$ first replace $t$ in each spatial
+convolution by $cG$, where $c=1-\ps$ and $G=\sum_{j\ge0}D^{*j}$, using
+$\tau_{\ps}\le cG$ from Section~\ref{sec:seed}. For the enlarged
+convolution damp the Green series by $\lambda^j$ at step $j$. Monotone
+convergence in space and domination by a multiple of $1+g^{-i}$ in
+frequency give \eqref{en:prefix:long} as $\lambda\uparrow1$, since
+$2i<d$ makes $g^{-i}$ integrable and $c\le L$. In both cases the spatial
+convolution is expanded first and the Fourier bound is applied to each term
+afterwards, so no comparison of Fourier transforms is inferred from a
+pointwise spatial bound.
+
+\emph{Quadrature by walk counts.}
+For a numerator polynomial $F(s)=E(s^2)+s O(s^2)$ use the majorant from
+Section~\ref{sec:prefix}. In dimension nine certify $E,O\ge-10^{-8}$
+by splitting the Bernstein coefficients at midpoints until the test
+passes, to depth at most 12. The additive correction to the majorant is
+then $4\cdot10^{-8}$. In dimension ten compute both deficits separately on
+16 equal subintervals. After polynomial division by $g^i$ only the
+values $J_j=\int g^{-j}$, $1\le j\le4$, and polynomial moments remain.
+Collect coefficients first and choose upper or lower endpoints according
+to their signs.
+
+The tail estimate used here is sharper than the one in
+Section~\ref{sec:prefix}. Let $u_k=D^{*2k}(0)$. The shift by $\pi\mathbf1$
+interchanges $s$ and $-s$. On $s\ge0$ use $s^{2k}\le e^{-2k(1-s)}$. The
+bound $1-\cos v\ge11\min(v^2,1)/24$ holds on $[-\pi,\pi]$ by Taylor's
+theorem on $[-1,1]$ and monotonicity on $[1,\pi]$. Integrating the
+Gaussian on the whole line for the inner region, and using $d\le10$ and
+$\pi\ge3$, gives for $k\ge256$
+\[
+ u_k\le2\left(\sqrt{\frac{3d}{11\pi k}}+e^{-11k/(12d)}\right)^d
+ \le2k^{-d/2}.
+\]
+For the second inequality note that $\sqrt{k}e^{-11k/120}$ is decreasing
+for $k\ge256$ and $\sqrt{10/11}<.954$, while
+$.954+16/\sum_{i=0}^{60}(11\cdot256/120)^i/i!<1$.
+Thus for $K\ge256$ the omitted part of
+$J_j=\sum_{k\ge0}\binom{2k+j-1}{j-1}u_k$ is bounded by
+\begin{equation}\label{en:prefix:tail}
+ \frac{2 K^{j-d/2}}{d/2-j}\prod_{i=1}^{j-1}\frac{2+i/K}{i}.
+\end{equation}
+This follows from $\binom{2k+j-1}{j-1}\le k^{j-1}\prod_{i=1}^{j-1}(2+i/K)/i$
+for $k>K$ and by comparing $\sum_{k>K} k^{j-1-d/2}$ with its integral.
+In dimension nine each numerator factor $2+i/K$ may be enlarged to $2+j/K$,
+as is done in the computation. The walk recurrence in Section~\ref{sec:seed}
+has nonnegative coefficients with row sums at most one. An error of at most
+one mesh unit $\eta$ per step therefore costs at most $m\eta$ at step $m$
+and at most $(2K+4)^{j+1}\eta$ in the truncated $J_j$. The parameters are
+\[
+ \begin{array}{c|cccc}
+ d&K&\eta&\text{rounding in the recurrence}&
+       \text{last exact step for spatial Green terms }M\\\hline
+ 9&102400&10^{-43}&\text{up}&180\\
+ 10&32768&10^{-60}&\text{down}&166
+ \end{array}
+\]
+For upward rounding subtract the error from the lower endpoint. For downward
+rounding add it to the upper endpoint. In either case add the tail to the
+upper endpoint only.
+
+\emph{Spatial coefficients and the infinite set of endpoints.}
+For an endpoint with absolute coordinates $x_1,\ldots,x_d$, let $C_i(m)$
+count walks of length $m$ in the first $i$ coordinates ending at that
+projection. The calculation starts at $C_0(m)=\one_{m=0}$ and uses
+\[
+ C_i(m)=\sum_{\substack{x_i\le l\le m\\l\equiv x_i\ (2)}}
+ \binom ml\binom l{(l+x_i)/2} C_{i-1}(m-l),\qquad
+ D^{*m}(x)=C_d(m)n^{-m}.
+\]
+This counts the positions and signs of the steps in the last coordinate.
+It evaluates the pure short polynomials exactly at zero and on the 29
+nonzero orbits of $|x|_1\le6$. For $|x|_1\ge7$, put $G_j=G^{*j}$. Since
+$(n-1)P\ge1$, the non-backtracking generating function at $\ps$ gives
+$W\le((n-1)P)^{15}\sum_i\ps^iB_i\le((n-1)P)^{15}cG$, and hence
+\[
+ D*W^{*j}\le [c((n-1)P)^{15}]^j D*G_j
+ \le [c((n-1)P)^{15}]^j G_j.
+\]
+Here $D*G_j=G_j-G_{j-1}$ with $G_0=\delta_0$. Coordinate monotonicity of
+$G_j$ is proved independently in Section~\ref{en:space:green}. Decreasing
+absolute coordinates reduces the check to the 37 orbits at distances seven
+and eight. No weight in this step depends on the spatial improvement.
+
+For the Green terms put $w_m=\binom{m+j-1}{j-1}$ and let
+$R=J_j^{\rm up}-\sum_{m=0}^M w_m D^{*m}(0)$, where $J_j^{\rm up}$ is the
+upper endpoint for $J_j$. At an even site the Green
+tail after $M$ is at most $R$ by $D^{*2k}(x)\le u_k$. At an odd site use
+$D^{*(2k+1)}(x)\le\int|s|^{2k+1}\le(u_k+u_{k+1})/2$. The tail is then at most
+\[
+ \frac12\left[R+\frac{M+j}{M+1}\big(R+w_M u_{M/2}\big)\right]
+\]
+by the ratios of consecutive weights. This gives a finite calculation for
+every short term. Add \eqref{en:prefix:long} to each of the resulting
+bounds before taking the maxima.
+
+The rational calculations are carried out in exact arithmetic by two
+scripts. In dimension nine, \path{proofs/audit-nine-space-2026-12-16.py}
+computes the field \texttt{profile}, rounded upward to multiples of
+$10^{-16}$. In dimension ten, \path{proofs/check-short-positive-2026-12-16.py}
+computes the fields \texttt{origin}, \texttt{maximum} and
+\texttt{unweighted}, with upward rounding at mesh $10^{-21}$. The walk
+calculations precede any use of the weighted improvements. The upper
+endpoints in the lemma use the stated rational caps, including $.030505$
+for the third shifted convolution away from zero in dimension ten.
+\end{proof}

@@ -1,0 +1,12 @@
+{
+  "audit": "029d576e1ab294fa7844fbe4c04e649b4657d4d36880db920984fdd1af9b81b6",
+  "certificate": "c6d582538e9224e56360e0e5aff360e9efa9face04e08ffbff0960bc67f6b9a7",
+  "critical_claim": false,
+  "dyadic_cells": 59,
+  "far_shapes": 39,
+  "far_upper": "32925069119/1000000000000",
+  "independent_walk_cutoff": 384,
+  "near_shapes": 28,
+  "near_upper": "566158947/12500000000",
+  "scalar_input_assumed": true
+}

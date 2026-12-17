@@ -1,0 +1,80 @@
+\section{A uniform comparison for signed exit terms}\label{sec:phase}
+This section establishes a sufficient test for the Fourier part of a bootstrap: two explicit rational margins $L_*$ and $H_*$ whose positivity implies $gf\le y$. The hypotheses are stated at the level of a scalar representation $(1-F)f=N$ at each frequency. They separate the inequalities for individual exits from the construction and summability of the underlying percolation coefficients, which are the subject of Sections~\ref{sec:paired} and~\ref{sec:model}.
+
+\subsection{The orbit inequality}
+Fix $k$ with $g=1-s(k)>0$. Let $k'$ be a uniformly random signed permutation of $k$. For $x\in\Z^d$ and a subset $I$ of the signed unit vectors put
+\[
+ w=e^{\mathrm i k'\cdot x},\quad X=\frac{1-\E w}{g},\quad
+ Z_I=\sum_{e\in I}(e^{-\mathrm i k'\cdot e}-\mu),\quad H=\frac{\operatorname{Re}\E[(w-1)Z_I]}{g}.
+\]
+Write $T=|I|$, $c=n/(d-1)$ and $r$ for the number of coordinates represented by exactly one sign. Then $0\le X\le |x|^2$ and $gX\le2$. Indeed, after averaging over signs use $1-\prod_i a_i\le\sum_i(1-a_i)$ for $a_i\in[-1,1]$ and $1-\cos(m\theta)\le m^2(1-\cos\theta)$. The subsequent permutation average yields the claim.
+
+Let $v$ be the population variance of the $d$ cosines. The covariance of two distinct cosines sampled without replacement is $-v/(d-1)$. The multiplicities of the coordinates in $I$ have sum $T$ and sum of squares $2T-r$. The sine part has zero cross terms by independence of the signs. Thus
+\begin{align*}
+ \operatorname{Var}(Z_I)&=\frac{nT-dr-T^2}{d-1}v +r\,[g(2-g)-v]\\
+ &\le 2cg\min(T,n-T).
+\end{align*}
+Here $0\le v\le g(2-g)$, $r\le\min(T,n-T)$ and $T(n-T)\le n\min(T,n-T)$. Using $\E Z_I=T(1-g-\mu)$ and $\operatorname{Var}(w)=gX(2-gX)$, Cauchy--Schwarz gives
+\begin{equation}\label{eq:phase}
+ (H+T(1-g-\mu)X)^2\le 2c\min(T,n-T)X(2-gX).
+\end{equation}
+This orbit calculation applies when the complete scalar expression is invariant under signed permutations. It cannot be used to average one factor while keeping a correlated factor fixed.
+
+\begin{lemma}\label{lem:exit}
+Assume $0\le T\le n-1$, $0\le X$, $gX\le2$, \eqref{eq:phase}, $0\le g\le h$, $m\le\mu\le P$ and $0\le a\le A$. Suppose
+\[
+ D_0=1-h-P>0,\qquad Ac\le D_0,\qquad A(n-1)\ge1/2.
+\]
+Then
+\begin{equation}\label{eq:cost}
+ aH\le Ac/D_0,\qquad -1+gX-aH\le [A(n-1)(1-m)+A^2c]X.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first term, $H\le-D_0TX+2\sqrt{cTX}\le c/D_0$ by completing a square. For the second term, the upper bound on $-H$ from \eqref{eq:phase} is nonnegative, so $a$ may be increased to $A$. Apply $2uv\le u^2+v^2$ with $u=A\sqrt{2c(n-T)X}$ and $v=\sqrt{2-gX}$. This bounds the second expression by
+\[
+ \left[\tfrac12 g+AT(1-g-\mu)+A^2c(n-T)\right]X.
+\]
+The bracket is increasing in $T$ because $Ac\le1-g-\mu$. At $T=n-1$ its slope in $g$ is $1/2-A(n-1)\le0$. Taking $g=0$ and replacing $\mu$ by $m$ proves the result.
+\end{proof}
+
+\subsection{Summing the costs}
+Suppose $N>0$, $f>0$, $(1-F)f=N$. (For $f=f_p$ one always has $f_p\ge0$, since $\tau_p$ is a positive semidefinite kernel; see the proof of Proposition~\ref{prop:prefix}.) On $0<g\le h$ assume nonnegative weights $b_j$ and two disjoint index sets $J_+,J_-$ give the following absolutely convergent comparison, with the variables at each index satisfying Lemma~\ref{lem:exit}:
+\begin{align}
+ N-y(1-F)/g &\le N_b-yB+\sum_{j\in J_+} b_j a_j H_j
+ +\sum_{j\in J_-} b_j(-1+gX_j-a_j H_j),\label{eq:low-in}\\
+ \sum_{j\in J_+}b_j&\le E,\qquad \sum_{j\in J_-}b_j X_j\le S.\nn
+\end{align}
+A normalized vector of exit weights in $[0,1]^n$ with coordinate sum at most $n-1$ is a convex combination of subset indicators of size at most $n-1$. Indeed, two fractional coordinates admit opposite perturbations, and a single fractional coordinate admits a perturbation since the sum constraint cannot be tight. The vertices are therefore integral. This permits splitting a coefficient into several of the weights above if the coordinate and sum bounds hold before signed cancellation.
+
+For $h\le g\le2$ assume $N\le N_+$ and
+\begin{equation}\label{eq:high-in}
+ 1-F\ge 1-\max_{r\in\{nP/(1-P^2),\,nm\}}r(1-g-m)-R.
+\end{equation}
+Define
+\begin{align*}
+ L_* &= yB-N_b-(Ac/D_0)E-\left[A(n-1)(1-m)+A^2c\right]S,\\
+ H_* &= \min_{\substack{r\in\{nP/(1-P^2),\,nm\}\\q\in\{h,2\}}}
+ \{y[1-r(1-q-m)-R]-qN_+\}.
+\end{align*}
+By \eqref{eq:cost}, the right-hand side of \eqref{eq:low-in} is at most $-L_*$. For fixed $r$ the high-frequency expression is affine on the entire interval, so $y(1-F)-gN\ge H_*$. Positivity of both margins implies $gf\le y$ everywhere since $1-F=N/f>0$. At $g=0$ use only the finiteness of $f(0)=\chi(p)$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & $d=9$ & $d=10$\\\midrule
+$y$ &1.299&1.29\\
+$h$ &0.54&0.5\\
+$m$ &0.05850511&0.05241\\
+$A$ &0.07822160&0.07013084\\
+$B$ &1.06214065&0.95295544\\
+$N_b$ &1.03000547&1.02708110\\
+$E$ &0.03000547&0.017988\\
+$S$ &0.24393950&0.14665105\\
+$R$ &0.08831590&0.07061358\\
+$N_+$ &1.08138916&1.06489928\\\midrule
+Strict lower bound on $L_*$ &0.027749&0.009174\\
+Strict lower bound on $H_*$ &0.035027&0.041304\\\bottomrule
+\end{tabular}
+\caption{Inputs to the comparison and its two outputs. The values of $P$ are from Table~\ref{tab:window}. The arithmetic implications hold for the stated rational numbers. Their application requires the signed estimates \eqref{eq:low-in} and \eqref{eq:high-in}. The proof of Theorem~\ref{thm:nine-ten-application} uses the parameters $y,h,m,A$ of this table together with the inputs \eqref{eq:newinputs} of Section~\ref{sec:paired}; the rows from $B$ to $N_+$ and the two margins record an independent cross-check.}\label{tab:phase}
+\end{table}

@@ -1,0 +1,69 @@
+\section{Connection with the percolation expansion}\label{sec:assembly}
+This section explains how the finite expansion of Section~\ref{sec:model} feeds the signed moment test of Section~\ref{sec:paired}: how the remainders are indexed, how deleted vertices are passed between layers, how the continuation is started, and in which order the estimates are applied. Section~\ref{sec:paired} uses the same signed moment test in both dimensions, and this is the test used in the proof of Theorem~\ref{thm:nine-ten-application}. The rows $B$--$N_+$ of Table~\ref{tab:phase} record a second, independent calculation, retained as a cross-check; its derivation is given in the technical companion in the accompanying repository. The numerical inputs of these two comparisons must not be mixed.
+
+\paragraph{Finite expansion.}
+In the first eligible pivotal decomposition let $P_*$ denote the function of the current state and target, $Y$ the terminal and free-exit contributions, and $\mathcal T$ the positive transition. From $P_*=Y-\mathcal TP_*$ one has
+\[
+ P_*=\sum_{j=0}^m(-1)^j\mathcal T^jY+R_m,\qquad R_m=(-1)^{m+1}\mathcal T^{m+1}P_*.
+\]
+Write $A_e$ for evaluation in the direction-specific starting state, and $D_e$ for the operator that already includes the cost of a first fixed cut. In an expression $A_eP_*+\mu t^0-D_eP_*$ the second occurrence of $P_*$ is expanded only through $m-1$. The resulting remainder is
+\[
+ A_eR_m-D_eR_{m-1},\qquad R_{-1}=P_*.
+\]
+At $m=0$ the last term is still present. At positive orders the two contributions have the same alternating sign. If the absolute value of each remainder in $\ell^1$ is dominated by a fixed constant times a summable sequence of exit masses, both remainders vanish at a fixed subcritical parameter. This permits a factor $\chi(p)$ in that constant.
+
+\paragraph{Deleted vertices and disjoint occurrence.}
+The transition in Section~\ref{sec:model} retains the deleted endpoint of the preceding cut in the next contact set. If a later layer selects this endpoint, the preceding layer passes the specified point to it directly. The point need not be reachable by a new arm in the deleted graph. In a positive majorant that case contributes an additional transition. For the other cases the construction in Section~\ref{sec:model} chooses contacts backwards, then takes a union over fixed labels before applying disjoint occurrence to increasing path events. The model calculation requires domination at each order and each displacement. An estimate only after summing displacements does not justify the exit pairing in \eqref{eq:low-in}.
+
+\paragraph{Starting the continuation.}
+At $p=\ps$ the walk argument gives $t\le (1-\ps)G$ in space. The starting argument replaces $t$ in the nonnegative spatial tails by this Green kernel before Fourier transformation. This gives a known transform $(1-\ps)/g$ for the replacement. For the weighted starting estimate use
+\[
+ W(t,t)(x)\le \frac{(1-\ps)^2}{3}
+ \left[G^{*3}(x)+(|x|^2-1)G^{*2}(x)\right].
+\]
+Indeed, for $v=(1-\lambda s)^{-1}$, differentiation gives $-3v\Delta v=v^3-v^2-\Delta(v^2)$. Invert and take $\lambda\uparrow1$ on the nonnegative spatial convolutions. At the origin the difference uses separate finite limits. The orbit estimates are given in Appendix~\ref{en:space:section}. In particular there is no implication from pointwise spatial order to pointwise Fourier order for the original kernels.
+
+\paragraph{Signed estimates.}
+For $d=9$, group the coefficients of Appendix~\ref{en:m9:section} by sign, as in Section~\ref{sec:paired}. For each group store the mass, first absolute moment and second absolute moment as the coefficients of $1,t,t^2/2$, with products truncated after degree two. Represent the negative group by a symbol $\sigma$ with $\sigma^2=1$. In this algebra the bounding equation for the two groups reads
+\[
+ B^*=b+nP Y+(n-1)P B^*Y,\qquad
+ Y=\frac{P(1+t+t^2/2)+\sigma}{1-P^2}\,d_*.
+\]
+Here $b,d_*$ are the ordinary and directional moment majorants. Convergence first requires $(n-1)P(Y_{+,0}+Y_{-,0})<1$. The same matrix with nonnegative Neumann inverse then determines each successive moment. Evaluation at $\sigma=1,-1$ computes the two groups of this fixed bounding equation by taking the half-sum and half-difference. Subtracting two independent upper estimates would give no bound. In Table~\ref{tab:phase}, $E$ bounds the positive mass, $S$ the negative second moment, and $R$ the product of the total mass with $(n-1)P/(1-P)$. For $d=10$, the cross-check calculation takes absolute values on all terms with an inverse-matrix correction. In this case $B$ already includes the corresponding subtraction and $N_b$ includes a numerator correction.
+
+\paragraph{Summability and inversion.}
+For clarity, the contraction test can be made before solving the signed moment recurrences. Let $\rho$ bound the sum of each row of the positive transition, including the direct pass of a deleted point. Let $r_0$ bound the total directional input mass before multiplication by $(n-1)P$. The independent moment calculations used for Table~\ref{tab:phase} give the following strict bounds. Each row uses a single set of inputs.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+$d$ & $\rho$ & $r_0$ & $(n-1)P r_0/(1-P)$\\\midrule
+9 & 0.228 & 0.009979 & 0.01083\\
+10 & 0.177 & 0.007505 & 0.00814\\\bottomrule
+\end{tabular}
+\end{center}
+Here $H$ bounds terminal mass, $A$ bounds starting mass, $m_\Delta$ is the excess mass at order zero, $\epsilon$ bounds a single-edge bypass and $c_0$ is the first directional source mass factor. Summing the two parities before inversion gives the common formula
+\[
+ r_0=\epsilon\left(1+m_\Delta+\frac{AH}{1-\rho}\right)
+       +\left(c_0+\frac1n\right)\frac{H}{1-\rho}.
+\]
+This uses the actual rational bounds prior to display rounding. A nonnegative transition with these row sums has its $j$-fold iterate bounded on bounded functions by $\rho^j$. In dimension nine, the calculation in Appendix~\ref{en:m9:section} retains both insertions in each cross term. In dimension ten, let $T$ be the positive transition on differences, $T_{[2]}$ the same transition weighted by the squared midpoint increment, and $h$ the terminal mass. Write $f_j=T^jh$. For a positive source $\sigma$ of mass at most $c$, Appendix~\ref{en:m10:section} gives
+\[
+ \|T_{[2]}f_j\|_\infty\le K\rho^j,\qquad
+ \sigma T^iT_{[2]}f_{j-1-i}\le c K\rho^{j-1}\quad(0\le i<j).
+\]
+Thus each squared increment is integrated with its complete remaining path. Minkowski's inequality on the common path measure bounds the second moment by a quadratic polynomial in $j$ times $\rho^j$. For $j=0$ there is no intermediate increment. The terminal factor matters even when $j=1$, as the example in Section~\ref{sec:constant-input} shows.
+
+The finite expansion then has a vanishing remainder. For the direction matrix, let $D_{\rm ph}$ have the unit phases on its diagonal, and let $J$ interchange opposite directions. Its free inverse is $(D_{\rm ph}^{-1}-\mu J)/(1-\mu^2)$, of absolute row norm at most $1/(1-P)$. Since $\|\widehat\Pi\|_{\rm row}\le(n-1)P r_0$, the last column makes the Neumann series absolutely convergent. For $d=9$ the same number is the mass multiplier of the signed moment recurrence after the two groups are added. No inverse of a finite-order truncation is needed.
+
+\paragraph{Checks across estimates.}
+With $M_2$ denoting the second absolute moment of the spatial coefficient kernel, the weighted calculation uses the following bounds.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+$d$ & lower bound on $N$ & upper bound on $M_2(N)$ & upper bound on $M_2(F)$\\\midrule
+9 & 0.90 & 0.70 & 2.40\\
+10 & 0.91 & 0.65 & 2.10\\\bottomrule
+\end{tabular}
+\end{center}
+The script \path{triangle-paper/verify_interfaces.py} recomputes both signed-moment audits in temporary files. It checks the directions of the rounded comparisons in this table and in Tables~\ref{tab:phase} and~\ref{tab:space}. The nine-dimensional comparison uses one complete set of fourth-moment inputs. The optional estimate with only third powers has different output constants. At a fixed subcritical parameter the intended order is first to sum the coefficients, then to apply the frequency test, and finally to use the weighted bounds. At the starting parameter the spatial comparison replaces the frequency input to the first step. These finite checks cannot establish the model-specific inequalities by themselves.
+
+\paragraph{Order of the implications.}
+At the initial parameter we can establish the local convolution and spatial bounds directly from walk estimates. At any other point of the closed set the long prefixes use the assumed bound $gf_p\le1.30$. At either point Section~\ref{sec:chain} gives convergence before any signed estimate. The moment bounds are taken on positive measures at their physical endpoints. Section~\ref{sec:paired} then controls the scalar kernels and the Fourier transform. Only at this stage do we invoke the spatial improvement in Appendix~\ref{en:space:section}.

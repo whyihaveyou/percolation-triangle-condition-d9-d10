@@ -1,0 +1,11 @@
+{
+  "title": "The triangle condition for nearest-neighbour percolation in dimensions nine and ten: manuscript sources, verification scripts and Lean formalization",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Manuscript sources, compiled PDF, exact-arithmetic verification scripts and a Lean 4 formalization. We give a computer-assisted proof that nearest-neighbour Bernoulli bond percolation on Z^d satisfies the triangle condition in dimensions d=9 and d=10, with critical triangle diagrams at most 1.39525 and 1.30364. Consequently the critical exponents take their mean-field values gamma=beta=1, delta=2 and there is no infinite cluster at criticality; together with Fitzner and van der Hofstad (d>=11) mean-field behaviour holds for all d>=9.",
+  "creators": [
+    {"name": "Qiu, Zhongpu", "affiliation": "Beijing Normal University; Shanghai Artificial Intelligence Laboratory"}
+  ],
+  "license": "MIT",
+  "keywords": ["percolation", "triangle condition", "mean-field critical exponents", "lace expansion", "infrared bound", "computer-assisted proof", "Lean"]
+}

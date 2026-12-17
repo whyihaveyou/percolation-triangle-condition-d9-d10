@@ -1,0 +1,45 @@
+{
+  "critical_claim": false,
+  "finite_comparisons_passed": true,
+  "rounded_up_units": "1e-10",
+  "contraction": {
+    "9": {
+      "rho": "2276610748",
+      "r0": "99782792",
+      "normalized_row": "108274945"
+    },
+    "10": {
+      "rho": "1768459982",
+      "r0": "75039279",
+      "normalized_row": "81350644"
+    }
+  },
+  "sha256": {
+    "proofs/audit-nine-paired-2026-12-16.py": "aa10614943a6a374c6a96d6e3068db2e6b181667b1f2d8f663569d69628312ca",
+    "outputs/nine-paired-audit-2026-12-16.json": "b56703fce4fe408e58d8791d32869dd5df1a62356934c7e65f1e050f7f87bbb7",
+    "outputs/nine-space-review-2026-12-16.json": "340183fb05cc1a1a522fb75148604ff026c5d2751fdd97e8cdc089d29269f9f7",
+    "outputs/nine-space-audit-2026-12-16.json": "e135bf97c5b7900a922aaa15faed77c3b714b8e9d89265e30ece32a7e960f7c8",
+    "proofs/audit-short-positive-2026-12-16.py": "0e165ebee945c35f6f86fc5f4e5278514ed320af17287292a401eb73a6a9aa17",
+    "outputs/short-positive-audit-2026-12-16.json": "564a85d03e5805b839cbd3cb03f52d8a4e9aac2b07a010fd66169763fc3bf489",
+    "outputs/weighted-prefix-output-2026-12-16.json": "c6d582538e9224e56360e0e5aff360e9efa9face04e08ffbff0960bc67f6b9a7",
+    "proofs/check-weighted-prefix-output-2026-12-16.py": "5232d219c3b0c9b6e4ade6cb80c08d35d20cd43c5c4f3e09792fb23ce5a1797e",
+    "outputs/expanded-vx-2026-12-16.json": "88dfd867b2dadc17000bf0fba3e3c7e5ed84eafd6a719afa48f95c40638b14d7",
+    "outputs/expanded-vx-audit-2026-12-16.json": "ef68ddc57a4553f812b236ac55448997d3d1d0978fd39a2c29b93df5bb3df755",
+    "proofs/audit-expanded-vx-2026-12-16.py": "0aadf79acae7a5751be9d2d80eada83d7aa91912616054994f0bc3020d3b7391",
+    "proofs/check-expanded-vx-2026-12-16.py": "2ebc76622645995fd95d6d8f5f84ee48c2f59ddffbbc4fcc3c2daec8e3644606",
+    "proofs/nine-space-review-2026-12-16.py": "b7e17168c19d0881785e242b8fa0934ac5ea4e368c3fef4c08e53c6a446bec96",
+    "proofs/check-common-probability-review-2026-12-16.py": "1d9f80e9816c27fc5fcfc645805b490452dec20f2f711d696976704973e34380",
+    "outputs/common-probability-review-2026-12-16.json": "301f968427ab916afca4e64c282e53cfbf97f8b58294f92c095a7f74fac4136a",
+    "proofs/nine-unweighted-review-2026-12-16.md": "dbba819e0e5a3574476dfb26899d3682f1acc25b20789ac615e74c4480286025",
+    "proofs/nine-moment-review-2026-12-16.md": "11194023eb119f62071d500a708be0ebfb44ff55e17c84e00a6aed8f3f97d18a",
+    "proofs/nine-space-review-2026-12-16.md": "bccbc6fb9b12c7ef6839d8af72c1cbc99a5d80e95bc31441d643f75151e3dbbb",
+    "proofs/ten-unweighted-review-2026-12-16.md": "67147d29605eaed6a1494759607d492cd42a3cfe4c7cb167c82cb4924fd3fb76",
+    "proofs/ten-moment-review-2026-12-16.md": "1141c7868ed7ef165120282310170ac9e5530349f3118c5719981c130d6ef056",
+    "proofs/common-probability-review-2026-12-16.md": "592ebc1fbf21eca3464eca274ed3345bf82520586463407bef1de4295beeb851",
+    "triangle-paper/check.py": "c5050ac91a187d29c806658d1aa4170d8851e5615e5bcd774850ce4c0e65d7e8",
+    "triangle-paper/prefix.py": "a4b3681b7c787c5a4ff0e764cc33f05407e80c1b940d411a7d7ad8f56af8b3ca",
+    "triangle-paper/prefix.json": "39161d1588249840e29f8bdf37e5ce78bc23161227e3bdddcf09b8b82aff1b0c",
+    "triangle-paper/certificates.json": "660c12d9f4b5a60cc8f35e427d2ebaaffaf43e74903ef194ae61f1afd56504e1",
+    "triangle-paper/verify_interfaces.py": "e23310e1b91971b0c1256ec39956e52988b0caa435eae26014078497f166e7b5"
+  }
+}

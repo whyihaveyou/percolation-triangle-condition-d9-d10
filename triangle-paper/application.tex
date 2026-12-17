@@ -1,0 +1,37 @@
+\section{Bootstrap criterion for the dimension-specific estimates}\label{sec:application}
+This section isolates the continuity argument that propagates a finite set of closed constraints from $\ps$ to the whole window. The dimension-specific work consists in verifying the two hypotheses of Proposition~\ref{prop:boot}; this is done in Section~\ref{sec:application-nine-ten}.
+
+Let $W_p=(|\cdot|^2\tau_p)*\tau_p$ and $M_p=\sup_k g(k) f_p(k)$. Consider the closed constraints $M_p\le1.30$ and the spatial constraints of Table~\ref{tab:space}. Each spatial quantity is a supremum of $W_p$ over the stated class. The norm $|x|$ is Euclidean. These quantities are continuous on compact subintervals of $[0,\pc)$. Indeed, for $p\le p'<\pc$ the kernel $\tau_p$ is dominated by $\tau_{p'}$, which decays exponentially by the sharpness of the phase transition \cite{Men86,AB87,DCT}. Each $\tau_p(x)$ is continuous in $p$ (approximate by finite boxes), so dominated convergence gives continuity of $p\mapsto\tau_p$ in the weighted $\ell^1$ norm with weight $1+|x|^2$. Convolution and the Fourier transform are continuous from this space into the uniform norm.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}clrr@{}}\toprule
+$d$&Class&Constraint&Target for improvement\\\midrule
+9&$0$&0.139&0.138591\\
+9&$e_1$&0.138&0.137910\\
+9&$2e_1$&0.06251&0.062506\\
+9&$e_1+e_2$&0.0732&0.073102\\
+9&$|x|_1\ge3$&0.071&0.070605\\
+10&$|x|>1$&0.046&0.044971\\\bottomrule
+\end{tabular}
+\caption{Closed spatial constraints and strict improvement targets, up to signed coordinate permutations.}\label{tab:space}
+\end{table}
+
+\begin{proposition}\label{prop:boot}
+In either dimension, assume the constraints at $p=\ps$. Assume also that at each point of the subcritical window satisfying the constraints one has both properties below.
+\begin{enumerate}
+\item The frequency improvement $M_p\le y$. In the proof of Theorem~\ref{thm:nine-ten-application} this is supplied by Proposition~\ref{prop:paired}, that is, by the two positive margins of Section~\ref{sec:phase} with the inputs \eqref{eq:newinputs}.
+\item The improved spatial bounds of Table~\ref{tab:space}.
+\end{enumerate}
+Then at every $p\in[\ps,P]$ with $p<\pc$, all the spatial constraints hold strictly and $M_p\le y$, where $y=1.299$ for $d=9$ and $y=1.29$ for $d=10$. In particular, the conclusions of Theorem~\ref{thm:window} hold in that dimension.
+\end{proposition}
+\begin{proof}
+On any compact initial segment of the window let $E(p)$ be the maximum, over the constraints, of the actual quantity minus its allowed upper bound. It is continuous, with $E(\ps)\le0$. If $E(p)\le0$, the two hypotheses give $M_p\le y<1.30$ and strict improvement in every spatial class. Thus $E(p)<0$. The intermediate value theorem excludes a first zero. Proposition~\ref{prop:prefix} gives the shifted triangle bound everywhere in the window. Apply Corollary~\ref{cor:two}.
+\end{proof}
+
+\input{reflection}
+
+\paragraph{Scope of the calculation.}
+The computation of the two walk sums in Section~\ref{sec:seed} uses only simple random walk. The final two rows of Table~\ref{tab:phase} use the preceding rows as inputs. Of that table, the proof of Theorem~\ref{thm:nine-ten-application} uses only the parameters $y$, $h$, $m$ and $A$; the rows from $B$ to $N_+$ and the two margins below them form an independent cross-check, and the proof uses the inputs \eqref{eq:newinputs} instead. Sections~\ref{sec:paired} and~\ref{sec:model} and Appendices~\ref{en:prefix:section}--\ref{en:space:section} derive the signed estimates and uniform spatial bounds from the nearest-neighbour Bernoulli connection events in dimensions nine and ten. The original target at $2e_1$ in Table~\ref{tab:space} allows only $4\times10^{-6}$ of slack. The reflection estimate increases this slack under the stated moment assumptions. Finite-graph tests alone do not establish the infinite-lattice estimates.
+
+\paragraph{Reproduction.}
+The scripts \path{triangle-paper/check.py} and \path{triangle-paper/prefix.py} regenerate the rational bounds. The accompanying Lean modules (Section~\ref{sec:lean}) establish the analytic endpoint implications, the deleted-root and bypass estimates of Section~\ref{sec:seed-harmonic} from subcritical summability and the certified return estimates in Section~\ref{sec:adjoint}, the comparison of the exit costs, the rational margins, the logarithmic consequences of \eqref{eq:classic}, and the passage from shifted finite sums to the critical triangle sum. The formalization uses the Bernoulli product law on the lattice. The expansion and its moment bounds enter through the window hypotheses. Appendix~\ref{sec:tilt} derives the volume and density estimates from the susceptibility bounds.

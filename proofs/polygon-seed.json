@@ -1,0 +1,351 @@
+{
+  "critical_claim": false,
+  "scope": "Exact arithmetic for the polygon argument at p=1/(2d-1) only",
+  "generator_sha256": "3d930edade425bc52e8555ce31cf7ca0428c1777f53f612cff5af1eff19a6059",
+  "cases": {
+    "7": {
+      "n": 14,
+      "start": "1/13",
+      "N": 160,
+      "squares_per_gap": 99,
+      "J_Z_input": [
+        "1.093906315587847996",
+        "1.093906315587847997",
+        "1.366786169526220173"
+      ],
+      "source": "lean/PercolationIR/Walk78.lean",
+      "source_sha256": "56350c249812799b910e48af00004d9f28695dbb9b6f61f7e915142f331076c2",
+      "C0_upper": "0.009062556218155426",
+      "C1_minus_C0_upper": "0.044908041859518883",
+      "A0_upper": "0.008845480476425812",
+      "A1_minus_A0_upper": "0.042210789840776703",
+      "min_dual_ratio": "0.431085249341",
+      "nu_upper": "0.084504917332",
+      "length_sum_upper": "7.133623483092",
+      "iteration_exact": [
+        {
+          "ell_upper": "1.000000000000",
+          "h_lower": "0.921485084273",
+          "inverse_upper": "0.028736842626",
+          "chi_lower": "34.798534168585"
+        },
+        {
+          "ell_upper": "0.864263176793",
+          "h_lower": "0.922520952741",
+          "inverse_upper": "0.024756512709",
+          "chi_lower": "40.393411292184"
+        },
+        {
+          "ell_upper": "0.863285304053",
+          "h_lower": "0.922528415326",
+          "inverse_upper": "0.024727837689",
+          "chi_lower": "40.440252503739"
+        },
+        {
+          "ell_upper": "0.863278259280",
+          "h_lower": "0.922528469088",
+          "inverse_upper": "0.024727631109",
+          "chi_lower": "40.440590350480"
+        },
+        {
+          "ell_upper": "0.863278208529",
+          "h_lower": "0.922528469475",
+          "inverse_upper": "0.024727629621",
+          "chi_lower": "40.440592784410"
+        }
+      ],
+      "iteration_displayed": [
+        {
+          "ell_upper": "1.000000000000",
+          "h_lower": "0.921485084273",
+          "inverse_upper": "0.028736842627",
+          "chi_lower": "34.798534167901"
+        },
+        {
+          "ell_upper": "0.864263176793",
+          "h_lower": "0.922520952741",
+          "inverse_upper": "0.024756512710",
+          "chi_lower": "40.393411291394"
+        },
+        {
+          "ell_upper": "0.863285304053",
+          "h_lower": "0.922528415326",
+          "inverse_upper": "0.024727837690",
+          "chi_lower": "40.440252502949"
+        },
+        {
+          "ell_upper": "0.863278259281",
+          "h_lower": "0.922528469087",
+          "inverse_upper": "0.024727631110",
+          "chi_lower": "40.440590349690"
+        },
+        {
+          "ell_upper": "0.863278208529",
+          "h_lower": "0.922528469475",
+          "inverse_upper": "0.024727629621",
+          "chi_lower": "40.440592783619"
+        }
+      ],
+      "chi_lower": "40.440592783619",
+      "coefficients_sha256": "4bcdceeac70f8fdf060ef6818f440d7c91dce1df3bcfc878fa498826a4ee551b"
+    },
+    "8": {
+      "n": 16,
+      "start": "1/15",
+      "N": 160,
+      "squares_per_gap": 143,
+      "J_Z_input": [
+        "1.078647012016925558",
+        "1.078647012016925559",
+        "1.289002789702235848"
+      ],
+      "source": "lean/PercolationIR/Walk78.lean",
+      "source_sha256": "56350c249812799b910e48af00004d9f28695dbb9b6f61f7e915142f331076c2",
+      "C0_upper": "0.006316135514809865",
+      "C1_minus_C0_upper": "0.027487649048324615",
+      "A0_upper": "0.006204256383707619",
+      "A1_minus_A0_upper": "0.026315718236123873",
+      "min_dual_ratio": "0.536386140979",
+      "nu_upper": "0.072095391003",
+      "length_sum_upper": "5.921036603128",
+      "iteration_exact": [
+        {
+          "ell_upper": "1.000000000000",
+          "h_lower": "0.932385991170",
+          "inverse_upper": "0.018612801870",
+          "chi_lower": "53.726462411664"
+        },
+        {
+          "ell_upper": "0.878971332624",
+          "h_lower": "0.933046195622",
+          "inverse_upper": "0.016316105633",
+          "chi_lower": "61.289134951218"
+        },
+        {
+          "ell_upper": "0.878485185825",
+          "h_lower": "0.933048847525",
+          "inverse_upper": "0.016306880286",
+          "chi_lower": "61.323808264737"
+        },
+        {
+          "ell_upper": "0.878483233075",
+          "h_lower": "0.933048858177",
+          "inverse_upper": "0.016306843229",
+          "chi_lower": "61.323947619282"
+        },
+        {
+          "ell_upper": "0.878483225231",
+          "h_lower": "0.933048858220",
+          "inverse_upper": "0.016306843080",
+          "chi_lower": "61.323948179042"
+        }
+      ],
+      "iteration_displayed": [
+        {
+          "ell_upper": "1.000000000000",
+          "h_lower": "0.932385991170",
+          "inverse_upper": "0.018612801870",
+          "chi_lower": "53.726462409954"
+        },
+        {
+          "ell_upper": "0.878971332624",
+          "h_lower": "0.933046195622",
+          "inverse_upper": "0.016316105634",
+          "chi_lower": "61.289134949274"
+        },
+        {
+          "ell_upper": "0.878485185825",
+          "h_lower": "0.933048847525",
+          "inverse_upper": "0.016306880286",
+          "chi_lower": "61.323808262793"
+        },
+        {
+          "ell_upper": "0.878483233075",
+          "h_lower": "0.933048858177",
+          "inverse_upper": "0.016306843230",
+          "chi_lower": "61.323947617338"
+        },
+        {
+          "ell_upper": "0.878483225231",
+          "h_lower": "0.933048858220",
+          "inverse_upper": "0.016306843081",
+          "chi_lower": "61.323948177098"
+        }
+      ],
+      "chi_lower": "61.323948177098",
+      "coefficients_sha256": "629b7839562d4c6b3ff9095388688431e0a5f6b08c62e4dd19bf250532e8e1d4"
+    },
+    "9": {
+      "n": 18,
+      "start": "1/17",
+      "N": 160,
+      "squares_per_gap": 195,
+      "J_Z_input": [
+        "1.067746086381",
+        "1.067746086382",
+        "1.239873031021"
+      ],
+      "source": "lean/PercolationIR/WalkCertified.lean",
+      "source_sha256": "d4b60d805ec6907bb89faec4e4496ac251196d03bd9c124afd9de4ccb6dd09f4",
+      "C0_upper": "0.004663187895111112",
+      "C1_minus_C0_upper": "0.018740404556185186",
+      "A0_upper": "0.004599363260477812",
+      "A1_minus_A0_upper": "0.018136786258223856",
+      "min_dual_ratio": "0.616801028599",
+      "nu_upper": "0.062911852310",
+      "length_sum_upper": "5.241531228627",
+      "iteration_exact": [
+        {
+          "ell_upper": "1.000000000000",
+          "h_lower": "0.940568908410",
+          "inverse_upper": "0.013171901871",
+          "chi_lower": "75.919180830813"
+        },
+        {
+          "ell_upper": "0.891360032778",
+          "h_lower": "0.941014713465",
+          "inverse_upper": "0.011714683057",
+          "chi_lower": "85.362958194407"
+        },
+        {
+          "ell_upper": "0.891088654029",
+          "h_lower": "0.941015827071",
+          "inverse_upper": "0.011711042976",
+          "chi_lower": "85.389491103141"
+        },
+        {
+          "ell_upper": "0.891087976134",
+          "h_lower": "0.941015829852",
+          "inverse_upper": "0.011711033884",
+          "chi_lower": "85.389557402050"
+        },
+        {
+          "ell_upper": "0.891087974441",
+          "h_lower": "0.941015829859",
+          "inverse_upper": "0.011711033861",
+          "chi_lower": "85.389557567662"
+        }
+      ],
+      "iteration_displayed": [
+        {
+          "ell_upper": "1.000000000000",
+          "h_lower": "0.940568908410",
+          "inverse_upper": "0.013171901871",
+          "chi_lower": "75.919180830620"
+        },
+        {
+          "ell_upper": "0.891360032778",
+          "h_lower": "0.941014713465",
+          "inverse_upper": "0.011714683057",
+          "chi_lower": "85.362958194191"
+        },
+        {
+          "ell_upper": "0.891088654029",
+          "h_lower": "0.941015827071",
+          "inverse_upper": "0.011711042976",
+          "chi_lower": "85.389491102925"
+        },
+        {
+          "ell_upper": "0.891087976134",
+          "h_lower": "0.941015829852",
+          "inverse_upper": "0.011711033884",
+          "chi_lower": "85.389557401834"
+        },
+        {
+          "ell_upper": "0.891087974441",
+          "h_lower": "0.941015829859",
+          "inverse_upper": "0.011711033861",
+          "chi_lower": "85.389557567446"
+        }
+      ],
+      "chi_lower": "85.389557567446",
+      "coefficients_sha256": "d8e3a624e9a3d19bb05ad63702c4b3affa879f050f960bcaac357f53394433f9"
+    },
+    "10": {
+      "n": 20,
+      "start": "1/19",
+      "N": 160,
+      "squares_per_gap": 255,
+      "J_Z_input": [
+        "1.05954374",
+        "1.05954375",
+        "1.20560749"
+      ],
+      "source": "lean/PercolationIR/WalkCertified.lean",
+      "source_sha256": "d4b60d805ec6907bb89faec4e4496ac251196d03bd9c124afd9de4ccb6dd09f4",
+      "C0_upper": "0.003589375000000000",
+      "C1_minus_C0_upper": "0.013686738677777778",
+      "A0_upper": "0.003550164390098541",
+      "A1_minus_A0_upper": "0.013338435691183045",
+      "min_dual_ratio": "0.678847589983",
+      "nu_upper": "0.055826726899",
+      "length_sum_upper": "4.815175284518",
+      "iteration_exact": [
+        {
+          "ell_upper": "1.000000000000",
+          "h_lower": "0.946955664431",
+          "inverse_upper": "0.009873781603",
+          "chi_lower": "101.278318711540"
+        },
+        {
+          "ell_upper": "0.901654299945",
+          "h_lower": "0.947270819497",
+          "inverse_upper": "0.008886150530",
+          "chi_lower": "112.534668039277"
+        },
+        {
+          "ell_upper": "0.901489947948",
+          "h_lower": "0.947271346173",
+          "inverse_upper": "0.008884500035",
+          "chi_lower": "112.555573882798"
+        },
+        {
+          "ell_upper": "0.901489673289",
+          "h_lower": "0.947271347053",
+          "inverse_upper": "0.008884497276",
+          "chi_lower": "112.555608826436"
+        },
+        {
+          "ell_upper": "0.901489672830",
+          "h_lower": "0.947271347055",
+          "inverse_upper": "0.008884497272",
+          "chi_lower": "112.555608884832"
+        }
+      ],
+      "iteration_displayed": [
+        {
+          "ell_upper": "1.000000000000",
+          "h_lower": "0.946955664430",
+          "inverse_upper": "0.009873781603",
+          "chi_lower": "101.278318705941"
+        },
+        {
+          "ell_upper": "0.901654299945",
+          "h_lower": "0.947270819496",
+          "inverse_upper": "0.008886150531",
+          "chi_lower": "112.534668033073"
+        },
+        {
+          "ell_upper": "0.901489947948",
+          "h_lower": "0.947271346173",
+          "inverse_upper": "0.008884500035",
+          "chi_lower": "112.555573876593"
+        },
+        {
+          "ell_upper": "0.901489673289",
+          "h_lower": "0.947271347053",
+          "inverse_upper": "0.008884497277",
+          "chi_lower": "112.555608820231"
+        },
+        {
+          "ell_upper": "0.901489672830",
+          "h_lower": "0.947271347054",
+          "inverse_upper": "0.008884497272",
+          "chi_lower": "112.555608878628"
+        }
+      ],
+      "chi_lower": "112.555608878628",
+      "coefficients_sha256": "d7ca82b85be2a194cf527afe9e881ae450551f6baa8fea02c74aaffd8720f47b"
+    }
+  }
+}

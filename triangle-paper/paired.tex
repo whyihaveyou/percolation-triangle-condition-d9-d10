@@ -1,0 +1,104 @@
+\section{A common signed moment test in the two dimensions}\label{sec:paired}
+This section proves the Fourier estimate used in Step~1 of the proof of Theorem~\ref{thm:nine-ten-application}. The test keeps the last exit paired even after arbitrarily many matrix insertions, and it applies in both dimensions. Its inputs are eight pairs of numbers per dimension, the masses and second moments in Table~\ref{tab:paired}; the kernel hypotheses below state precisely which facts about the percolation coefficients enter. Section~\ref{sec:model} verifies these hypotheses for the actual coefficients. In the directional row, all displacement moments use the anchor $e_h$ (equivalently, the translated coordinate $x-e_h$) fixed in Section~\ref{sec:model}. We use the Fourier convention $\widehat q(k)=\sum_x q(x)e^{\mathrm i k\cdot x}$.
+
+\subsection{Hypotheses on kernels}
+Fix $p$ in the subcritical window. Suppose $m\le\mu\le p$ with $m$ from Table~\ref{tab:phase}. Let $D_k$ be the diagonal matrix of $e^{\mathrm i k\cdot e_i}$ over signed directions and let $J$ interchange opposite directions. Assume the two identities
+\begin{equation}\label{eq:direction}
+ f=1+\widehat\Xi+\mu(\mathbf1^T+\widehat\Psi^T)v,\qquad
+ (D_k+\mu J+\widehat\Pi)v=f\mathbf1-\widehat\Xi^{\rm dir} .
+\end{equation}
+Here $f=f_p$. Assume that all kernels transform covariantly under signed permutations, have two nonnegative summable parts labelled $+$ and $-$, and are recovered by subtraction. At each physical endpoint $x$ and for each label require
+\begin{equation}\label{eq:exit-columns}
+ 0\le\Psi_i\le(p/\mu)\Xi,\quad \sum_i\Psi_i\le(n-1)(p/\mu)\Xi,\quad
+ 0\le\Pi_{hi}\le p\Xi^{\rm dir}_h,\quad \sum_i\Pi_{hi}\le(n-1)p\Xi^{\rm dir}_h .
+\end{equation}
+These inequalities concern the nonnegative parts separately. The zeroth order constant and the free exits have already been extracted in \eqref{eq:direction}.
+
+For a nonnegative kernel with anchor $a$, its moment triple has entries $\sum_x |x-a|^j q(x)$ for $j=0,1,2$, with zeroth weight one. Use anchor zero for $\Xi$ and $e_h$ for each $\Xi^{\rm dir}_h$. The required upper bounds are $b_\pm$ and $d_\pm$ in Table~\ref{tab:paired}. Only the masses and second moments in those two columns need be supplied. The first moments follow by Cauchy--Schwarz and upward rounding. A change of anchor after the moment estimate could change this table.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+$d$ & label & $b$ & $d_{\pm}$ & $X$\\\midrule
+9 & $+$ & $(.025168,.065597,.170966)$ & $(.006327,.012743,.025662)$ & $(.03002,.08148,.22438)$\\
+9 & $-$ & $(.043876,.094006,.201409)$ & $(.003652,.011483,.036104)$ & $(.05140,.11091,.24396)$\\
+10 & $+$ & $(.017988,.053382,.158413)$ & $(.004746,.008091,.013792)$ & $(.02155,.06346,.18775)$\\
+10 & $-$ & $(.037819,.074474,.146652)$ & $(.002759,.007501,.020392)$ & $(.04338,.08499,.16921)$\\\bottomrule
+\end{tabular}
+\caption{Inputs before matrix inversion and a rational upper solution $X$. The triples list actual moments, with no factorial in the third component.}\label{tab:paired}
+\end{table}
+
+\begin{proposition}\label{prop:paired}
+Under the kernel hypotheses above, $g f_p\le y$ with $y$ as in Table~\ref{tab:phase}. The scalar representation $(1-F)f_p=N$ satisfies the uniform bounds below, where $M_2$ denotes absolute second moment of the inverse transform. The last two columns are strict lower bounds on the margins in Section~\ref{sec:phase} with the inputs in \eqref{eq:newinputs}.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}\toprule
+$d$ & $\inf N\ge$ & $M_2(N)\le$ & $M_2(F)\le$ & $L_*>$ & $H_*>$\\\midrule
+9 & .91858 & .46834 & 2.070 & .02770 & .03496\\
+10 & .93507 & .35696 & 1.842 & .11771 & .04157\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+For triples use the product
+\[
+ u\odot v=(u_0v_0,\ u_0v_1+u_1v_0,\ u_0v_2+2u_1v_1+u_2v_0).
+\]
+It bounds the moments of a convolution by the triangle inequality. For pairs of triples let $*$ denote this product with sign labels multiplied and equal labels added. Put $z=nP$, $r=(n-1)P$ and $\ell=(1-P^2)^{-1}$. Define
+\[
+ Y_\sigma=\ell\big[(P,P,P)\odot d_\sigma+d_{-\sigma}\big],\qquad
+ \Phi(X)=b+zY+r X*Y.
+\]
+All six inequalities $\Phi(X)_{\sigma,j}<X_{\sigma,j}$ follow by substitution from the table. Also $r(Y_{+,0}+Y_{-,0})<1$. The script \path{triangle-paper/paired.py} performs these comparisons over the rationals.
+
+To see why these inequalities suffice, let $G_0=(D_k^{-1}-\mu J)/(1-\mu^2)$, $L=-G_0 D_k$, $C=D_k^{-1}\widehat\Pi$ and $T=D_k^{-1}\widehat\Xi^{\rm dir}$. Thus $G_0=(D_k+\mu J)^{-1}$. The nonzero entries of the spatial kernel of $L$ in column $h$ are $-\delta_0/(1-\mu^2)$ in row $h$ and $\mu\delta_{e_h}/(1-\mu^2)$ in row $-h$. Each row of $LC$, with both labels counted positively, has total mass at most $r(Y_{+,0}+Y_{-,0})$. This proves convergence of the Neumann series before cancellation of any signs.
+
+Start with $(A_0,B_0)=(\Psi^T,\Xi)$ and form, in the algebra of labelled kernels,
+\[
+ A_{j+1}=\Psi^T+(\mathbf1^T+A_j)LC,\qquad
+ B_{j+1}=\Xi+\mu(\mathbf1^T+A_j)LT .
+\]
+The notation suppresses Fourier transforms. Every component of $\mathbf1^T$ is the positive atom at zero. A prefix with endpoint $x$ and column $i$ is followed by a physical endpoint $u$ in row $h$. If $h=i$ the new endpoint is $x+u-e_i$ and the last sign reverses. If $h=-i$ the endpoint is $x+u$ and the sign is unchanged. The transformations agree in both recursions. Hence \eqref{eq:exit-columns} at the final factor implies, label by label and pointwise,
+\begin{equation}\label{eq:star-pair}
+ A_j(x,i)\le(p/\mu)B_j(x),\qquad \sum_i A_j(x,i)\le(n-1)(p/\mu)B_j(x).
+\end{equation}
+In particular, $Y$ bounds the two moment triples of each row of $LT$. The free row of the second recursion costs at most $zY$. The other row costs at most $r X*Y$ if the moments of $B_j$ are bounded by $X$, by \eqref{eq:star-pair}. This proves the bound by induction since $b\le X$. Each label increases with truncation order, so monotone convergence gives limits $A_*,B_*$ with the same estimates. Restoring signs in \eqref{eq:direction} yields
+\[
+ N=1+\widehat B_*,\qquad F=\mu(\mathbf1^T+\widehat A_*)G_0\mathbf1,\qquad (1-F)f=N.
+\]
+Write $(x_0,x_1,x_2)=X_++X_-$. Then $N\ge1-x_0>0$ and $M_2(N)\le x_2$. The only displacement in the diagonal part of $G_0$ has length one. Thus
+\[
+ M_2(F)\le\ell\big[z+r(x_0+2x_1+(1+P)x_2)\big].
+\]
+The scalar kernels are real and invariant under the lattice symmetries. Since $f\ge0$ (see the proof of Proposition~\ref{prop:prefix}), the identity and $N>0$ imply $f>0$ and $1-F>0$.
+
+At zero frequency $\widehat A_*(0)=\psi\mathbf1^T$, with $n\mu|\psi|\le r x_0<nm$. Consequently $0<F(0)=n\mu(1+\psi)/(1+\mu)<1$, the upper bound following from $N(0)>0$. For $0<g\le h$ we have
+\begin{align*}
+ \frac{1-F(k)}g &= \frac{1-F(0)}g+\frac{F(0)}{1-\mu}
+ -\frac\mu g\big[\widehat A_*(k)-\widehat A_*(0)\big]G_0\mathbf1 .
+\end{align*}
+The first two terms together are at least $(1-m)^{-1}$ since $h\le1-m$. For a fixed label at $u$ of mass $B_*(u)>0$ use the normalized vector $\mu A_*(u,i)/(pB_*(u))$ in Section~\ref{sec:phase}. If the mass vanishes, \eqref{eq:star-pair} kills the whole row. Orbit averaging of the complete scalar gives per unit mass the contributions $1-gX_u+aH_u$ and $-1+gX_u-aH_u$ for the two labels, respectively, with $a=yp/(1-\mu^2)$. The positive term $1-gX_u$ is at most one. For the negative group use $X_u\le |u|^2$. Thus \eqref{eq:low-in} holds with
+\begin{equation}\label{eq:newinputs}
+ \begin{gathered}
+ A=yP\ell,\quad B=(1-m)^{-1},\quad E=X_{+,0},\quad S=X_{-,2},\\
+ N_b=1+E,\qquad R=r x_0/(1-P),\qquad N_+=1+x_0 .
+ \end{gathered}
+\end{equation}
+For high frequencies the nonconstant row costs at most $R$ by \eqref{eq:star-pair}. The free term is $n\mu(1-g-\mu)/(1-\mu^2)$, bounded above by the maximum in \eqref{eq:high-in} since $n\mu/(1-\mu^2)\in[nm,nP\ell]$. The rational margin checks now prove the proposition.
+
+There is also an explicit uniform improvement. Let $\lambda$ be half of the displayed high-frequency lower bound, so $0<\lambda<L_*$. For $0<g\le h$ the sign comparison gives $y(1-F)\ge g(N+L_*)$. For $h\le g\le2$ the corresponding excess over $gN$ is at least $H_*\ge g\lambda$. Since $N\le1+x_0$ throughout the torus, we have
+\[
+ gf\le y\frac{N}{N+\lambda}\le y\frac{1+x_0}{1+x_0+\lambda}
+ <\begin{cases}1.278338&(d=9),\\1.265305&(d=10).\end{cases}
+\]
+The case $g=0$ follows from subcritical summability. This last comparison uses only the displayed outward bounds. The wider thresholds $1.299$ and $1.29$ suffice for continuation.
+\end{proof}
+
+\paragraph{How to use the test.}
+In each dimension the ordinary and directional masses and second moments are the eight model bounds needed in Table~\ref{tab:paired}. In Appendices~\ref{en:m9:section} and~\ref{en:m10:section}, positive orders $j+1$ have sign $+$ for odd $j$ and sign $-$ for even $j$. Add order zero only to $+$. For each sign the first moment is then bounded by Cauchy--Schwarz, $m_1\le\sqrt{m_0m_2}$, applied to the nonnegative label measure of that sign; any valid upper bounds on $m_0$ and $m_2$ may be used. The script \path{triangle-paper/pair_inputs.py} uses these parities to recover the two columns from the moment bounds. It uses the four-power version in dimension nine. Substitution into \eqref{eq:newinputs} uses only the new row of bounds. In particular the larger low-frequency margin in dimension ten uses the entire paired expansion. It does not follow by replacing just one entry of Table~\ref{tab:phase}.
+
+\begin{corollary}\label{cor:mainpaired}
+Suppose the spatial constraints in Table~\ref{tab:space} hold at $\ps$. Suppose the kernel hypotheses of Section~\ref{sec:paired} hold there and at every subcritical point of the window satisfying all closed constraints in Section~\ref{sec:application}. Suppose also that the improved bounds in Table~\ref{tab:space} follow at those points from $g f_p\le1.30$ and the three scalar moment and positivity estimates of Proposition~\ref{prop:paired}. Then the conclusions of Theorem~\ref{thm:window} hold in the corresponding dimension.
+\end{corollary}
+\begin{proof}
+At $\ps$ Proposition~\ref{prop:paired} gives the missing Fourier constraint without assuming it. The same proposition at any point of the closed set gives $g f_p\le y<1.30$ and makes the spatial improvement applicable. The first-zero argument in Proposition~\ref{prop:boot}, followed by Proposition~\ref{prop:prefix}, proves the claim.
+\end{proof}

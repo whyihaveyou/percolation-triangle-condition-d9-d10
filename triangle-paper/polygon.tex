@@ -1,0 +1,170 @@
+\section{Simple polygons and an all-frequency estimate at the initial point}\label{sec:polygon}
+This appendix proves Proposition~\ref{prop:initial-ir}, an all-frequency bound on $gf_p$ at the initial point $p=\ps$. In the proof of Theorem~\ref{thm:nine-ten-application} it provides an independent check of the initial Fourier bound; see the entry step there. Section~\ref{sec:polygon-arm} reduces the bypass probability and the susceptibility to a count $T$ of vertices on selected paths. Section~\ref{sec:polygon-square} bounds $T$ and the bypass probability by counting simple polygons. Section~\ref{sec:polygon-defect} proves a pointwise lower bound on the defect of $\tau_p$ at a vertex, and Section~\ref{sec:polygon-fourier} converts it into the Fourier estimate. Throughout the appendix $p=\ps=1/(n-1)$, $t=\tau_p$, $X=\chi(p)$ and $\nu=t(e_1)$. The block argument at the start of Section~\ref{sec:seed} gives $X<\infty$. We also record the dimensions seven and eight, where the same method gives values above $1.30$.
+
+\begin{proposition}\label{prop:initial-ir}
+The following bounds hold at the indicated parameters. In particular the Fourier constraint $\sup_k g(k) f_p(k)\le1.30$ is strict at the initial point in both dimensions of Theorem~\ref{thm:nine-ten-application}.
+\[
+\begin{array}{c|c|rr|rr}
+ d&p&\nu\le&T\le& X>&\sup_k g(k)f_p(k)<\\ \hline
+7&1/13&.084504917332&7.133623483092&40.44059&1.412\\
+8&1/15&.072095391003&5.921036603128&61.32394&1.347\\
+9&1/17&.062911852310&5.241531228627&85.38955&1.298\\
+10&1/19&.055826726899&4.815175284518&112.55560&1.261
+\end{array}
+\]
+Here $T$ is the expected number of vertices on selected paths, defined in Section~\ref{sec:polygon-arm}. The last column is a bound at the single parameter $p=\ps$ in each dimension, not on a window.
+\end{proposition}
+
+\subsection{Two neighbours avoided by the last arm}\label{sec:polygon-arm}
+This subsection proves the three inequalities \eqref{eq:poly-three}. They bound $1/X$ in terms of $\epsilon$ and the path count $T$, which are estimated in Section~\ref{sec:polygon-square}.
+
+Let $H$ be the expected root cluster size after removing a neighbour of the origin, and $H_2$ its maximum after removing two distinct neighbours. The maximum includes both opposite and orthogonal pairs. Set $h=H/X$, $\ell=H_2/X$, $r=1/X$. Write $\epsilon$ for the probability of connection from $e_1$ to zero with the direct bond removed, so $\nu=p+(1-p)\epsilon$.
+
+In the graph without zero select the first open simple path $P_{ij}$ from $e_i$ to $e_j$, ordering paths by length and breaking ties deterministically. Its vertex set is empty if there is no connection. Put
+\[
+ T=\sum_{i\ne j}\E|V(P_{ij})|,\qquad A=p^2T/2.
+\]
+Each selected path is contained in the cluster of its initial vertex, so $T$ is finite. We claim that
+\begin{equation}\label{eq:poly-three}
+ r\le 1-nph+A\ell,\qquad
+ \ell\le1-\frac2n(1-r-A\ell),\qquad
+ 1-h\le p(1-\epsilon)h+\epsilon\ell.
+\end{equation}
+
+To see this, we first prove a conditional comparison. Force the bonds of a fixed candidate path open. Selection of this path then imposes the decreasing event that no earlier candidate is open. Harris's inequality \cite{Harris} bounds the conditional probability of any increasing event on the remaining bonds by its product probability. This applies to finite path events and then to their increasing limits. We condition only on selections of positive probability.
+
+If $x$ is connected to both endpoints in the punctured graph, stop a path from $x$ at its first contact $z$ with $P_{ij}$. The segment from $z$ back to $x$ avoids every other vertex of $P_{ij}$ and also avoids zero. At an interior vertex it avoids the two adjacent path vertices. At an endpoint it avoids its path neighbour and zero. This includes the empty segment for $x=z$. The conditional comparison just proved bounds the sum over $x$ for a fixed $z$ by $H_2$. Thus the sum of the joint connection probabilities over $x$ and ordered pairs $i\ne j$ is at most $H_2 T$.
+
+For each $x\ne0$ let $N_x$ count the open root bonds whose far endpoint connects to $x$ off the root. Independence of the star gives $\sum_x\E N_x=npH$, and the previous paragraph gives $\sum_x\E\binom{N_x}2\le AH_2$, with the sums here over $x\ne0$; the factor $1/2$ in $A$ converts ordered pairs $i\ne j$ into unordered ones. Since $\PP(0\leftrightarrow x)=\PP(N_x\ge1)$ for $x\ne0$, the Bonferroni inequality $\PP(N_x\ge1)\ge\E N_x-\E\binom{N_x}2$ gives $X\ge1+npH-AH_2$, which is the first inequality in \eqref{eq:poly-three} after division by $X$. Similarly, $\PP(N_x=1)\ge\PP(N_x\ge1)-\E\binom{N_x}2$, so the total probability of $N_x=1$ summed over $x\ne0$ is at least $X-1-AH_2$. Each direction contributes equally by symmetry. Deleting two neighbours removes all connections whose unique successful first step was to either neighbour. Hence $H_2\le X-\frac2n(X-1-AH_2)$, and division by $X$ gives the second inequality.
+
+For the last inequality, consider connections from $e_1$ lost upon removing zero; their expected number is $X-H$. If there is no bypass from $e_1$ to zero, the direct bond must be open and the remainder from zero must avoid $e_1$. The absence of a bypass is decreasing on the other bonds. By Harris's inequality this case costs at most $p(1-\epsilon)H$. If there is a bypass, select the first such path in the graph without the direct bond. A lost target cannot connect off zero to any vertex of the selected path other than zero. A simple path from zero to the target therefore avoids $e_1$ and the penultimate vertex of the bypass, two distinct neighbours. The selection argument gives the bound $\epsilon H_2$ after summation. This proves \eqref{eq:poly-three}.
+
+\subsection{Counting polygons by inserting a square}\label{sec:polygon-square}
+This subsection bounds $T$ and $\epsilon$ by weighted counts of simple polygons, and bounds these counts by closed non-backtracking words, from which many non-simple words are removed by inserting a square. It ends with the iteration that produces the columns $\nu$, $T$ and $X$ of Proposition~\ref{prop:initial-ir}.
+
+Let $A_m$ count oriented simple polygons rooted at zero of length $m$. Let $C_m$ count closed words with the same rooting and orientation in which consecutive steps, including the last and first, never reverse one another. Closing $P_{ij}$ with its two root bonds and, separately, closing a bypass with the direct bond give
+\begin{equation}\label{eq:poly-cost}
+ T\le \sum_{m\ge4}(m-1)A_m p^{m-2},\qquad
+ \epsilon\le\frac1{np}\sum_{m\ge4}A_m p^m .
+\end{equation}
+The path between the neighbours has $m-1$ vertices and requires $m-2$ open bonds. For the bypass there are $m-1$ required bonds and a fixed first direction, accounting for the factor $1/n$.
+
+Write $u,v,w$ for the first three steps of a simple polygon and $x,y,z$ for its last three in chronological order. Immediately before $u$ insert $a,b,-a,-b$, choosing signed unit vectors subject to
+\[
+ a\notin\{-z,u,-(x+y+z)\},\qquad b\notin\{u,-z,u+v+w,a,-a\}.
+\]
+At least $Q=(n-3)(n-5)$ choices remain. The new word has no immediate reversal. A closed four-step block crossing the left join would require $a=-(x+y+z)$ or $b=-z$, and one crossing the right join would require $b=u+v+w$ or $a=u$. Indeed opposite steps in such a block must occupy positions one and three, or two and four. The inserted square is therefore the only cyclic four-step closed block, except for the original polygon when $m=4$.
+
+Choose any of the $m+4$ cyclic starting positions and translate its vertex to zero. Marking the starting index of the inserted block in the output recovers the original word, the square and the rotation, including for periodic outputs. Forgetting this mark has multiplicity at most $1+\one_{\{m=4\}}$. Every output repeats a vertex before completing the circuit. We have proved
+\begin{equation}\label{eq:square-insertion}
+ C_{m+4}\ge A_{m+4}+\frac{(m+4)Q}{1+\one_{\{m=4\}}}A_m\qquad(m\ge4,\ m\text{ even}).
+\end{equation}
+
+It remains to bound $A_m$ in \eqref{eq:poly-cost} through $C_m$. Let $W_j$ count ordinary closed nearest-neighbour walks of length $j$ and $R(\lambda)=\sum_j W_j(\lambda/n)^j$. Then $R(1)=J$ and $R'(1)=Z-J$. Write $B(z)$ for the non-backtracking return series including the empty walk and $C(z)=\sum_{m\ge4}C_m z^m$. The recurrence of Section~\ref{sec:seed} gives
+\begin{align*}
+ B(z)&=\frac{1-z^2}{1+(n-1)z^2}\, R\left(\frac{nz}{1+(n-1)z^2}\right),\\
+ C(z)&=\frac{1-(n-1)z^2}{1-z^2}\,[B(z)-1].
+\end{align*}
+For the second identity strip matching inverse first and last steps until the remaining word is cyclically non-backtracking. A nonempty closed non-backtracking word cannot reduce to the empty word. Around a given core, a tail of length $j\ge1$ has $(n-2)(n-1)^{j-1}$ choices. Summing gives the stated factor. Evaluate both identities and their left derivatives at $p$ by monotone convergence of the return series. Finiteness follows from $Z<\infty$.
+
+For either $w_m=1$ or $w_m=m-1$, take $b_m=w_m$ for even $m>160$ and, in decreasing order through $m=4$, put
+\[
+ b_m=w_m-\one_{\{m+4\le160\}}\frac{(m+4)Qp^4}{1+\one_{\{m=4\}}} b_{m+4}.
+\]
+All $b_m$ are positive by rational substitution. Multiply \eqref{eq:square-insertion} for the output length $m\le160$ by $b_m p^m$, using the trivial bound $A_m\le C_m$ at lengths four and six and beyond 160. Summing gives
+\[
+ \sum_m w_m A_m p^m\le \sum_m w_m C_m p^m-\sum_{4\le m\le160}(w_m-b_m)C_m p^m.
+\]
+The first sum on the right is $C(p)$ or $pC'(p)-C(p)$. The finite coefficients follow from the displayed series and the coordinate interleaving recurrence of Section~\ref{sec:seed}. The walk intervals used here are
+\[
+\begin{array}{c|rrr}
+ d&J_-&J_+&Z_+\\ \hline
+7&1.093906315587847996&1.093906315587847997&1.366786169526220173\\
+8&1.078647012016925558&1.078647012016925559&1.289002789702235848\\
+9&1.067746086381&1.067746086382&1.239873031021\\
+10&1.05954374&1.05954375&1.20560749
+\end{array}
+\]
+They are certified in the Lean modules \texttt{Walk78} and \texttt{WalkCertified}; for $d=9,10$ they are the intervals of Section~\ref{sec:seed}, certified as in Section~\ref{sec:adjoint}. The two infinite sums are affine in $J,Z$, so it suffices to check the four corners of $[J_-,J_+]\times[1,Z_+]$.
+
+Finally, for upper bounds $v_*\ge\nu$ and $T_*\ge T$ from \eqref{eq:poly-cost}, with $v_*\le1$, set $t_*=(v_*-p)/(1-p)$, $A_*=p^2T_*/2$ and $c_0=1$. Starting at $j=0$, use
+\[
+ h_j=\frac{1-t_* c_j}{1+p(1-t_*)},\quad R_j=1-nph_j+A_*c_j,\quad
+ c_{j+1}=1-\frac2n(1-R_j-A_*c_j).
+\]
+Here $\epsilon\le t_*$ because $\nu=p+(1-p)\epsilon\le v_*$. If $\ell\le c_j$ and $c_j\ge p/(1+p)$, then $(1-sc_j)/(1+p-ps)$ is nonincreasing in $s\in[0,1]$. Thus \eqref{eq:poly-three} gives, in turn, $h\ge h_j$, $r\le R_j$ and $\ell\le c_{j+1}$; the induction starts from $\ell\le1=c_0$. The script \path{proofs/polygon-seed.py} checks these scalar ranges through $j=4$, and obtains the stated lower bounds on $X$ from $1/R_4$. The same computation uses the displayed rounded upper bounds for $\nu$ and $T$.
+
+\subsection{A lower bound on the defect at a vertex}\label{sec:polygon-defect}
+This subsection proves the pointwise inequality \eqref{eq:star-residual} and determines the constants $a_0$, $a$ and $b$ that enter the Fourier estimate of Section~\ref{sec:polygon-fourier}.
+
+Fix a vertex $v$ and a target $y\ne v$. Expose all bonds except the star at $v$. Let $K$ be the set of directions whose neighbours of $v$ connect to $y$ off $v$, $k=|K|$, and $s_i$ the number of neighbours in the exterior cluster of neighbour $i$. Write $t_v=t(y-v)$, $t_i=t(y-v-e_i)$, $x=p^2$, $F_j=1-(1-p)^j$ and $d_j=p(F_j-p)$ for $j\ge1$. We have $t_v=\E F_k$. Given the exterior, the conditional expected number of neighbours connected to $y$ after restoring the star is $k+F_k\sum_{i\notin K}F_{s_i}$. Hence
+\[
+ p\sum_i t_i-[1+(n-1)x]t_v
+ =\E\left[kp-F_k(1+(k-1)x)+F_k\sum_{i\notin K}d_{s_i}\right].
+\]
+In the last nonnegative term replace $F_k$ by $p\one_{\{k>0\}}$, sum over all directions and subtract the $k$ identical terms from $K$. Harris's inequality applies to $\{k>0\}$ and each $d_{s_i}$. For any $B\le\sum_i\E d_{s_i}$ this gives
+\begin{equation}\label{eq:star-residual}
+ p\sum_i t_i-np\,t_v\ge\E[\one_{\{k>0\}}Y_k],\quad
+ Y_j=jp-F_j[1+(j-1)x]+p[B-jp(F_j-p)].
+\end{equation}
+Here $1+(n-1)x=np$ because $p=1/(n-1)$.
+
+It remains to bound the tails of $s_i$ from below. Let $q=n-2$ and let $Z_q$ be the size of the cluster of a specified vertex of the complete graph on $q+1$ vertices with independent edge probability $x$. Each pair of orthogonal directions has a two-bond connection through its common diagonal point, open with probability $x$. These pairs use mutually disjoint sets of bonds. The direction graph, whose vertices are the $n$ directions and whose edges join orthogonal directions, has minimum degree $q$. Starting from direction $i$, process discovered directions in a queue. When $j$ have been discovered, test $q+1-j$ fresh edges from the next unprocessed direction to undiscovered ones, stopping when the queue is empty or $q+1$ directions have been found. This has the same size law as the complete graph exploration. Thus $s_i$ stochastically dominates $Z_q$.
+
+One can improve the first tail probability. Let $\mathcal P$ consist of the simple paths of lengths two and four from $e_1$ to a different neighbour of zero, avoiding zero and with no internal vertex adjacent to zero. Define
+\[
+ L=\sum_{P\in\mathcal P}p^{|E(P)|}-\sum_{\{P,P'\}\subset\mathcal P,\,P\ne P'}p^{|E(P)\cup E(P')|}.
+\]
+The second sum counts unordered pairs once. Bonferroni gives $\PP(s_i\ge2)\ge L$. Summing the increments of $d_j$ therefore permits the choice
+\[
+ B=nx\left[(1-p)L+\sum_{j=2}^{n-1}(1-p)^j\PP(Z_q\ge j+1)\right].
+\]
+
+\paragraph{Conditioning on access to the target.}
+If $y$ is a neighbour of $v$, begin the queue there to obtain $k\succeq Z_q$. Otherwise first expose the graph off $v$ and all its neighbours, and let $C$ be the exterior cluster of $y$. An access bond runs from a neighbour to $C$. The event $k>0$ means exactly that some access bond is open. Given this event choose one of the open access bonds uniformly and denote its direction by $i$. Given its identity, the other access bonds have density proportional to $1/(1+N)$ relative to their product law, where $N$ counts their open bonds. Conditional on all but one of those bonds, with $l$ open, the remaining conditional open probability is
+\[
+ \frac{p(l+1)}{(1-p)(l+2)+p(l+1)}\ge\vartheta:=\frac p{2-p}\ge x.
+\]
+This lower bound persists under partial exposure. When the diagonal for a queue test is outside $C$, test the two bonds of the pair. When it is in $C$, only the bond at the undiscovered end is needed. It is a fresh access bond. Thin each success using independent uniforms so that the retained conditional success probability is exactly $x$. Each retained direction belongs to $K$. This embeds the complete graph exploration also under the conditional law.
+
+If the potential access bonds use at least two distinct directions, the law conditional on $C$ and the selected bond dominates $\mu+\Delta$ in the upper-tail order, where
+\[
+ \mu=\mathcal L(Z_q),\qquad
+ \Delta=(\vartheta-x)(1-x)^{q-1}\big[\mathcal L(1+Z_{q-1})-\delta_1\big].
+\]
+Indeed, if a first-round diagonal is in $C$, test it first and couple the $x$ and $\vartheta$ tests by the same uniform. On the extra success interval, with all other retained first-round tests failing, the baseline has size one. The probability of this event is $(\vartheta-x)(1-x)^{q-1}$. If no first-round diagonal is in $C$, after all retained tests fail, test a fresh access bond in another direction. This gives probability at least $\vartheta(1-x)^q\ge(\vartheta-x)(1-x)^{q-1}$. Thin to equality. In either case delete $i$ from the queue graph and start from the additional direction. The minimum degree is at least $q-1$. The extra test at the newly discovered vertex does not expose the bond needed at any still undiscovered endpoint. The same exploration thus adds a cluster dominating $Z_{q-1}$ on the indicated part of the size-one event.
+
+\paragraph{The cost of one potential direction.}
+For a measure $\sigma$ on the integers write $\sigma F=\sum_j\sigma(j)F_j$ and likewise for $Y$. Put
+\[
+ \rho_0=\frac{\mu Y}{\mu F},\quad \rho=\frac{(\mu+\Delta)Y}{(\mu+\Delta)F},\quad
+ b=\Delta(Y-\rho F),\quad a_0=\frac{\rho_0}{np},\quad a=\frac{\rho}{np}.
+\]
+Direct rational evaluation gives $0<b<a_0<a$ and shows that $Y_j-r' F_j$ increases for $1\le j\le n$ for both $r'=\rho_0,\rho$. With $\rho_0$ the conditional comparison yields a lower bound $\rho_0 t_v$ in \eqref{eq:star-residual}. With $\rho$ and a nonadjacent target the only correction is at most $b\PP(k>0,\text{one potential direction})$, since $\mu(Y-\rho F)=-b$. In this event the only possible access is through an axial point $v+2e_i$. Every other potential endpoint is adjacent to two directions. The axial bond is independent of $C$. Restoring deleted vertices after summing this cost bounds the probability by $p\sum_i t(y-v-2e_i)$.
+
+\subsection{The Fourier estimate}\label{sec:polygon-fourier}
+This subsection combines the defect bounds into a nonnegative kernel and reads off the last column of Proposition~\ref{prop:initial-ir} from its Fourier transform.
+
+Let $D_2$ assign mass $1/n$ to each $2e_i$. Write $v_*$ for the upper bound on $\nu$ in Proposition~\ref{prop:initial-ir}, and $v_-=p+(1-p)[1-(1-p^3)^{n-2}]$. The latter is a lower bound on $\nu$, obtained from the direct bond and $n-2$ bond-disjoint square detours. Set $C_0=1+a-v_-$ and $C_1=n(a-a_0)v_*$; note $C_1\ge0$ since $a>a_0$. The preceding comparisons give the pointwise inequality
+\[
+ \mathcal R=D*t+bD_2*t+C_0\delta_0+C_1D-(1+a)t\ge0.
+\]
+At a neighbour use the bound with $a_0$, and at zero use $(D*t)(0)=\nu\ge v_-$. Since $\mathcal R\ge0$ and $t$ is summable, $\|\mathcal R\|_1=\sum_x\mathcal R(x)=C_0+C_1-(a-b)X$. The Fourier transform of $\mathcal R$ is $C_0+C_1s-(g+a-b\widehat D_2)f_p$, and it is at least $-\|\mathcal R\|_1$. Using $s\le1$ and $C_1\ge0$, this yields
+\[
+ (g+a-b\widehat D_2)f_p\le 2(C_0+C_1)-(a-b)X.
+\]
+Here $f_p\ge0$ because $\tau_p(y-x)=\E_p\sum_C\one_C(x)\one_C(y)$, summed over clusters $C$, is a positive-definite kernel. Since $\widehat D_2\le1$ and $a>b$, the left side is at least $(g+a-b)f_p$. Since $0\le g\le2$, we have $(g+a-b)f_p\ge(1+(a-b)/2)gf_p$. This proves
+\begin{equation}\label{eq:seed-ir-direct}
+ \sup_k g(k)f_p(k)\le\frac{2(C_0+C_1)-(a-b)X}{1+(a-b)/2}.
+\end{equation}
+The following outward bounds already suffice for the last column of Proposition~\ref{prop:initial-ir}.
+\[
+\begin{array}{c|r|rr|rr}
+ d&|\mathcal P|&B\ge&a-b\ge&C_0+C_1\le&\text{bound in \eqref{eq:seed-ir-direct}}\\ \hline
+7&396&.006566833067&.010928698714&.930759034364&1.411841\\
+8&546&.004922917660&.008586388006&.939495521273&1.346659\\
+9&720&.003819095150&.006912472178&.946212424382&1.297687\\
+10&918&.003044658832&.005678726334&.951552893911&1.260355
+\end{array}
+\]
+The entries are rounded outward; the last column uses the full precision of the calculation. The script \path{proofs/start-ir.py} enumerates the paths in $\mathcal P$ and their pairwise bond unions. To compute $\mathcal L(Z_q)$, let $c_j$ be the connectivity probability of the complete graph on $j$ vertices at parameter $x$. Set $c_1=1$ and determine $c_j$ recursively by subtracting from one the probabilities of smaller components at a specified vertex. The probability of component size $i$ is $\binom{j-1}{i-1}c_i(1-x)^{i(j-i)}$. This completes the proof of Proposition~\ref{prop:initial-ir}.

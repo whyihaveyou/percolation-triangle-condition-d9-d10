@@ -1,0 +1,126 @@
+\section{An unconditional susceptibility estimate at the walk radius}\label{sec:seed}
+This section proves the lower bounds on $\chi(\ps)$ listed as the seed $b$ in Table~\ref{tab:window}; they are the only input to Theorem~\ref{thm:window} that is not a window estimate. Here $\ps=1/(n-1)$ is the radius of convergence of the generating function of non-backtracking walks, which we call the walk radius. Section~\ref{sec:seed-harmonic} gives a second proof of the two deletion estimates used below, and Section~\ref{sec:adjoint} certifies the two infinite return sums by telescoping instead of a Gaussian tail estimate.
+
+We first show that $\ps<\pc$. Consider a non-backtracking walk with a given incoming direction. Among its $(n-1)^4$ continuations of length four, at least one goes around a square and returns to the current vertex, and a self-avoiding walk excludes this continuation. Counting blocks of four steps after the first step shows that the sum of $p^{|\gamma|}$ over self-avoiding paths $\gamma$ from the origin is finite whenever $p^4((n-1)^4-1)<1$. At $p=\ps$ the left side equals $1-\ps^4<1$, so the condition also holds for some $p>\ps$. For such $p$ the union bound over self-avoiding paths gives $\chi(p)<\infty$, hence $\theta(p)=0$ and $\pc\ge p>\ps$.
+
+\begin{proposition}\label{prop:seed}
+In dimension nine, $\chi(1/17)>70.90959$. In dimension ten, $\chi(1/19)>95.63$.
+\end{proposition}
+\begin{proof}
+Set $p=\ps$, $c=1-p$, $\chi=\chi(p)$ and write $t(x,y)=\tau_p(y-x)$ and $\nu=t(0,e_1)$. Let $t^v$ denote the two-point function of the graph with vertex $v$ deleted, extended by zero when an argument equals $v$. Set $H=\sum_x t^0(e_1,x)$. By translation invariance $\chi=\sum_x t(e_1,x)$. If $e_1$ is connected to $x$ but not in the graph without zero, then every open simple path from $e_1$ to $x$ passes through zero and splits there into a path from $e_1$ to zero and a path from zero to $x$ avoiding $e_1$. These two paths are bond-disjoint, so the BK inequality \cite{BK} and reflection about $e_1/2$ give
+\[
+ \chi-H\le\nu\sum_x t^{e_1}(0,x)=\nu H,\qquad H\ge\chi/(1+\nu).
+\]
+Let $e_i$ range over all $n$ signed unit vectors. For $x\ne0$, the event $\{0\leftrightarrow x\}$ contains the union over $i$ of the events $E_i(x)$ that the bond $\{0,e_i\}$ is open and $e_i$ is connected to $x$ off the origin. By independence $\PP(E_i(x))=p\,t^0(e_i,x)$. The second Bonferroni inequality, followed by the tree-graph bound \cite{AN} in the deleted graph for $E_i(x)\cap E_j(x)$, gives
+\[
+ \chi\ge 1+npH-\frac{p^2}2\chi S,\qquad
+ S=\sum_{i\ne j}\sum_{z\ne0}t^0(e_i,z)t^0(e_j,z).
+\]
+Indeed the three arms from the branch vertex $z$ lead to $e_i,e_j,x$, and the sum over $x$ of the final arm is at most $\chi$. The pairs $(i,j)$ are ordered, which accounts for the factor $1/2$. Dividing by $\chi$ and using $H\ge\chi/(1+\nu)$, it follows that
+\begin{equation}\label{eq:cavity}
+ \chi^{-1}\le 1-\frac{np}{1+\nu}+\frac{p^2}2 S.
+\end{equation}
+The right side is increasing in $\nu$ and in $S$, so it suffices to bound these two quantities from above.
+
+\paragraph{Non-backtracking envelopes.}
+Let $G=\sum_{j\ge0}D^{*j}$ be the Green function of simple random walk, which is finite for $d>2$, and put $J=G(0)$ and $Z=(G*G)(0)$. Let $N(x)$ be the sum of $p^{|\gamma|}$ over non-backtracking paths $\gamma$ from zero to $x$, including the empty path. Then $N=cG$ at $p=\ps$. To see this, write $s=\widehat D$, so that $s(k)=d^{-1}\sum_i\cos k_i$. At $q<\ps$ the Fourier transform of the generating function is $(1-q^2)/(1-nq s+(n-1)q^2)$ by the one-step recurrence, with subtraction $n$ at length two and $n-1$ thereafter. Invert and pass to the limit $q\uparrow\ps$. For $q$ near $\ps$ the denominator is $(1-q)(1-(n-1)q)+nq(1-s)\ge nq(1-s)$, so domination by a multiple of $(1-s)^{-1}$ is valid for $d>2$. At $q=\ps$ the denominator equals $(1+p)(1-s)$, because $np=1+p$, which gives $N=cG$.
+
+Let $B_i(z)$ be the weighted sum over non-backtracking paths from $e_i$ to $z$ whose first step is not to zero, and $L_i(z)$ the weighted sum over non-backtracking paths from zero whose first step is not to $e_i$. The relations $B_i(z)=N(z-e_i)-p L_i(z)$ and $L_i(z)=N(z)-p B_i(z)$ hold. Every open simple path from $e_i$ to $z$ that avoids zero is counted by $B_i(z)$, so the union bound gives
+\[
+ t^0(e_i,z)\le B_i(z)=\frac{c}{1-p^2}\big[G(z-e_i)-pG(z)\big]\quad(z\ne0).
+\]
+Use $D*G=G-\mathbf 1_{\{0\}}$ and $G(e_i)=J-1$. In the expansion of the ordered cross products the shifted-shifted sum is $n^2(Z-2J+1)-nZ$, and the shifted-unshifted sum before its coefficient is $n(n-1)(Z-J)$. Removing $z=0$ therefore gives
+\begin{align}
+ S\le\frac{c^2}{(1-p^2)^2}\big[&n(n-1)c^2Z+(-2n^2+2pn(n-1))J\nn\\
+ &+n^2-n(n-1)(cJ-1)^2\big].\label{eq:pairs}
+\end{align}
+Now remove the bond $\{0,e_i\}$, and let $\epsilon$ be the probability that $e_i$ is still connected to zero; we call such a connection a bypass. The event that a bypass exists does not depend on the state of $\{0,e_i\}$, which gives the identity for $\nu$ below. A simple bypass uses this bond neither first nor last. In the non-backtracking sum each of these two exclusions costs $pB_i(e_i)$. Their intersection contains the one-step path. Every other path in the intersection contains an interior path from $e_i$ to zero other than the direct bond. Hence
+\begin{align}
+ \epsilon&\le c(J-1)-\frac{2pc}{1-p^2}(cJ+p)+p+p^2[c(J-1)-p],\label{eq:bypass}\\
+ \nu&=p+(1-p)\epsilon.\nn
+\end{align}
+
+\paragraph{Enclosing the walk sums.}
+It remains to enclose $J$ and $Z$. Since the lattice is bipartite, $D^{*r}(0)=0$ for odd $r$, and $Z=\sum_{r\ge0}(r+1)D^{*r}(0)$ by the identity displayed at the start of Section~\ref{sec:seed-harmonic}. Write $I_0(u)=\int_{-\pi}^{\pi}e^{u\cos x}\dd x/(2\pi)$ and $I_1=I_0'$. By integration by parts $I_1'=I_0-I_1/u$. For $0\le j\le d$ let $a_{r,j}$ be the coefficient of $\lambda^r/r!$ in $I_0(\lambda/d)^{d-j}I_1(\lambda/d)^j$. The power series for $I_0$ gives $a_{0,j}=\one_{\{j=0\}}$, and $a_{r,0}=D^{*r}(0)$ by the Fourier formula. Differentiation gives, omitting terms with zero coefficient,
+\[
+ a_{r,j}=\frac{r}{d(r+j)}\big[(d-j)a_{r-1,j+1}+j a_{r-1,j-1}\big],\quad r\ge1.
+\]
+Iterate this recurrence with downward rounding to multiples of $10^{-40}$. The sum of the two coefficients is $r/(r+j)\le1$, so induction bounds the absolute error after $r$ steps by $r10^{-40}$. Sum the even terms $r\le2K$, $K=262144$, with weight $1$ for $J$ and $r+1$ for $Z$. The accumulated rounding error is at most $(2K+2)^{i+1}10^{-40}$, where $i=1$ for $J$ and $i=2$ for $Z$.
+
+For the tail, write $D^{*2k}(0)$ as the integral of $s^{2k}$ over the torus and pair positive and negative values of $s$ by translating each frequency by $\pi$, which changes the sign of $s$. On $s\ge0$, $s^{2k}\le e^{-2k(1-s)}$. The inequality $1-\cos x\ge2x^2/\pi^2$ on $[-\pi,\pi]$ and a Gaussian integral give
+\[
+ D^{*2k}(0)\le 2\left(\frac{\sqrt{\pi d}}{4\sqrt{k}}\right)^d\le64 k^{-d/2}\qquad(d=9,10).
+\]
+Thus the omitted sum is at most $64(2+1/K)^{i-1}K^{i-d/2}/(d/2-i)$, again with $i=1$ for $J$ and $i=2$ for $Z$. The recurrence, the rounding error and the tail are evaluated in exact integer and rational arithmetic by the script \path{triangle-paper/check.py}, which gives
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+$d$ & lower bound on $J$ & upper bound on $J$ & upper bound on $Z$ \\\midrule
+9&1.067746086381&1.067746086382&1.239873031021\\
+10&1.05954374&1.05954375&1.20560749\\\bottomrule
+\end{tabular}
+\end{center}
+In \eqref{eq:pairs} the coefficient of $Z$ is positive, so we use the upper bound on $Z$. We take the lower endpoint for $J$ in both terms containing $J$: the coefficient $-2n^2+2pn(n-1)$ is negative, and $-(cJ-1)^2$ is decreasing in $J$ since $cJ-1>0$. In \eqref{eq:bypass} use the lower endpoint in the subtracted term and the upper endpoint in the positive terms. Substituting the resulting upper bounds on $S$ and $\nu$ into \eqref{eq:cavity} proves both claims. The same rational comparisons, also performed by \path{triangle-paper/check.py}, give the strict upper bounds on $Q$ in Table~\ref{tab:window}, proving Corollary~\ref{cor:two}.
+\end{proof}
+
+\subsection{A comparison proof for the two deletions}\label{sec:seed-harmonic}
+We give a second proof of the envelope $t^0(e_i,z)\le B_i(z)$ behind \eqref{eq:pairs} and of the bypass bound \eqref{eq:bypass}. It replaces path counting by a maximum principle and is the version used in the Lean formalization. Write $w_j=D^{*j}$ and $G=\sum_{j\ge0}w_j$. Only the two return sums enclosed above are needed. Indeed, symmetry and Tonelli give
+\[
+ \sum_z G(z)^2=\sum_{i,j\ge0} w_{i+j}(0)=\sum_{j\ge0}(j+1)w_j(0)=Z.
+\]
+In particular $G$ vanishes at infinity. The walk equation $D*G=G-\one_{\{0\}}$ and symmetry give $G(0)=J$, $G(e)=J-1$ at every neighbour $e$ of zero, and $G(z)\le J-1$ for $z\ne0$. To see the last assertion, note that $G$ is harmonic off zero. A maximum of $G$ over $\Z^d\setminus\{0\}$ exceeding $J-1$ would occur away from the neighbours of zero, and harmonicity would propagate it to all adjacent vertices. This contradicts finiteness of the set of maximizers, which holds because $G$ vanishes at infinity.
+
+Fix a target $e$ adjacent to zero and let $T(z)$ be the connection probability from $z$ to $e$ in a deterministic subgraph $\Gamma$ of the lattice, at $p=\ps$. At a vertex $z\ne e$ of degree $m$ in $\Gamma$, the incident-bond inequality proved in Step~3 of Section~\ref{sec:application-nine-ten} gives
+\begin{equation}\label{eq:degree-defect}
+ [n-p(n-m)]T(z)\le\sum_{y\sim_\Gamma z}T(y),\qquad p=1/(n-1).
+\end{equation}
+That local proof uses only independence at the star of $z$. Here the coefficient equals $p^{-1}+(m-1)p$ and depends on the remaining degree. If $m<n$ it is strictly greater than $m$.
+
+Let $u(e)\ge1$ and $u(z)\to0$ at infinity. Suppose the reverse of \eqref{eq:degree-defect} holds for $u$ wherever $z\ne e$ and $T(z)>u(z)$. Then $T\le u$. Indeed $T$ vanishes at infinity by subcritical summability, since $T(z)\le\tau_p(e-z)$ and $\chi(p)<\infty$. Suppose $T-u$ has a positive value. Then its maximum is attained on a finite nonempty set, and not at $e$ because $T(e)=1\le u(e)$. At a maximizer the two inequalities combine to give $[n-p(n-m)](T-u)(z)\le m\max(T-u)$, so the strict degree inequality rules out $m<n$. At full degree every neighbour must attain the same maximum value. Choosing a maximizer with largest first coordinate gives a contradiction.
+
+Put $b=J-1$, $C=(1-p)/(1-p^2)$ and $u_a(z)=C[G(z-e)-aG(z)]$. For $z\ne e$ the walk equation shows that the sum of $u_a$ over the full neighbourhood of $z$ is
+\[
+ n u_a(z)+naC\one_{\{z=0\}},\qquad u_a(0)=C(b-aJ),\qquad u_a(e)=C(J-ab).
+\]
+For the graph with zero isolated take $a=p$. The return intervals give $C(J-pb)\ge1$ and $b-pJ\ge pb\ge0$. At zero, $T(0)=0$. For $z\sim0$ with $z\ne e$, the removed summand satisfies $u_p(0)\ge pCb\ge p u_p(z)$, where the last step uses $G(z-e)\le b$ (as $z\ne e$) and $G(z)\ge0$. This gives the reverse inequality with coefficient $n-p$ at these vertices. At all other vertices $z\ne e$ the degree is $n$ and the reverse inequality holds with equality. Hence $T\le u_p$, which is the envelope used in \eqref{eq:pairs}, since $u_p(z)=B_i(z)$ for $e=e_i$.
+
+For the graph missing only the bond $\{0,e\}$, take $a=0.0590816$ for $d=9$ and $a=0.0528105$ for $d=10$. Away from $e$, the only vertex whose degree changes is zero. The required inequalities are
+\[
+ C(J-ab)\ge1,\qquad na+p(b-aJ)\le J-ab.
+\]
+The second is exactly $n u_a(0)+naC-u_a(e)\le(n-p)u_a(0)$, the reverse inequality at zero. Thus $\epsilon=T(0)\le C(b-aJ)$. This is at most the right side of \eqref{eq:bypass}. All scalar comparisons here are affine in $J$ and hold at both endpoints of the displayed intervals; this is checked in the Lean module \texttt{SeedBudget}. The argument applies only at the walk radius $p=\ps$, where \eqref{eq:degree-defect} holds with these coefficients. The comparison at larger parameters requires the separate window estimates of the following sections.
+
+\subsection{Finite certificates for both infinite return sums}\label{sec:adjoint}
+This subsection gives an independent proof of the return intervals for $J$ and $Z$ displayed above, in which the infinite tails are enclosed by finite telescoping certificates rather than by the Gaussian estimate. It is the version checked in Lean. It uses the cutoff $R=142$ in dimension nine and $R=84$ in dimension ten. At time $r$ let $a_{r,j}$ be the probability $w_r(z)$ at any fixed corner $z$ of the unit cube with $j$ coordinates equal to one. In this notation $a_{r,0}=w_r(0)$. Exchangeability of the $r+1$ steps yields
+\[
+ 2d z_i w_{r+1}(z)=(r+1)[w_r(z-e_i)-w_r(z+e_i)].
+\]
+Indeed the expected total displacement in coordinate $i$, restricted to paths ending at $z$, is $r+1$ times the corresponding contribution of the last step. Applying the identity to the $j$ occupied coordinates and using reflection in the other coordinates gives
+\begin{equation}\label{eq:walk-radial}
+ d(r+1+j)a_{r+1,j}=(r+1)[(d-j)a_{r,j+1}+j a_{r,j-1}].
+\end{equation}
+Terms with zero multipliers are omitted. This recovers the recurrence of the previous enclosure. The initial row is $a_{0,j}=\one_{\{j=0\}}$. For $r\le R$ the certificate uses the integers $(2d)^r a_{r,j}$ and checks every division by multiplication.
+
+For column vectors $b$ indexed by $0,\ldots,d$ set
+\[
+ (A^*b)_j=(d-j+1)b_{j-1}+(j+1)b_{j+1},\qquad
+ H_r(b)=\sum_{j=0}^d(r+j)a_{r,j}b_j,
+\]
+with exterior entries zero. Reindexing \eqref{eq:walk-radial} gives $d H_{r+1}(b)=(r+1)\sum_j a_{r,j}(A^*b)_j$. For $r\ge R$ put $x=r-R$ and $D_R(x)=c_d\prod_{i=0}^{8}(x+R-i)$ with a constant $c_d>0$. In particular
+\[
+ (x+R-8)D_R(x+1)=(x+R+1)D_R(x).
+\]
+The file \texttt{WalkData.lean} specifies $D_R$ and three vectors $L,U,V$ of polynomials with nonnegative integer coefficients. For such a vector $P$, write $F_P(r)=H_r(P(x)/D_R(x))$. Define
+\begin{align*}
+ B_j(P,w)={}&d(r+j)P_j(x)-(r-8)(A^*P(x+1))_j\\
+ &-\one_{\{j=0\}}d\,w(r)D_R(x).
+\end{align*}
+The coefficient tests in the Lean module \texttt{WalkCheck} verify, in ascending powers of $x$ and with $w_1(r)=r+1$,
+\[
+ B_j(L,1)\le0,\quad B_j(U,1)\ge0,\quad B_j(V,w_1)\ge0,\quad r L_j(x)\le10 V_j(x).
+\]
+All four hold throughout $x\ge0$. Multiply the first three by $a_{r,j}/(dD_R(x))\ge0$ and sum over $j$. The resulting inequalities read
+\begin{align*}
+ F_L(r)-F_L(r+1)&\le w_r(0)\le F_U(r)-F_U(r+1),\\
+ (r+1)w_r(0)&\le F_V(r)-F_V(r+1).
+\end{align*}
+All three remainders $F_L,F_U,F_V$ are nonnegative because the polynomial coefficients are nonnegative. In particular $F_V$ is nonincreasing and $rF_L(r)\le10 F_V(r)\le10 F_V(R)$, so $F_L(r)\to0$. Telescoping now encloses the two tails beginning at $R$. The ordinary tail $\sum_{r\ge R}w_r(0)$ lies between $F_L(R)$ and $F_U(R)$, and the weighted tail $\sum_{r\ge R}(r+1)w_r(0)$ is at most $F_V(R)$. Adding the prefixes and clearing positive denominators gives precisely the return intervals used here. The two declarations in the Lean module \texttt{WalkCertified} check these conclusions from the nearest-neighbour recursion, including the estimates for every time beyond the finite cutoff.

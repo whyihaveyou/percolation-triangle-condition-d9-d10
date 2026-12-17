@@ -1,0 +1,114 @@
+\subsection{Decay of the cut chains before signed summation}\label{sec:chain}
+This subsection proves that the iterated cut operator decays geometrically, so that the finite expansion of the previous subsection converges absolutely at every fixed parameter considered. The result, Proposition~\ref{prop:cutchain}, is used when passing to the full expansion below and in the proof of Theorem~\ref{thm:nine-ten-application}. The operator $\mathcal T$ counts actual cuts in successive independent configurations. The operator $\mathcal L$ acts on pairs of vertices and bounds diagrams. We first relate their powers. This separates convergence of the expansion from the more precise moment estimates needed for the infrared bound.
+
+\begin{proposition}\label{prop:cutchain}
+Fix $d=9$ or $10$ and $0<p<\pc$ with $p\le\bar P=27/(25n)$; note that $\bar P\ge P$ for the values of $P$ in Table~\ref{tab:window}. Suppose that either $p\le\ps$ or $gf_p\le13/10$ on the torus. With the constants in the following table, the row sums of the kernels $K=\sum_hK_h$ and $\mathcal L=\sum_h\mathcal L_h$ of the previous subsection satisfy $K\one\le H$ and $\mathcal L\one\le\rho$ at every input pair.
+\[
+\begin{array}{c|cc}
+ d&H&\rho\\ \hline
+ 9&.193&.900\\
+ 10&.139&.615
+\end{array}
+\]
+For all $r\ge0$ the actual operator satisfies
+\begin{equation}\label{eq:powerbound}
+ \|\mathcal T^{r+2}\|_{\infty\to\infty}
+ \le np\,\chi(p)^3(n-1)H\rho^r .
+\end{equation}
+In particular the series for the two initial states converge absolutely in $\ell^1$ of the endpoint. The constants here are used only for convergence.
+\end{proposition}
+\begin{proof}
+\emph{From row sums to actual cuts.}
+We first derive \eqref{eq:powerbound} from the two row bounds, which are proved afterwards. Consider a state $s=(B(a),h,\{a\},A)$ with $h\notin A$ and $h\sim a$, as in the one-layer inequalities, and a specified $z\in A'$. Take $w=z$ in the identity expressing $\mathcal L^rK$ through $V_r$ at the end of the induction over layers. The term with this contact and the specified head has weight $p\,t(0)=p$, and all other terms are nonnegative. Summing first over $x$, using $\mathcal L^rK\one\le\rho^rH$ from the row bounds, and then summing over the contacts $z\in A'$ in the bound $Z_r^s\le\sum_{z\in A'}V_r$ gives
+\[
+ p\|Z_r^s\|_1\le |A'|H\rho^r.
+\]
+Write $W_m=\mathcal T^m\one$. Finite iteration gives $W_{m+1}(s)=p\sum_{c,i}U_m^s(c,i)$. At the terminal layer the entrance lies outside the required set, so the last-edge exclusion $\sum_iI_{(c,c-e_i)}\le(n-1)\one_{E'(h,c;A)}$ gives $W_{r+1}(s)\le(n-1)|A'|H\rho^r$ for every such state reached by a cut.
+
+Now take any preceding state. Couple all tests $I_\eta$ to the same configuration with only $B$ forced closed, and let $K^*$ be its entrance cluster. On $I_\eta=1$ the tail $c$ belongs to $K_\eta\subseteq K^*$. Since the set $L$ of a state has at most one element and $c\in K_\eta$ is removed,
+\[
+ |A'_{s_\eta}|=|(K_\eta\cup L)\setminus\{c,j\}|\le |K^*|,
+ \qquad \sum_\eta I_\eta\le n|K^*|,
+\]
+the second bound because each vertex of $K^*$ is the tail of at most $n$ oriented bonds. For the second moment of $|K^*|$, split a tree joining the entrance and two specified vertices at a branch point. The three resulting connection events are increasing and occur disjointly, so BK under the product law with $B$ forced closed, followed by monotonicity in the forced closures, gives $\E_B|K^*|^2\le\chi(p)^3$; this is the tree-graph bound of Aizenman and Newman \cite{AN}. Applying $\mathcal T$ once more, inserting the bound on $W_{r+1}(s_\eta)$ and using positivity of all terms, we get
+\[
+ W_{r+2}(s)\le p\,\E_B\Big[\sum_\eta I_\eta(n-1)|K^*|\Big]H\rho^r\le np(n-1)\E_B|K^*|^2H\rho^r,
+\]
+which proves \eqref{eq:powerbound}. This argument also covers preceding states with an infinite required set, since the set passed on each cut is almost surely finite.
+
+In particular the signed remainder of Section~\ref{sec:assembly} satisfies $\|R_m^s\|_1\le\chi(p)W_{m+1}(s)$, since each continuation has $\ell^1$ norm at most $\chi(p)$. The free and terminal terms before iteration have combined norm at most $\chi(p)+np\chi(p)^2$, uniformly in $s$. Thus the sum of their iterated norms is finite by \eqref{eq:powerbound}, as $\rho<1$. The prescribed first cut has mass at most $p$ and shifts the iteration index by one. This proves the stated convergence, given the two row bounds.
+
+\emph{Three estimates for the connection kernel.}
+From now on use $a=t-\delta_0$, $L=13/10$ and the walk polynomials $B_i,b_i$ of Section~\ref{sec:prefix}, and put
+\[
+ W=\sum_{i=1}^{15}\bar P^i B_i,\qquad R=\bar P^{16} B_8*B_8,\qquad
+ w=\widehat W,\qquad q=\widehat R=\bar P^{16}b_8^2.
+\]
+Since $p\le\bar P$, the argument for \eqref{eq:prefix}, allowing reversal at the join of the two eight-step paths, gives $a\le W+R*t$ in space; the square form ensures $q\ge0$. If $gf_p\le L$ take $u=t$; then $\widehat u=f_p\ge0$ and $\widehat u\le L/g$. If $p\le\ps$ one may instead take $u=(1-\ps)G$, since $t\le\tau_{\ps}\le(1-\ps)G$ by monotonicity in $p$ and Section~\ref{sec:seed}; then $\widehat u=(1-\ps)/g\le L/g$. In either case $a\le F:=W+R*u$ and $0\le\widehat u\le L/g$ almost everywhere. For the Green kernel, first damp its walk series by $\lambda^i$ at step $i$. Pass to the limit $\lambda\uparrow1$ using monotone convergence in space and domination by a constant times $1+g^{-3}$ for the integrals. All inequalities for $a$ use spatial comparison with the limiting $F$.
+
+Set $I_{ij\ell}=\int s^{2\ell}w^i q^j g^{-j}$ and $C_{j\ell}=(I_{0j\ell}I_{2j\ell})^{1/2}$. Expand the powers of $\widehat F=w+q\widehat u$, bound $\widehat u$ by $L/g$ in every term containing it (since $q\ge0$, after taking the absolute value of a single factor $w$ where one occurs), and use Cauchy--Schwarz for terms with a single factor $w$ against the nonnegative weight $s^{2\ell}q^j g^{-j}$. By Parseval's identity this gives
+\begin{align*}
+ \|F\|_2^2&\le Q=I_{200}+2L C_{10}+L^2 I_{020},\\
+ \|D*F\|_2^2&\le Q_s=I_{201}+2L C_{11}+L^2 I_{021},\\
+ F^{*3}(0)&\le A=I_{300}+3L I_{210}+3L^2 C_{20}+L^3 I_{030}.
+\end{align*}
+For $d_i=D*a^{*i}$ define
+\begin{align*}
+ u_*&=\sqrt{Q/n},& v_*&=2\bar P/n+\sqrt{(Q-n\bar P^2)/n},\\
+ w_*&=\sqrt{Q Q_s},& R_*&=Q+A.
+\end{align*}
+Then $a\le u_*$ everywhere. Indeed $a(0)=0$, and for $x\ne0$ the kernel $F$ is invariant under signed permutations and the orbit of $x$ has at least $n$ elements, so $nF(x)^2\le\|F\|_2^2\le Q$. At a nonzero site $d_1\le v_*$ by separating $n\bar P D$ from $F$ and applying Cauchy--Schwarz to the rest. Indeed $F-n\bar PD\ge0$, so $\langle D,F\rangle\ge\bar P$, and with $\|D\|_2^2=1/n$ this gives $\|F-n\bar P D\|_2^2\le Q-n\bar P^2$. Moreover at most two ordered two-step walks end at a nonzero site, so $(D*n\bar PD)(x)\le2\bar P/n$ there. We have $d_2\le w_*$ by Cauchy--Schwarz, since $d_2(x)=\sum_y(D*a)(y)\,a(x-y)\le\|D*F\|_2\|F\|_2$. Finally $a^{*2}*t$ has nonnegative transform $\widehat a^{\,2}f_p$ and hence attains its maximum at zero, where it equals $a^{*2}(0)+a^{*3}(0)\le Q+A$. Since $d_2+d_3=D*(a^{*2}*t)$, this bounds both $a^{*2}*t$ and $d_2+d_3$ by $R_*$.
+
+\emph{Row sums.}
+Translate the input pair to $(0,v)$. Write $b_0=D*t$, $C_0=D*t*t$, $z_p=np$, $z_*=n\bar P$ and $\nu=t(e_1)$. Define
+\[
+ \mathcal G(v,k)=z_p t(k)[C_0(v-k)-t(v)b_0(k)-b_0(v)t(k)].
+\]
+The bracket times $z_p$ equals $p\sum_{h\sim0}\sum_{z\notin\{0,h\}} t(v-z)t(z-k-h)$. The two subtractions are the omitted contacts $0,h$. Put $J(k)=\sum_x\Gamma(0,k,x)$ and let $J_c(k)$ denote the sum with $x=k$ omitted. For output difference $s'=c-b$ set
+\begin{align*}
+ t(k) B_D(k,s')&=\one_{s'\ne k}\sum_j a(j)\Gamma(j,k,s'),\\
+ t(k) B_E(k,s')&=\sum_{v'\ne k-s'}\Box(0,k,v',v'+s').
+\end{align*}
+In the first two terms of $M_h$ take $k=z-b$ and translate by $-b$. In its third term take $k=z-u$, $v'=b-u$ and translate by $-u$. The first term has $s'=k$. The terminal kernel also uses $k=z-u$. Summing over outputs gives
+\[
+ K\one=\mathcal G(J/t),\qquad M\one=\mathcal G(\one+B_D\one+B_E\one),\qquad C\one\le K\one.
+\]
+Since $p>0$, every value $t(k)$ is positive, so all denominators are positive. Writing $Q'=a^{*2}(0)$ and expanding $t=\delta_0+a$ gives
+\begin{align*}
+ \mathcal G(v,0)/z_p&=d_1(v)+d_2(v)-\nu t(v),\\
+ [(\mathcal G\one)(v)-2\mathcal G(v,0)]/z_p
+ &=d_2(v)+d_3(v)-d_2(0)t(v)-Q'b_0(v).
+\end{align*}
+At $v=0$ the first right side is $d_2(0)$. Dropping the negative terms and using $z_p\le z_*$ and the three estimates above, the zero column, the sum over nonzero columns and the full row are bounded respectively by
+\[
+ g_0=z_*(v_*+w_*),\qquad g_+=g_0+z_*R_*,\qquad \alpha=g_0+g_+.
+\]
+BK gives $\Delta(x)\le a(x)^2$ for $x\ne0$, hence $\sum_{x\ne0}\Delta(x)\le\|F\|_2^2\le Q$ and $J(0)\le1+Q$. For $k\ne0$, the terms $x=0,k$ contribute $2\Delta(k)$, and the remaining sum is at most $t(k)a^{*2}(k)$. Consequently
+\[
+ \sum_k J_c(k),\ \sum_{k\ne0}J(k)\le B_*:=2Q+A,\qquad
+ \sup_{k\ne0}J(k)/t(k)\le2u_*+Q.
+\]
+Translation gives $t\,(B_D\one)=a*J_c$ with the product on the left pointwise. Dropping the two subtractions in $\mathcal G$ and using $C_0*a=d_1+d_2+(d_2+d_3)$ bounds $\mathcal G B_D\one$ by $D_*$ below. Degenerate four-pair events give $B_E(0,s')=J_c(s')$ and $t(k)B_E(k,0)=J_c(k)$. If $k,s'\ne0$, BK bounds the summand after division by $t(k)$ by $a(s')t(v')a(k-v'-s')$. Its sum over $v',s'$ is at most $R_*$. Thus $B_E\one\le E_*$, and the final row bounds are
+\begin{align*}
+ D_*&=z_*[\max(u_*,v_*)+w_*+R_*]B_*,& E_*&=\max(B_*,u_*+Q+R_*),\\
+ K\one&\le H_*=(1+Q)g_0+(2u_*+Q)g_+,&
+ \mathcal L\one&\le\rho_*=\alpha(1+E_*)+D_*+H_*.
+\end{align*}
+
+\emph{Numerical enclosures.}
+The following are upper endpoints, displayed after rounding upwards. All intermediate calculations use rational bounds before display rounding.
+\[
+ \begin{array}{c|ccccc}
+ d&Q&Q_s&A&H_*&\rho_*\\ \hline
+ 9&.0954118131&.0232877933&.1152369941&.1920132450&.8980534410\\
+ 10&.0809023853&.0168187270&.0655121137&.1385553045&.6149099883
+ \end{array}
+\]
+Since $H_*<H$ and $\rho_*<\rho$ in both dimensions, the two row bounds of the proposition follow. For reproducibility, reduce the integrals to polynomials and $J_j=\int g^{-j}$, $1\le j\le3$, by $s^i/g^j=s^{i-1}/g^j-s^{i-1}/g^{j-1}$. Collect coefficients before selecting endpoints, using the upper endpoint of $J_j$ for a positive coefficient and the lower endpoint for a negative one. The even polynomial moments are $\binom{2k}k c_{d,k}/n^{2k}$ where $c_{0,k}=\one_{k=0}$ and $c_{d,k}=\sum_{i=0}^k\binom ki^2c_{d-1,i}$, by interleaving coordinate steps. Odd moments vanish. Use the walk recurrence of Section~\ref{sec:seed} through $2N=8192$ steps, rounding down at mesh $10^{-32}$ at each step. The recurrence has nonnegative coefficients with row sums at most one. Hence the accumulated rounding error in $J_j$, with weight $\binom{r+j-1}{j-1}$ at step $r$, is at most $(2N+2)^{j+1}10^{-32}$. Pairing $s$ and $-s$, then using $1-\cos x\ge 2x^2/\pi^2$ on $[-\pi,\pi]$ and a Gaussian integral, gives
+\[
+ D^{*2k}(0)\le 2(\sqrt{\pi d}/4)^d k^{-d/2}\le64 k^{-d/2}.
+\]
+An integral comparison bounds the omitted tail in $J_j$ by
+$64N^{j-d/2}(d/2-j)^{-1}\prod_{i=1}^{j-1}(2+i/N)/i$.
+The script \path{proofs/row-sums.py} carries out this computation in exact rational arithmetic, encloses the square roots upwards to mesh $10^{-14}$ and checks both rows. These inequalities prove the required bounds for $H$ and $\rho$.
+\end{proof}

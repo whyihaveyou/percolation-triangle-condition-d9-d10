@@ -1,0 +1,624 @@
+\section{Unweighted kernels in dimension ten}\label{en:r10:section}
+
+This appendix bounds the row sums of the positive kernels of
+Section~\ref{sec:model} in dimension ten, at a single parameter $p$. The
+resulting rates $H$ and $\rho$ and the two suffix bounds
+\eqref{en:r10:suffix} are the unweighted input to the moment estimates of
+Appendix~\ref{en:m10:section}, and hence to the ten-dimensional rows of
+Table~\ref{tab:paired}. The main point is to retain the two forbidden
+contacts in the bridge and the coincident vertices in each of the disjoint
+path events. Together they give a bound for the full transition, including
+the direct return, without a spatial second-moment hypothesis. Such a
+hypothesis enters only in Section~\ref{en:r10:weighted}.
+
+Fix nearest-neighbour Bernoulli bond percolation on $\Z^{10}$ and put
+\[
+ n=20,\qquad \ps=1/19\le p\le P=.053978375397,\qquad p<\pc,
+ \qquad z=nP,\qquad L=1.30.
+\]
+Let $D$ be the uniform law on the $n$ signed unit vectors and write
+$|\cdot|$ for Euclidean length. Put $t=\tau_p$, $a=t-\delta_0$,
+$f_p=\widehat t$, $s=\widehat D$ and $g=1-s$, with normalized Haar
+measure on the torus. Assume
+\begin{equation}\label{en:r10:input}
+ p=\ps\qquad\text{or}\qquad gf_p\le L\quad\text{at all frequencies}.
+\end{equation}
+Let $K=\sum_hK_h$ and $\mathcal L=\sum_h\mathcal L_h$ be the terminal
+kernel and the transition of Section~\ref{sec:model}, summed over heads.
+For an incoming pair $(0,u)$ write the terminal mass and the projected
+transition of \eqref{eq:positivepaths} as
+\begin{equation}\label{en:r10:projection}
+ h(u)=\sum_X K((0,u),X),\qquad
+ T(u,r)=\sum_{c,b}\one_{b-c=r}\mathcal L((0,u),(c,b)).
+\end{equation}
+Thus $h$ is a function and $T$ a matrix on differences. In this appendix
+$T$ never denotes the long-prefix majorant of \eqref{eq:prefix}; the walk
+prefix of length sixteen is denoted by $Q$ instead. We write $\one$ for
+the constant function one.
+
+\begin{proposition}\label{en:r10:result}
+Under \eqref{en:r10:input}, the terminal mass, the transition with the
+return removed and the full transition satisfy
+\begin{equation}\label{en:r10:sharp-row}
+ \|h\|_\infty<.029390,\qquad
+ \|(T-C_r)\one\|_\infty<.129059,\qquad
+ \|T\one\|_\infty<.158449,
+\end{equation}
+where $C_r$ is the projection of the direct return $C_h$ summed over
+heads, defined in \eqref{en:r10:split}. The same hypotheses give the two
+suffix bounds in \eqref{en:r10:suffix}.
+\end{proposition}
+
+Sections~\ref{en:r10:walk}--\ref{en:r10:rows} prove
+\eqref{en:r10:sharp-row}, and Section~\ref{en:r10:adjoint} proves
+\eqref{en:r10:suffix}. Sections~\ref{en:r10:sources}
+and~\ref{en:r10:weighted} collect the source masses and the additional
+weighted inputs used in Appendix~\ref{en:m10:section}.
+
+\subsection{The sixteen-step inputs}\label{en:r10:walk}
+
+This subsection records the walk-count inputs, all of which are
+ten-dimensional entries of Lemma~\ref{en:prefix:local}, and explains why
+the same numbers serve in both cases of \eqref{en:r10:input}.
+
+Let $B_j(x)$ count non-backtracking walks of length $j$ from $0$ to $x$.
+The majorants $W,T$ of \eqref{eq:prefix} and $A,A'$ of
+Lemma~\ref{en:prefix:local} are here called $H_a,Q$ and $R_a,R_r$,
+respectively. More explicitly,
+\[
+ H_a=\sum_{j=1}^{15}P^j B_j,\qquad H_r=H_a-zD,\qquad
+ Q=P^{16}B_{16},\qquad R_i=H_i+Q*t\quad(i=a,r).
+\]
+For distinct endpoints take a simple open path. Count it in full if it
+has fewer than sixteen bonds. Otherwise fix its first sixteen bonds and
+require a remaining connection in the graph with those bonds deleted.
+Independence gives a factor $p^{16}$ times a probability bounded by $t$
+at the remaining displacement, including displacement zero. Increasing
+the explicit powers of $p$ to powers of $P$ (since $p\le P$) and adding
+the unused non-backtracking walks gives $a\le R_a$. Starting the short
+sum at length two gives $R_r$ for the event that a simple path of length
+at least two exists. These arguments and all subsequent uses of BK apply
+first to finite witnesses in boxes. Increasing the boxes exhausts each
+path event, and Tonelli's theorem applies to the nonnegative witness sums.
+
+The numerical walk inputs are the following upper bounds. As everywhere
+in the paper, terminating decimals denote exact rationals.
+\begin{equation}\label{en:r10:profile}
+ \begin{array}{lrrr}
+ \toprule
+ &j=1&j=2&j=3\\\midrule
+ (D*R_a^{*j})(0)&.058184&.020922&.046403\\
+ \sup_{x\ne0}(D*R_a^{*j})(x)&.007048&.016791&.030505\\
+ R_a^{*(j+1)}(0)&.081&.0645&.422\\\bottomrule
+ \end{array}
+\end{equation}
+\begin{equation}\label{en:r10:remote}
+ R_r^{*2}(0)=\|R_r\|_2^2\le .013345,\qquad
+ L^4\int s^2g^{-4}\le C_2=1.145.
+\end{equation}
+In detail, for $U=H_a$ or $H_r$ the bound for
+$D^{*b}*(U+Q*t)^{*j}$ at $x$ uses the short term
+$(D^{*b}*U^{*j})(x)$ plus the error in \eqref{en:prefix:long}, namely
+\[
+ \sum_{i=1}^j\binom ji L^i\int
+     |s^b\widehat U^{\,j-i}\widehat Q^{\,i}|g^{-i}.
+\]
+Here $D^{*0}=\delta_0$. The first two rows use $(U,b)=(H_a,1)$, the third
+uses $(H_a,0)$ with powers $2,3,4$, and the remote square uses $(H_r,0)$
+with power two. For the translated short terms the computation separates
+$1\le |x|_1\le6$ from the region $|x|_1\ge7$. The latter uses, with
+$c=18/19$ and $G=\sum_{j\ge0}D^{*j}$,
+\[
+ D*H_a^{*j}\le [c(19P)^{15}]^j D*G^{*j}
+ \le [c(19P)^{15}]^j G^{*j}.
+\]
+Indeed $P^l\le(19P)^{15}\ps^l$ for $1\le l\le15$, because $19P>1$, and
+$D*G^{*j}=G^{*j}-G^{*(j-1)}$. Lemma~\ref{en:prefix:local} supplies the
+translated evaluations and the integral bounds.
+
+To see why both cases of \eqref{en:r10:input} use the same data, first
+expand the spatial convolutions. In the Fourier case $f_p\ge0$ follows by
+applying the positive semidefinite cluster membership matrix to plane
+waves on boxes, taking expectation, dividing by box volume and using
+$t\in\ell^1$ in the limit. Thus $f_p\le L/g$ away from zero. At $\ps$,
+Section~\ref{sec:seed} gives $t\le cG$ in space. Replace the factors $t$
+in the nonnegative terms before Fourier inversion. Damping each Green
+series by $\lambda^j$ at step $j$ gives the multiplier $(1-\lambda s)^{-1}$.
+Monotone convergence in space and domination by a constant times
+$1+g^{-4}$ in frequency justify $\lambda\uparrow1$; the dominating
+function is integrable since $8<10$.
+Evenness gives $\|C\|_2^2=(D^{*2}*t^{*4})(0)$ for $C=D*t*t$.
+In the Fourier case this equals $\int s^2 f_p^4\le L^4\int s^2g^{-4}$.
+At the starting parameter we instead make the spatial substitution
+in all four factors and use the preceding Abel limit to obtain
+\[
+ \|C\|_2^2\le c^4(D^{*2}*G^{*4})(0)
+ =c^4\int s^2g^{-4}\le L^4\int s^2g^{-4}\le C_2,
+\]
+using $c<L$. No Fourier ordering of spatial majorants is required.
+
+The enclosures \eqref{en:r10:profile} and \eqref{en:r10:remote} are
+verified in exact rational arithmetic by
+\path{proofs/check-short-positive-2026-12-16.py}, in the variables
+\texttt{Dorigin}, \texttt{Dmax}, \texttt{origpow} and \texttt{remote}.
+The script \path{proofs/audit-short-positive-2026-12-16.py} gives the
+value $.0305040215969633$ for the third off-origin entry. We use the cap
+$.030505$ throughout. The function \texttt{short()} in
+\path{proofs/ten-spatial-redteam-2026-12-17.py} evaluates both displays
+independently. These programs check the numerical enclosures only. The
+comparisons with connection events are the path arguments given above
+and below.
+
+\subsection{Bypasses, double connections and first steps}\label{en:r10:paths}
+
+We now derive from \eqref{en:r10:profile} the local constants used in the
+row estimates: the bypass bound $\epsilon$, the double-connection mass
+$m_\Delta$, pointwise bounds on $t,a^{*2},a^{*3}$ and the suprema $C_s,C_a$
+of $C$ and $C*a$.
+
+Write $d_j=D*a^{*j}$ and $D_j=\sup_{x\ne0}d_j(x)$. For a signed unit
+vector $e$, let $\epsilon_p$ be the connection probability from $0$ to
+$e$ with bond $0e$ deleted. Every such connection uses a simple path of
+length at least two, so $\epsilon_p\le R_r(e)$. Symmetry and independence
+of the bond $0e$ then give
+\begin{align*}
+ \epsilon_p&\le (D*R_r)(0)=(D*R_a)(0)-P\le .058184-P<\epsilon=.00421,\\
+ \nu&=t(e)=p+(1-p)\epsilon_p=d_1(0),\qquad
+ p(1-\epsilon_p)\ge(1-\epsilon)/19=.05241.
+\end{align*}
+The last inequality uses $p\ge\ps=1/19$ and $\epsilon_p\le\epsilon$.
+We subtract the actual one-step term $zD(e)=P$ in the prefix sum.
+An upper bound for $\nu$ alone would not justify that subtraction.
+
+Let $\Delta(x)$ be the probability of a double connection, that is, of two
+bond-disjoint open paths from $0$ to $x$, with $\Delta(0)=1$. A disjoint
+pair using the direct bond costs at most $p\epsilon_p$ per neighbour.
+For the remaining event use two simple paths of length at least two.
+Record each path through its sixteenth bond, or to its end if shorter.
+Every realization has at least two ordered records because the first
+bonds differ. For a fixed compatible pair of records, both tails use the
+graph with the union of the recorded bonds deleted. They have disjoint
+witnesses there. Independence of the recorded bonds and BK for the tails,
+which are increasing events, give the product of the two prefix weights,
+with a trivial tail for a completed short path. Only now extend the sum
+to all ordered pairs, including incompatible ones, and divide by two.
+Consequently, using $np\le z$, $\epsilon_p\le\epsilon$ and
+\eqref{en:r10:remote},
+\begin{equation}\label{en:r10:delta}
+ \sum_{x\ne0}\Delta(x)\le z\epsilon+\tfrac12\|R_r\|_2^2
+ \le z\epsilon+.013345/2<m_\Delta=.0113.
+\end{equation}
+Conditioning on the direct bond, and using BK \cite{BK} in the deleted graph if
+it is closed, gives the stronger neighbour estimate
+\[
+ \Delta(e)\le p\epsilon_p+(1-p)\epsilon_p^2=\nu\epsilon_p.
+\]
+For other nonzero displacements we use $\Delta(k)\le t(k)^2$, by BK.
+
+The first bond of a simple path to a nonzero site gives the pointwise
+bound below. The subtraction makes the right side zero at the origin.
+\begin{equation}\label{en:r10:first}
+ a\le np(D*t-\nu\delta_0).
+\end{equation}
+Use $D*t=D+d_1$ and convolve \eqref{en:r10:first} successively with
+$a$ and $a^{*2}$, dropping the negative terms after convolution. Since
+$np\le z$, this gives
+\begin{equation}\label{en:r10:steps}
+ \begin{aligned}
+ t(k)&\le T_1=zD_1 &&(|k|>1),\\
+ a^{*2}(k)&\le T_2=z(D_1+D_2) &&(k\ne0),\\
+ a^{*3}(k)&\le T_3=z(D_2+D_3) &&(k\ne0).
+ \end{aligned}
+\end{equation}
+The first estimate excludes the unit vectors because of the term $D(k)$.
+Combining it with the bound on $\nu$, and using symmetry for
+$a^{*2}(e)$, yields
+\begin{align*}
+ \sup_{k\ne0}t(k)&\le A_i=.0582, & a^{*2}(e)&=d_2(0)\le D_{aa}=.021,\\
+ (a^{*2}(0),a^{*3}(0),a^{*4}(0))&\le(Q_a,A_0,A_4)=(.081,.0645,.422).&&
+\end{align*}
+The last three bounds follow from $a\le R_a$ and the third row of
+\eqref{en:r10:profile}. Since $C=D+2d_1+d_2$ and $C*a=d_1+2d_2+d_3$,
+and $D(0)=0$, the first two rows of \eqref{en:r10:profile} give
+\begin{align*}
+ \|C\|_\infty&\le\max\{2(.058184)+.020922,\ 1/20+2D_1+D_2\}< C_s=.138,\\
+ \|C*a\|_\infty&\le\max\{.058184+2(.020922)+.046403,\ D_1+2D_2+D_3\}< C_a=.148.
+\end{align*}
+Also $U_p=(D*t^{*3})(0)=3d_1(0)+3d_2(0)+d_3(0)<.284003$.
+
+\subsection{Projection of the physical kernels}\label{en:r10:channels}
+
+This subsection rewrites the kernels of \eqref{eq:positivepaths} as
+matrices on differences. The result is the factorization
+\eqref{en:r10:split} through a common bridge $G_b$.
+
+In $\Gamma(u,k,y)$ all three pair connections require bond-disjoint
+witnesses. In $\Box(u,k,b,c)$ the four pairs are $(u,k),(u,b),(k,c),(b,c)$.
+An empty path is allowed, and coincident nonempty pairs retain their
+multiplicity. Put
+\[
+ J(k)=\sum_y\Gamma(0,k,y),\qquad J_c(k)=\sum_{y\ne k}\Gamma(0,k,y),
+ \qquad \phi(k)=J(k)/t(k).
+\]
+Here $t(k)>0$ since $p>0$. For input $(0,u)$, head $e$ and contact
+$\ell+k$, factor out the common weight
+\[
+ \beta=p\one_{\ell+k\notin\{0,e\}}t(u-\ell-k)t(\ell-e),\qquad
+ d_b=\ell+(k-u)/2.
+\]
+To avoid confusion with the Fourier variable, write $s'=c-b$. Thus the
+first three rows below have output difference $-s'$. The last column
+records the new midpoint or terminal site minus the old midpoint.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Channel & Factor multiplying $\beta$ & Output & Increment\\
+\midrule
+Identity & $\one_{s'=k}t(k)$ & $b=\ell$ & $d_b$\\
+Triangle & $\one_{k\ne s'}a(i)\Gamma(i,k,s')$ & $b=\ell$ & $d_b+(s'-k)/2$\\
+Four pairs & $\one_{k\ne y+s'}\Box(0,k,y,y+s')$ & $b=\ell+y$ & $d_b+y+(s'-k)/2$\\
+Terminal & $\Gamma(0,k,X-\ell)$ & $X$ & $X-u/2$\\
+Direct return & $\one_{X\ne0}\Gamma(0,k,X-\ell)$ & $(X,0)$ & $(X-u)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed in the triangle term of $M_e$ translate by $-b$, so that the
+inner vertex becomes $i$. In the four-pair term take the inner vertex
+as $\ell$ and put $y=b-\ell$. The terminal uses the same translation by
+$-\ell$, and $C_e$ fixes $b=0,c=X\ne0$. Thus the return is present from
+the first interior layer, even when its head is prescribed. Its midpoint
+displacement differs from the terminal displacement.
+Figure~\ref{en:r10:figure} shows the weight of the identity channel.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15,
+  vert/.style={circle,fill,inner sep=1.3pt},
+  conn/.style={decorate,decoration={snake,amplitude=.55mm,segment length=2.4mm}},
+  every node/.style={font=\small}]
+ \node[vert,label=below left:$0$] (o) at (0,0) {};
+ \node[vert,label=below:$e$] (e) at (1.1,0) {};
+ \node[vert,label=above:{$b=\ell$}] (b) at (2.7,1.1) {};
+ \node[vert,label=right:{$c=\ell+k$}] (c) at (4.5,0) {};
+ \node[vert,label=below:$u$] (u) at (2.6,-1.2) {};
+ \draw[thick] (o) -- node[above]{$p$} (e);
+ \draw[conn] (e) -- node[above left]{$t(\ell-e)$} (b);
+ \draw[conn] (b) -- node[above right]{$t(k)$} (c);
+ \draw[conn] (u) -- node[below right]{$t(u-\ell-k)$} (c);
+ \draw[dashed] (o) -- node[below left]{input} (u);
+\end{tikzpicture}
+\caption{The identity channel of one layer. The input pair $(0,u)$ has
+difference $u$; the bond from $0$ to the head $e$ carries the factor $p$.
+Wavy lines are connections, bounded by the indicated two-point functions.
+The contact $c=\ell+k$ must differ from $0$ and $e$. The output pair is
+$(c,b)$, with difference $b-c=-k$.}\label{en:r10:figure}
+\end{figure}
+
+Define $b_0=D*t$. Summing $\beta t(k)$ over $e,\ell$ gives
+\begin{equation}\label{en:r10:bridge}
+ G_b(u,k)=np\,t(k)\big[C(u-k)-t(u)b_0(k)-b_0(u)t(k)\big].
+\end{equation}
+Without the exclusions, averaging over $e$ and summing over $\ell$ gives
+$C(u-k)$ inside the brackets. The choices $\ell=-k$ and $\ell=e-k$
+remove respectively $t(u)b_0(k)$ and $b_0(u)t(k)$. These choices are
+disjoint. In particular the difference in brackets is nonnegative.
+Define the two remaining matrices by
+\begin{align*}
+ t(k)B_D(k,s')&=\one_{k\ne s'}\sum_i a(i)\Gamma(i,k,s'),\\
+ t(k)B_E(k,s')&=\sum_{y\ne k-s'}\Box(0,k,y,y+s').
+\end{align*}
+Let $R$ act by reflection, $(RF)(k)=F(-k)$. Summing the table at fixed
+output difference, or over the endpoint in the terminal row, gives
+\begin{equation}\label{en:r10:split}
+ \begin{aligned}
+ \mathcal B&=I+B_D+B_E, & M&=G_b\mathcal B R, & h&=G_b\phi,\\
+ C_r(u,r)&=\one_{r\ne0}K((0,u),-r), & T&=M+C_r, & C_r\one&\le h.
+ \end{aligned}
+\end{equation}
+Here $M$ denotes the projection of the sum of the physical $M_e$.
+The inequality on the return loses only the restriction $X\ne0$.
+
+\subsection{The zero column and the rest of the bridge}\label{en:r10:columns}
+
+We bound the column of $G_b$ at $k=0$ separately from the other columns,
+because the row estimates of Section~\ref{en:r10:rows} treat $k=0$ and
+$k\ne0$ differently.
+
+Set $g_b=G_b/(np)$, $c_0(u)=g_b(u,0)$ and
+$r_0(u)=\sum_k g_b(u,k)-2c_0(u)$. Since $t$ and $b_0$ are even, we have
+\[
+ \sum_k t(k)b_0(k)=C(0)=2\nu+d_2(0),\qquad
+ \sum_k t(k)^2=1+a^{*2}(0).
+\]
+Consequently the sum of \eqref{en:r10:bridge} over $k$ divided by $np$ is
+$C*t-(2\nu+d_2(0))t-(1+a^{*2}(0))b_0$. Expanding $t=\delta_0+a$ yields
+\begin{align*}
+ c_0&=C-\nu t-b_0=d_1+d_2-\nu t,\\
+ r_0&=d_2+d_3-d_2(0)t-a^{*2}(0)b_0.
+\end{align*}
+Cancel at the origin before taking upper bounds. This gives
+$c_0(0)=d_2(0)$ and $r_0(0)=d_3(0)-\nu a^{*2}(0)$. Elsewhere, dropping
+the nonpositive terms, $c_0\le D_1+D_2\le .023839$ and
+$r_0\le D_2+D_3\le .047296$.
+Thus $c_0\le.024$ and $r_0\le.048$ everywhere. The nonzero columns sum
+to $np(c_0+r_0)$ and the full row to $np(2c_0+r_0)$, irrespective of
+the sign of $r_0$. Using $np\le z$ we obtain, for every $u$,
+\begin{equation}\label{en:r10:bridge-row}
+ G_b(u,0)\le g_0=.024z,\quad
+ \sum_{k\ne0}G_b(u,k)\le g_+=.072z,\quad
+ G_b\one\le\alpha=.096z.
+\end{equation}
+
+\subsection{Three and four disjoint connections}\label{en:r10:rows}
+
+This subsection bounds $J$, $\phi$ and the rows of $B_E$ and $B_D$, and
+then completes the proof of \eqref{en:r10:sharp-row}.
+
+Write $M_\Delta=1+m_\Delta$, $B_*=2m_\Delta+A_0=.0871$ and
+$A=M_\Delta+B_*=1.0984$. At $k=0$ the triangle reduces to double
+connection, so $J(0)\le M_\Delta$ and $J_c(0)\le m_\Delta$ by
+\eqref{en:r10:delta}. For $k\ne0$ the two terms $y=0,k$ each equal
+$\Delta(k)$. BK on the other terms, whose three connections are all
+nonempty, gives
+\[
+ J(k)=J_c(k)+\Delta(k)\le 2\Delta(k)+t(k)a^{*2}(k).
+\]
+The last term sums to $a^{*3}(0)$ over $k\ne0$, since $t=a$ off zero.
+In $J_c$ one atom per nonzero $k$ is absent and the zero row costs at
+most $m_\Delta$. Hence
+\[
+ \sum_{k\ne0}J(k)\le B_*,\qquad \|J_c\|_1\le B_*,\qquad \|J\|_1\le A.
+\]
+The neighbour estimate for $\Delta(e)$, the bound $\Delta(k)\le t(k)^2$
+for $|k|>1$, and \eqref{en:r10:steps} now yield
+\begin{equation}\label{en:r10:phi}
+ \begin{aligned}
+ \sup_{k\ne0}\phi(k)&\le\max\{2\epsilon+D_{aa},\ 2T_1+T_2\}<.041,\\
+ \sup_{k\ne0}J(k)&\le\max\{A_i(2\epsilon+D_{aa}),\ T_1(2T_1+T_2)\}<.00172.
+ \end{aligned}
+\end{equation}
+
+For the four-pair matrix the two boundary identities are
+\[
+ B_E(0,s')=J_c(s'),\qquad t(k)B_E(k,0)=J_c(k).
+\]
+For the first, translate by $-y$ and use $-y\ne s'$. For the second,
+the pair $(y,y)$ is empty and $y=k$ is excluded. This also explains the
+corner $B_E(0,0)=\sum_{y\ne0}\Delta(y)$. For $k\ne0$ the zero column
+therefore costs at most $\max\{\epsilon+D_{aa},T_1+T_2\}$. When both
+$k$ and $s'$ are nonzero, four-way BK supplies the factor $t(k)$ that
+cancels the denominator. Since $k-y-s'\ne0$, and by
+\eqref{en:r10:steps},
+\[
+ \sum_{s'\ne0} B_E(k,s')\le\sum_{s',y}a(s')t(y)a(k-y-s')
+ =(a*t*a)(k)\le T_2+T_3.
+\]
+The factor $t(y)$ retains the possible empty path at $y=0$. Combining
+the row at zero, which is $\|J_c\|_1\le B_*$, with the estimate elsewhere
+gives
+\begin{equation}\label{en:r10:four}
+ \|B_E\one\|_\infty\le
+ \max\{B_*,\ \max(\epsilon+D_{aa},T_1+T_2)+T_2+T_3\}<.111.
+\end{equation}
+For $B_D$, translating the triangle by $-i$ sends $s'\ne k$ to the
+restriction defining $J_c$. Thus $t(k)(B_D\one)(k)=(a*J_c)(k)$.
+Keeping this factor inside the bridge, and using
+$G_b(u,k)\le zt(k)C(u-k)$ from \eqref{en:r10:bridge}, gives
+\[
+ G_b B_D\one\le z C*a*J_c\le zC_a B_*.
+\]
+This step needs no uniform estimate of $B_D\one$.
+
+By \eqref{en:r10:split}, \eqref{en:r10:bridge-row}, \eqref{en:r10:phi}
+and \eqref{en:r10:four},
+\begin{align*}
+ C_r\one\le h&\le H'=g_0M_\Delta+.041g_+<.029389283,\\
+ M\one&\le q'=1.111\alpha+zC_aB_*<.129058841,\\
+ T\one&\le q'+H'<.158448124.
+\end{align*}
+The bound on $h$ uses $\phi(0)=J(0)\le M_\Delta$ in the zero column, and
+the bound on $M\one=G_b\mathcal B\one$ uses $R\one=\one$.
+This proves \eqref{en:r10:sharp-row}. In particular the return has been
+charged once, in addition to all three continuation channels.
+
+\subsection{Two bounds for the remaining chain}\label{en:r10:adjoint}
+
+This subsection proves the suffix bounds \eqref{en:r10:suffix}, which
+pair the remaining chain with the weight $t$. They are used in
+Appendix~\ref{en:m10:section} whenever a marked layer is followed by the
+rest of the chain.
+
+Appendix~\ref{en:m10:section} uses the following larger constants. We
+record them here so that the two sets of rounded constants can be
+compared. Set $v=.046$ and define
+\begin{equation}\label{en:r10:archive}
+ \begin{aligned}
+ b_E&=\max\{B_*,\sqrt{m_\Delta/20}+2Q_a+A_0\},\\
+ q&=\alpha(1+b_E)+zC_aB_*,\\
+ H_0&=g_0 M_\Delta+g_+\max\{2\epsilon+D_{aa},2v\},\qquad \rho_0=q+H_0.
+ \end{aligned}
+\end{equation}
+Since $b_E>.111$ and $2v>.041$, these dominate the bounds already
+proved. Here $v$ is used only as a number; it is the closed spatial
+constraint of Table~\ref{tab:space}, which enters as a hypothesis only in
+Section~\ref{en:r10:weighted}. Squaring gives
+$\sqrt{m_\Delta/20}<.0237697286480095$, whence
+\[
+ H_0<.0333534541,\qquad q+.0333534541<.1768459982.
+\]
+The function \texttt{moments()} in
+\path{proofs/ten-spatial-redteam-2026-12-17.py} uses these upper
+endpoints. The sharper row estimate also permits $H=.030$ and
+$\rho=.177$ for the unweighted bounds below. Substituting a larger $\rho$
+alone in a tight parity sum requires a new comparison.
+
+For any $H,\rho$ with $h\le H$, $M\one\le\rho-H$ and $0<\rho<1$,
+put $f_j=T^jh$ for $j\ge0$. In particular $(H,\rho)=(H_0,\rho_0)$ is
+admissible. We claim that $0\le f_j\le H\rho^j$ and
+\begin{equation}\label{en:r10:suffix}
+ \sum_k t(k)f_j(k)\le\alpha A\rho^j,\qquad
+ \sup_y\sum_k t(k-y)f_j(k)\le\lambda A\rho^j,
+ \qquad \lambda=z(C_s+C_a).
+\end{equation}
+The pointwise bound follows from $T\one=M\one+C_r\one\le\rho-H+H=\rho$
+and $T\ge0$. For the sums define $N^*(u,k)=t(k)N(k,u)/t(u)$ for a
+nonnegative matrix $N$, the transpose in the pairing with weight $t$.
+Equation~\eqref{en:r10:bridge} shows that $G_b^*=G_b$. Swapping $k,s'$
+in the triangle gives $B_D^*=B_D$. For $B_E$, translate by $-y$ and
+reorder the four vertices as $(0,s',-y,k-y)$. The excluded equality
+becomes $s'=k-y$, as required in the reverse row. This proves $B_E^*=B_E$.
+Reflection is self-adjoint and commutes with $G_b$ and $\mathcal B$ by
+inversion symmetry. Therefore
+\[
+ MG_b=G_b\mathcal B R G_b=G_b M^*.
+\]
+This identity does not require reversibility of $M$ or of the return.
+
+Set $\eta_0=\phi$ and $\eta_{j+1}=M^*\eta_j+H\rho^j\phi$.
+Since $C_rf_j\le \|f_j\|_\infty C_r\one\le H\rho^j h$ and $h=G_b\phi$,
+induction gives $f_j\le G_b\eta_j$. Write $\langle F\rangle_t=\sum_k
+t(k)F(k)$. Then $\langle\phi\rangle_t=\|J\|_1\le A$ and
+\[
+ \langle\eta_{j+1}\rangle_t
+ =\langle (M\one)\eta_j\rangle_t+H\rho^j\langle\phi\rangle_t
+ \le (\rho-H)\langle\eta_j\rangle_t+H\rho^j A\le A\rho^{j+1}.
+\]
+The first bound in \eqref{en:r10:suffix} follows by moving $G_b$ onto
+$\one$ and using \eqref{en:r10:bridge-row}. For the other, discard the
+two contact exclusions in \eqref{en:r10:bridge} to get
+\[
+ \sum_k t(k-y)f_j(k)\le z\sum_l (t*C)(y-l)t(l)\eta_j(l)
+ \le z(C_s+C_a)A\rho^j,
+\]
+because $t*C=C+C*a$. All interchanges use nonnegative sums. Reflection
+of $f_j$ preserves both estimates. This completes the proof of
+Proposition~\ref{en:r10:result}.
+
+\paragraph{Pairings for a bridge with a marked displacement.}
+Two consequences make the weight needed at exceptional sites explicit.
+Let $F=Rf_j$. By the weighted transpose identity for $\mathcal B$,
+\begin{align*}
+ \langle\mathcal B F\rangle_t
+ &\le (1+b_E)\langle F\rangle_t+\sum_k (a*J_c)(k)F(k)\\
+ &\le \big[(1+b_E)\alpha+B_*\lambda\big]A\rho^j.
+\end{align*}
+For the last sum, expand in $J_c(y)$ and use $a(k-y)\le t(k-y)$
+with the translated bound in \eqref{en:r10:suffix}. At each $k\ne0$,
+\begin{equation}\label{en:r10:exception}
+ \begin{aligned}
+ t(k)(\mathcal B\one)(k)
+ &\le (1+b_E)t(k)+(a*J_c)(k)\le (1+b_E+B_*)A_i,\\
+ t(k)(\mathcal B F)(k)&\le (1+b_E+B_*)A_i H\rho^j.
+ \end{aligned}
+\end{equation}
+Here $t(k)\le A_i$ for $k\ne0$, $\|a\|_\infty\le A_i$, $\|J_c\|_1\le B_*$
+and $0\le F\le H\rho^j$. The factor $t(k)$ must be kept on the left when
+using this argument. Dividing by $t(k)$ would introduce the ratio
+$A_i/t(k)$.
+
+\subsection{Sources and the fixed first head}\label{en:r10:sources}
+
+We now bound the masses of the three sources of \eqref{eq:positivepaths}
+and of the term with a prescribed first head. Combined with
+$\|f_j\|_\infty\le H\rho^j$ they give the mass bounds of
+Appendix~\ref{en:m10:section}.
+
+Translation covariance makes the total mass of $\mathcal L^j K$ at
+$(c,b)$ equal to $f_j(b-c)$. The sources in \eqref{eq:positivepaths}
+have masses bounded by
+\[
+ \|S\|_1\le A,\qquad \|S_1^e\|_1\le\epsilon A,\qquad
+ \|S_2^e\|_1\le M_\Delta(\epsilon+D_{aa}).
+\]
+Indeed the unrestricted triangle sums give the first two estimates.
+For the third, $\sum_c\Delta(c-e)\le M_\Delta$, and the two excluded
+sites in the sum over $b$ leave
+$\sum_{b\notin\{0,e\}}t(b)t(b-e)=a^{*2}(e)\le D_{aa}$. The separate term
+at $b=0$ costs $\epsilon_p\le\epsilon$.
+
+Let $F_j^e$ be the point-source term of \eqref{eq:positivepaths}, with
+only the first head fixed. For $j=0$ it is $\iota K_e$, and for $j\ge1$
+it is $\iota\mathcal L_e\mathcal L^{j-1}K$. Their sum over heads is
+$\iota\mathcal L^jK$. The source $\iota$ at $(0,0)$ is invariant under
+all signed coordinate permutations. For such a permutation $\sigma$,
+$F_j^{\sigma e}(\sigma x)=F_j^e(x)$, so for every nonnegative radial
+weight $b_*(|x|)$ we have
+\[
+ \sum_x b_*(|x|)F_j^e(x)
+ =\frac1{20}\sum_x b_*(|x|)\sum_{e'}F_j^{e'}(x).
+\]
+In particular its mass is $f_j(0)/20$. This division uses the symmetry
+of the entire sum. It need not hold for an arbitrary fixed input $(0,u)$.
+A weight centred at $e$ can first be bounded by a radial majorant about
+zero, for example $|x-e|^2\le(|x|+1)^2$.
+It follows that the masses of order $j+1$ for the ordinary and the
+directional coefficients are at most, respectively,
+\[
+ AH\rho^j,\qquad
+ \big[\epsilon A+M_\Delta(\epsilon+D_{aa})+1/20\big]H\rho^j.
+\]
+At order zero the respective bounds are $m_\Delta$ and
+$\epsilon M_\Delta$ by the double-connection estimates.
+
+\subsection{Additional inputs for a squared displacement}\label{en:r10:weighted}
+
+This subsection derives the weighted constants $Q_+$, $W_1$, $V_g$ and
+$Q_\Delta$ used for the second moments in Appendix~\ref{en:m10:section}.
+Only in this subsection assume in addition that
+\begin{equation}\label{en:r10:VX}
+ w(x)=|x|^2t(x),\qquad W=w*t,\qquad V_X=\sup_{|x|>1}W(x)\le v=.046.
+\end{equation}
+This is the ten-dimensional closed constraint of Table~\ref{tab:space}.
+Thus neither the origin nor the unit vectors are covered by this input.
+Set $q_N=(w*a)(e)$, so that $W(e)=\nu+q_N$. Convolving
+\eqref{en:r10:first} with $w$ at $0$ and $e$ gives
+\[
+ W(0)\le npW(e),\qquad q_N\le pW(0)+19pv-np\nu^2.
+\]
+Indeed $w(0)=0$, $w(e)=\nu$ and the nineteen nonzero neighbours of $e$
+have length greater than one, so \eqref{en:r10:VX} applies to them.
+Eliminating $W(0)$ yields
+\[
+ (1-20p^2)q_N\le19pv+20p\nu(p-\nu)\le19pv.
+\]
+Since $\nu\ge p$ and $20P^2<1$, and the right side increases with $p$
+while $1-20p^2$ decreases, the following constants suffice:
+\[
+ Q_+=\frac{19Pv}{1-20P^2},\qquad W_1=A_i+Q_+,\qquad V_g=zW_1.
+\]
+Indeed $Q_+\ge v$, $w*a\le W$ and $z>1$, so
+\begin{align*}
+ \sup_{x\ne0}(w*a)(x)&\le Q_+, & W(e)&\le W_1,\\
+ \|W\|_\infty&\le V_g, & \|w\|_\infty&\le\max\{A_i,v\}.
+\end{align*}
+At zero we use $(w*a)(0)=W(0)\le V_g$.
+
+For a double connection to $x\ne0$, choose an unordered pair of distinct
+first steps $e,e'$. Delete both first bonds and apply BK to the remaining
+tails. The cost for this pair is at most $p^2t(x-e)t(x-e')$.
+The product is invariant under $x\mapsto e+e'-x$. Averaging the two
+squared lengths uses the identity
+\[
+ \frac{|x|^2+|e+e'-x|^2}{2}
+ =\frac{|x-e|^2+|x-e'|^2}{2}+e\cdot e'.
+\]
+Thus the weighted sum of the product is
+$W(e-e')+(e\cdot e')t^{*2}(e-e')\le v$, since $|e-e'|>1$ and
+$e\cdot e'\le0$. The $\binom{20}{2}$ possible pairs give, using $p\le P$,
+\[
+ \sum_x |x|^2\Delta(x)\le Q_\Delta=190P^2v.
+\]
+
+Finally, for a chain with successive midpoints $m_0,\ldots,m_j$,
+anchor $o$ and endpoint $x$, the increments in Section~\ref{en:r10:channels}
+satisfy
+\[
+ (m_0-o)+\sum_{i=0}^{j-1}(m_{i+1}-m_i)+(x-m_j)=x-o.
+\]
+The midpoint and the outgoing difference recover the ordered pair.
+A squared increment must therefore be inserted before summing out the
+translation in \eqref{en:r10:projection}. The remaining chain to the
+right supplies $f_j$, to which \eqref{en:r10:suffix} applies. The marked
+estimate of Appendix~\ref{en:m10:section} concerns $T_{[2]}f_j$.
+Section~\ref{sec:constant-input} explains why replacing $f_j$ by $\one$
+would invalidate the required bound.
