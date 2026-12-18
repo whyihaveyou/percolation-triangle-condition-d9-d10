@@ -1,5 +1,7 @@
 # The triangle condition for nearest-neighbour percolation in dimensions nine and ten
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25329709.svg)](https://doi.org/10.5281/zenodo.25329709)
+
 **Manuscript dated 17 December 2026.** Author: Zhongpu Qiu (Beijing Normal University; Shanghai Artificial Intelligence Laboratory).
 
 The compiled manuscript is [`triangle-paper/main.pdf`](triangle-paper/main.pdf).
